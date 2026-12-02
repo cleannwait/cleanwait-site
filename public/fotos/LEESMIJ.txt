@@ -1,0 +1,18 @@
+Foto's vervangen
+=================
+
+De jpg-bestanden in deze map zijn voorbeelden. Ze hebben het woord PLACEHOLDER erop staan.
+
+Snelste manier: vervang een bestand door een echte foto met dezelfde bestandsnaam.
+Voor en na moeten vanuit dezelfde hoek zijn, anders klopt de schuif niet.
+
+voor-exterieur.jpg  = links in de schuif (lak, vóór)
+na-exterieur.jpg    = rechts in de schuif (lak, ná)
+voor-interieur.jpg  = links (interieur, vóór)
+na-interieur.jpg    = rechts (interieur, ná)
+
+galerij-lak.jpg, galerij-velg.jpg, galerij-interieur.jpg en galerij-koplamp.jpg
+staan in het raster onder de schuif.
+
+Een andere bestandsnaam mag ook. Pas dan het pad aan in src/data/fotos.ts.
+Uitleg staat bovenaan dat bestand, en in de README.

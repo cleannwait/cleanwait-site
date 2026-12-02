@@ -1,0 +1,176 @@
+import { NextResponse } from "next/server";
+import { site } from "@/data/config";
+import { getPakket } from "@/data/pakketten";
+import { duurLabel } from "@/lib/duur";
+import { bezetteMomenten, leesAgendaKoppeling, maakAfspraak, overlapt } from "@/lib/google";
+import { mailNaarKlantEnZaak } from "@/lib/mail";
+import { formatWanneer, vindSlot } from "@/lib/slots";
+import { mailtoUrl, whatsappUrl } from "@/lib/tekst";
+import { valideerBoeking } from "@/lib/validatie";
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
+function berichtVan(input: {
+  pakket: string;
+  prijs: string;
+  wanneer: string;
+  naam: string;
+  telefoon: string;
+  email: string;
+  kenteken: string;
+  voertuig: string;
+}) {
+  return [
+    "Hoi Clean&Wait, ik wil graag een afspraak.",
+    "",
+    `Pakket: ${input.pakket} (${input.prijs})`,
+    `Voorkeur: ${input.wanneer}`,
+    `Naam: ${input.naam}`,
+    `Telefoon: ${input.telefoon}`,
+    `E-mail: ${input.email}`,
+    `Kenteken: ${input.kenteken}`,
+    `Voertuig: ${input.voertuig}`,
+  ].join("\n");
+}
+
+export async function POST(request: Request) {
+  const ruw = await request.text();
+  if (ruw.length > 20_000) {
+    return NextResponse.json({ ok: false, fout: "Het bericht is te lang." }, { status: 400 });
+  }
+  let body: unknown;
+  try {
+    body = JSON.parse(ruw);
+  } catch {
+    return NextResponse.json({ ok: false, fout: "Ongeldig verzoek." }, { status: 400 });
+  }
+  if (!body || typeof body !== "object") {
+    return NextResponse.json({ ok: false, fout: "Ongeldig verzoek." }, { status: 400 });
+  }
+
+  const gecontroleerd = valideerBoeking(body as Record<string, unknown>);
+  if (!gecontroleerd.ok) {
+    return NextResponse.json({ ok: false, fout: gecontroleerd.fout }, { status: 400 });
+  }
+  const data = gecontroleerd.data;
+  if (data.cw_hp) {
+    return NextResponse.json({ ok: true, modus: "stil" });
+  }
+
+  const pakket = getPakket(data.pakketId);
+  if (!pakket) {
+    return NextResponse.json({ ok: false, fout: "Onbekend pakket." }, { status: 400 });
+  }
+  const slot = vindSlot(pakket, data.start);
+  if (!slot) {
+    return NextResponse.json(
+      { ok: false, fout: "Dit tijdstip kan niet. Kies een moment uit de lijst." },
+      { status: 400 },
+    );
+  }
+
+  const wanneer = formatWanneer(slot.start, slot.end);
+  const samenvatting = `${pakket.naam} · ${wanneer} · ${data.kenteken}`;
+  const tekst = berichtVan({
+    pakket: pakket.naam,
+    prijs: pakket.prijs,
+    wanneer,
+    naam: data.naam,
+    telefoon: data.telefoon,
+    email: data.email,
+    kenteken: data.kenteken,
+    voertuig: data.voertuig,
+  });
+  const links = {
+    whatsappUrl: whatsappUrl(tekst),
+    mailtoUrl: mailtoUrl(`Afspraak ${pakket.naam} ${data.kenteken}`, tekst),
+  };
+
+  const koppeling = leesAgendaKoppeling();
+  if (!koppeling) {
+    return NextResponse.json({
+      ok: true,
+      modus: "fallback",
+      reden: "niet-gekoppeld",
+      wanneer,
+      samenvatting,
+      ...links,
+    });
+  }
+
+  try {
+    const bezet = await bezetteMomenten(koppeling, slot.start, slot.end);
+    if (overlapt(slot.start, slot.end, bezet)) {
+      return NextResponse.json(
+        { ok: false, fout: "Dit moment is net bezet. Kies een ander tijdstip." },
+        { status: 409 },
+      );
+    }
+    await maakAfspraak(koppeling, {
+      summary: `Clean&Wait · ${pakket.naam} · ${data.kenteken}`,
+      description: [
+        `Naam: ${data.naam}`,
+        `Telefoon: ${data.telefoon}`,
+        `E-mail: ${data.email}`,
+        `Kenteken: ${data.kenteken}`,
+        `Voertuig: ${data.voertuig}`,
+        `Pakket: ${pakket.naam}`,
+        `Prijs: ${pakket.prijs} (${pakket.prijsSoort === "vast" ? "vaste prijs" : "richtprijs"})`,
+        `Duur: ${duurLabel(pakket.duurMinuten)}`,
+        "",
+        "Aangemaakt via cleanwait.nl",
+      ].join("\n"),
+      start: slot.start,
+      end: slot.end,
+    });
+  } catch (error) {
+    console.error("Afspraak zetten in Google Agenda mislukt.", error);
+    return NextResponse.json({
+      ok: true,
+      modus: "fallback",
+      reden: "agenda-fout",
+      wanneer,
+      samenvatting,
+      ...links,
+    });
+  }
+
+  let emailVerstuurd = false;
+  try {
+    emailVerstuurd = await mailNaarKlantEnZaak({
+      naarKlant: data.email,
+      onderwerpKlant: `Je afspraak bij Clean&Wait — ${wanneer}`,
+      onderwerpZaak: `Nieuwe afspraak · ${pakket.naam} · ${data.kenteken}`,
+      regelsKlant: [
+        `Hoi ${data.naam},`,
+        `Je afspraak staat gepland: ${wanneer}.`,
+        `Pakket: ${pakket.naam} (${pakket.prijs}, ${pakket.prijsSoort === "vast" ? "vaste prijs" : "richtprijs"}).`,
+        `Kenteken: ${data.kenteken}. Voertuig: ${data.voertuig}.`,
+        `We werken op afspraak in ${site.stad}. De exacte plek bevestigen we per e-mail of WhatsApp.`,
+        "Wil je verzetten? Antwoord op deze mail.",
+      ],
+      regelsZaak: [
+        "Nieuwe afspraak via de website.",
+        wanneer,
+        `Pakket: ${pakket.naam} (${pakket.prijs})`,
+        `Naam: ${data.naam}`,
+        `Telefoon: ${data.telefoon}`,
+        `E-mail: ${data.email}`,
+        `Kenteken: ${data.kenteken}`,
+        `Voertuig: ${data.voertuig}`,
+      ],
+    });
+  } catch (error) {
+    console.error("Bevestigingsmail mislukt.", error);
+  }
+
+  return NextResponse.json({
+    ok: true,
+    modus: "agenda",
+    wanneer,
+    samenvatting,
+    emailVerstuurd,
+    email: data.email,
+  });
+}
