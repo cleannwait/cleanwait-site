@@ -1,7 +1,13 @@
 Foto's vervangen
 =================
 
-De jpg-bestanden in deze map zijn voorbeelden. Ze hebben het woord PLACEHOLDER erop staan.
+Echte foto's (webp, 1200×1600):
+
+stoel-voor.webp / stoel-na.webp  = stoel, voor en na
+deur-voor.webp / deur-na.webp    = deurpaneel, voor en na
+De scheuren in het vinyl van de deur zijn schade. Die tekst staat op de site. Haal die niet weg.
+
+Oudere voorbeeldbestanden (jpg) staan er nog bij, maar de homepage gebruikt de webp-foto's hierboven.
 
 Snelste manier: vervang een bestand door een echte foto met dezelfde bestandsnaam.
 Voor en na moeten vanuit dezelfde hoek zijn, anders klopt de schuif niet.

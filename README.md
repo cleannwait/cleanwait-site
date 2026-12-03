@@ -216,8 +216,8 @@ Bestand: `src/data/pakketten.ts`
 Per pakket:
 
 - `naam` — de naam op de site.
-- `prijs` — precies zoals de bezoeker het ziet, bijvoorbeeld `"€80"` of `"€55–70"`.
-- `prijsVan` — het laagste bedrag als getal, zonder euroteken. Bij €55–70 is dat `55`.
+- `prijs` — precies zoals de bezoeker het ziet, bijvoorbeeld `"€140–195"` of `"€125–150"`.
+- `prijsVan` — het laagste bedrag als getal, zonder euroteken. Bij €140–195 is dat `140`.
 - `prijsSoort` — `"vast"` of `"richtprijs"`.
 - `duurMinuten` — hoelang het moment in de agenda wordt geblokkeerd.
 - `kort` — de zin onder de naam.

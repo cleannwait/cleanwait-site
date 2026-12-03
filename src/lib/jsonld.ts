@@ -31,7 +31,7 @@ export function localBusinessJsonLd() {
     "@type": "AutomotiveBusiness",
     name: site.naam,
     description:
-      "Autodetailing voor auto's en bedrijfsbussen in Dordrecht. Professioneel gereinigd terwijl jij wacht of werkt.",
+      "Autodetailing voor auto's in Dordrecht. Professioneel gereinigd terwijl jij wacht of werkt.",
     url: site.url,
     image: `${site.url}/logo.jpg`,
     email: site.email,
@@ -40,7 +40,7 @@ export function localBusinessJsonLd() {
       "@type": "City",
       name: site.stad,
     },
-    priceRange: "€€",
+    priceRange: "€125–€195",
     currenciesAccepted: "EUR",
     openingHoursSpecification,
     makesOffer: pakketten.map((pakket) => ({

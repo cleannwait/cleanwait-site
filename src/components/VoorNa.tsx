@@ -10,14 +10,13 @@ export function VoorNa() {
 
   return (
     <section id="resultaat" className="border-t border-white/10">
-      <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-28">
+      <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 lg:py-24">
         <p className="kicker">03 — Voor en na</p>
         <h2 className="mt-4 font-display text-4xl leading-tight sm:text-5xl">Sleep de lijn</h2>
         <p className="mt-4 max-w-2xl text-silver">
-          De foto&apos;s hier zijn voorbeelden, met een label erop. Echte resultaten uit Dordrecht
-          komen hier zodra ze binnen zijn. Tot die tijd zie je het verschil alvast in de schuif.
+          Zelfde plek, vóór en na de reiniging. Sleep of veeg over de foto.
         </p>
-        <div className="mt-8">
+        <div className="mt-6">
           <div className="mb-2 flex justify-between text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-mute">
             <span>Voor</span>
             <span className="text-brand">Na</span>
@@ -32,7 +31,7 @@ export function VoorNa() {
                 type="button"
                 role="tab"
                 aria-selected={index === actief}
-                className={`px-4 py-2 text-sm ${index === actief ? "bg-brand text-white" : "border border-white/15 text-silver"}`}
+                className={`min-h-12 px-5 text-sm ${index === actief ? "bg-brand text-white" : "border border-white/15 text-silver"}`}
                 onClick={() => setActief(index)}
               >
                 {item.titel}
@@ -40,7 +39,8 @@ export function VoorNa() {
             ))}
           </div>
         )}
-        <p className="mt-3 text-sm text-mute">Sleep of veeg om te vergelijken. Met het toetsenbord: pijltjes links en rechts.</p>
+        {set.noot && <p className="mt-3 max-w-xl text-sm text-silver">{set.noot}</p>}
+        <p className="mt-2 text-sm text-mute">Met het toetsenbord: pijltjes links en rechts.</p>
       </div>
     </section>
   );
@@ -66,7 +66,7 @@ function Vergelijker({ set }: { set: VoorNaSet }) {
   return (
     <div
       ref={vlak}
-      className="relative aspect-[16/10] w-full touch-none select-none overflow-hidden bg-panel outline-none ring-brand focus-visible:ring-2"
+      className="relative mx-auto aspect-[3/4] w-full max-w-xl touch-none select-none overflow-hidden bg-panel outline-none ring-brand focus-visible:ring-2"
       role="slider"
       tabIndex={0}
       aria-label={`Vergelijk voor en na: ${set.titel}`}
@@ -103,13 +103,13 @@ function Vergelijker({ set }: { set: VoorNaSet }) {
         }
       }}
     >
-      <Image src={set.after} alt={set.altAfter} fill sizes="(max-width: 1024px) 100vw, 1100px" className="object-cover" draggable={false} />
+      <Image src={set.after} alt={set.altAfter} fill sizes="(max-width: 768px) 100vw, 576px" className="object-cover" draggable={false} />
       <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}>
-        <Image src={set.before} alt={set.altBefore} fill sizes="(max-width: 1024px) 100vw, 1100px" className="object-cover" draggable={false} />
+        <Image src={set.before} alt={set.altBefore} fill sizes="(max-width: 768px) 100vw, 576px" className="object-cover" draggable={false} />
       </div>
       <div className="pointer-events-none absolute inset-y-0 z-10" style={{ left: `${pos}%` }}>
         <div className="absolute inset-y-0 -ml-px w-0.5 bg-white" />
-        <div className="absolute top-1/2 -ml-5 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/40 bg-black text-white">
+        <div className="absolute top-1/2 -ml-6 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-white/40 bg-black text-white">
           <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
             <path d="M7 4 L3 9 L7 14 M11 4 L15 9 L11 14" fill="none" stroke="currentColor" strokeWidth="1.6" />
           </svg>

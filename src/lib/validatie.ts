@@ -1,7 +1,7 @@
 import { netjes } from "@/lib/tekst";
 
-const VOERTUIGEN = ["Auto", "Bedrijfsbus", "Lesauto", "Anders"] as const;
-const SOORTEN = ["Autodealer", "Bouw / bussen", "Rijschool", "Anders"] as const;
+const VOERTUIGEN = ["Auto", "Anders"] as const;
+const SOORTEN = ["Bedrijf", "Anders"] as const;
 
 export type Voertuig = (typeof VOERTUIGEN)[number];
 export type Bedrijfssoort = (typeof SOORTEN)[number];

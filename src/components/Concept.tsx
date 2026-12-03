@@ -1,7 +1,7 @@
 export function Concept() {
   return (
     <section id="concept" className="border-t border-white/10">
-      <div className="mx-auto grid max-w-6xl gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[1.1fr_0.9fr] lg:py-28">
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:px-8 lg:grid-cols-[1.1fr_0.9fr] lg:py-24">
         <div>
           <p className="kicker">01 — Het idee</p>
           <h2 className="mt-4 font-display text-4xl leading-tight sm:text-5xl">Clean &amp; Wait</h2>
@@ -13,7 +13,7 @@ export function Concept() {
             {[
               ["Jij blijft in de buurt", "Geen leenauto en geen halve dag kwijt. Jij wacht of werkt, wij poetsen."],
               ["Alleen op afspraak", "We beginnen niet zonder dat het moment en de prijs zijn afgesproken."],
-              ["Auto en bedrijfsbus", "Personenauto, lesauto of bus. Particulier of voor je bedrijf."],
+              ["Jouw auto", "Een grondige beurt of één stap glans. De prijs hoor je voor we beginnen."],
             ].map(([titel, tekst]) => (
               <li key={titel} className="border-l border-brand pl-4">
                 <p className="font-display text-xl">{titel}</p>

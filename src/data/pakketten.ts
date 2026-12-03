@@ -4,7 +4,7 @@
  * Pas hier de prijzen aan. Meer hoef je niet te doen: de homepage,
  * de boekingspagina en de zakelijke pagina lezen dit bestand.
  *
- * prijs: precies zoals de bezoeker het ziet. Voorbeelden: "€80" of "€55–70".
+ * prijs: precies zoals de bezoeker het ziet. Voorbeelden: "€140–195" of "€125–150".
  * prijsVan: het laagste bedrag, alleen als getal (zonder euroteken).
  * duurMinuten: hoelang het moment in de agenda wordt geblokkeerd.
  * prijsSoort: "vast" of "richtprijs".
@@ -24,38 +24,6 @@ export type Pakket = {
 };
 
 export const pakketten: Pakket[] = [
-  {
-    id: "b2b-snel",
-    naam: "B2B Snel",
-    prijs: "€80",
-    prijsVan: 80,
-    prijsSoort: "vast",
-    duurMinuten: 120,
-    voor: "Zakelijk",
-    kort: "Onderhoudsbeurt in- en exterieur, ongeveer 2 uur.",
-    punten: [
-      "Stofzuigen en kunststof afnemen",
-      "Ruiten binnen en buiten",
-      "Buitenkant wassen en streeploos drogen",
-      "Voor auto's en bedrijfsbussen die er weer netjes uit moeten",
-    ],
-  },
-  {
-    id: "lesauto",
-    naam: "Lesauto",
-    prijs: "€55–70",
-    prijsVan: 55,
-    prijsSoort: "richtprijs",
-    duurMinuten: 90,
-    voor: "Rijscholen",
-    kort: "Snel weer fris voor de volgende leerling.",
-    punten: [
-      "Interieur en exterieur",
-      "Afgestemd op lesauto's",
-      "Ongeveer 1,5 uur",
-      "De prijs hangt af van formaat en hoe vies de auto is",
-    ],
-  },
   {
     id: "glans",
     naam: "1-staps glans / polijsten",

@@ -11,7 +11,7 @@ export function Footer() {
         <div>
           <Image src="/logo.jpg" alt="Clean&Wait" width={320} height={320} className="h-36 w-36 object-cover" />
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-silver">
-            Autodetailing voor auto&apos;s en bedrijfsbussen in {site.stad}.
+            Autodetailing voor auto&apos;s in {site.stad}.
           </p>
         </div>
         <div>

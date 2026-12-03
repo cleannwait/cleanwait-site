@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { site } from "@/data/config";
+import { whatsappUrl } from "@/lib/tekst";
 
 const links = [
   { href: "/#concept", label: "Het idee" },
@@ -96,6 +98,14 @@ export function Header() {
                 </Link>
               </li>
             ))}
+            <li className="mt-4 flex flex-col gap-3">
+              <a className="knop min-h-12 w-full" href={whatsappUrl("Hoi Clean&Wait, ik wil graag een afspraak maken.")} target="_blank" rel="noopener noreferrer">
+                App via WhatsApp
+              </a>
+              <a className="knop-lijn min-h-12 w-full" href={`mailto:${site.email}`}>
+                Mail ons
+              </a>
+            </li>
           </ul>
         </nav>
       )}

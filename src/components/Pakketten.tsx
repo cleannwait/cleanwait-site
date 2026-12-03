@@ -5,7 +5,7 @@ import { duurLabel } from "@/lib/duur";
 export function Pakketten() {
   return (
     <section id="pakketten" className="border-t border-white/10">
-      <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-28">
+      <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 lg:py-24">
         <div className="flex items-end justify-between gap-6">
           <div>
             <p className="kicker">02 — Pakketten &amp; prijzen</p>
@@ -19,24 +19,17 @@ export function Pakketten() {
           Prijzen met een streepje zijn richtprijzen. Formaat, vervuiling en staat bepalen het
           precieze bedrag. Dat spreken we af vóór we starten.
         </p>
-        <div className="mt-10">
+        <div className="mt-8 grid gap-4 md:grid-cols-2">
           {pakketten.map((pakket) => (
-            <article key={pakket.id} className="border-b border-white/10 py-8 transition hover:bg-white/[0.02]">
-              <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
-                <div className="max-w-2xl">
-                  <p className="kicker">{pakket.voor}</p>
-                  <h3 className="mt-2 font-display text-3xl">{pakket.naam}</h3>
-                  <p className="mt-2 text-silver">{pakket.kort}</p>
-                </div>
-                <div className="sm:text-right">
-                  <p className="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-mute">
-                    {pakket.prijsSoort === "vast" ? "Vaste prijs" : "Richtprijs"}
-                  </p>
-                  <p className="font-display text-4xl">{pakket.prijs}</p>
-                  <p className="mt-1 text-sm text-mute">{duurLabel(pakket.duurMinuten)}</p>
-                </div>
-              </div>
-              <ul className="mt-5 grid gap-2 text-sm text-silver sm:grid-cols-2">
+            <article key={pakket.id} className="flex flex-col border border-white/10 bg-panel p-5 sm:p-7">
+              <p className="kicker">{pakket.voor}</p>
+              <h3 className="mt-2 font-display text-3xl leading-tight">{pakket.naam}</h3>
+              <p className="mt-3 font-display text-4xl">{pakket.prijs}</p>
+              <p className="mt-1 text-sm text-mute">
+                {pakket.prijsSoort === "vast" ? "Vaste prijs" : "Richtprijs"} · {duurLabel(pakket.duurMinuten)}
+              </p>
+              <p className="mt-4 text-silver">{pakket.kort}</p>
+              <ul className="mt-4 space-y-2 text-sm text-silver">
                 {pakket.punten.map((punt) => (
                   <li key={punt} className="flex gap-2">
                     <span className="text-brand" aria-hidden="true">–</span>
@@ -44,8 +37,8 @@ export function Pakketten() {
                   </li>
                 ))}
               </ul>
-              <Link href={`/boeken?pakket=${pakket.id}`} className="mt-6 inline-flex items-center gap-2 text-sm font-semibold">
-                Plan dit pakket <span className="text-brand">→</span>
+              <Link href={`/boeken?pakket=${pakket.id}`} className="knop mt-6 min-h-12 w-full sm:mr-0 max-sm:w-[calc(100%-3.5rem)]">
+                Boek nu
               </Link>
             </article>
           ))}

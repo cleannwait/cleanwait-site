@@ -14,7 +14,7 @@ export function OfferteFormulier() {
   const [naam, setNaam] = useState("");
   const [telefoon, setTelefoon] = useState("");
   const [email, setEmail] = useState("");
-  const [soort, setSoort] = useState<Bedrijfssoort>("Autodealer");
+  const [soort, setSoort] = useState<Bedrijfssoort>("Bedrijf");
   const [aantal, setAantal] = useState("");
   const [bericht, setBericht] = useState("");
   const [cwHp, setCwHp] = useState("");
@@ -101,7 +101,7 @@ export function OfferteFormulier() {
         </div>
         <div>
           <label className="lbl" htmlFor="aantal">Aantal voertuigen</label>
-          <input id="aantal" className="veld" placeholder="bijvoorbeeld 6 bussen" value={aantal} onChange={(event) => setAantal(event.target.value)} />
+          <input id="aantal" className="veld" placeholder="bijvoorbeeld 3 auto's" value={aantal} onChange={(event) => setAantal(event.target.value)} />
         </div>
       </div>
       <div>

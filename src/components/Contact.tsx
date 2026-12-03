@@ -44,24 +44,22 @@ export function Contact() {
 
   return (
     <section id="contact" className="border-t border-white/10">
-      <div className="mx-auto grid max-w-6xl gap-12 px-5 py-20 sm:px-8 lg:grid-cols-2 lg:py-28">
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:px-8 lg:grid-cols-2 lg:py-24">
         <div>
-          <p className="kicker">05 — Contact</p>
+          <p className="kicker">04 — Contact</p>
           <h2 className="mt-4 font-display text-4xl leading-tight sm:text-5xl">Zeg het maar</h2>
           <p className="mt-4 max-w-md text-silver">
-            Een vraag over een pakket, een bus of een moment dat niet in de planner past? Stuur een bericht.
+            Een vraag over een pakket, of een moment dat niet in de planner past? Stuur een bericht.
           </p>
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+            <a className="knop min-h-12 w-full sm:w-auto" href={`mailto:${site.email}`}>
+              Mail {site.email}
+            </a>
+            <a className="knop-lijn min-h-12 w-full sm:w-auto" href={whatsappUrl("Hoi Clean&Wait, ik heb een vraag.")} target="_blank" rel="noopener noreferrer">
+              App via WhatsApp
+            </a>
+          </div>
           <ul className="mt-8 space-y-3 text-sm">
-            <li>
-              <a className="text-paper underline decoration-brand underline-offset-4" href={`mailto:${site.email}`}>
-                {site.email}
-              </a>
-            </li>
-            <li>
-              <a className="text-paper underline decoration-brand underline-offset-4" href={whatsappUrl("Hoi Clean&Wait, ik heb een vraag.")} target="_blank" rel="noopener noreferrer">
-                WhatsApp
-              </a>
-            </li>
             <li className="text-silver">{site.stad}, {site.regio}</li>
             {openingsregels().map((regel) => (
               <li key={regel.dagen} className="capitalize text-silver">

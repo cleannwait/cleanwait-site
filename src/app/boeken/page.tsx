@@ -6,7 +6,7 @@ import { paginaMeta } from "@/lib/seo";
 export const metadata = paginaMeta({
   titel: "Afspraak maken",
   beschrijving:
-    "Boek een detailingbeurt in Dordrecht. Kies een pakket, een dag en een tijd voor je auto, lesauto of bedrijfsbus.",
+    "Boek een detailingbeurt in Dordrecht. Kies een pakket, een dag en een tijd voor je auto.",
   pad: "/boeken",
 });
 

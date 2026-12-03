@@ -17,6 +17,7 @@ html {
 body {
   background: #000;
   color: var(--color-paper);
+  overflow-x: clip;
 }
 
 .font-display {

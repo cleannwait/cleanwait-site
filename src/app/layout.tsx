@@ -17,7 +17,7 @@ const syne = Syne({
 });
 
 const beschrijving =
-  "Professionele reiniging van auto's en bedrijfsbussen in Dordrecht. Jij wacht of werkt, wij maken hem blinkend schoon. Boek een pakket online.";
+  "Professionele reiniging van je auto in Dordrecht. Jij wacht of werkt, wij maken hem blinkend schoon. Boek een pakket online.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -31,8 +31,7 @@ export const metadata: Metadata = {
   keywords: [
     "autodetailing Dordrecht",
     "auto poetsen Dordrecht",
-    "bedrijfsbus wassen",
-    "lesauto schoonmaken",
+    "interieurreiniging",
     "polijsten",
     "Clean&Wait",
   ],
