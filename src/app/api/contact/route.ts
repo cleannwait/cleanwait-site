@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { mailNaarZaak } from "@/lib/mail";
 import { mailtoUrl, whatsappUrl } from "@/lib/tekst";
 import { valideerContact } from "@/lib/validatie";
+import { bewaarAanvraagVanSite } from "@/lib/staff/van-website";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -30,6 +31,13 @@ export async function POST(request: Request) {
 
   const regels = ["Bericht via cleanwait.nl", `Naam: ${data.naam}`, `E-mail: ${data.email}`, "", data.bericht];
   const tekst = regels.join("\n");
+  await bewaarAanvraagVanSite({
+    soort: "contact",
+    naam: data.naam,
+    email: data.email,
+    telefoon: "",
+    tekst: data.bericht,
+  }).catch((error) => console.error("Bericht niet in medewerkers opgeslagen.", error));
 
   try {
     const verstuurd = await mailNaarZaak({

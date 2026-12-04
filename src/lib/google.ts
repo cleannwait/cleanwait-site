@@ -132,6 +132,8 @@ export function overlapt(startIso: string, endIso: string, bezet: BezetBlok[]): 
   return bezet.some((blok) => start < Date.parse(blok.end) && end > Date.parse(blok.start));
 }
 
+// Later: de agenda krijgt alleen een korte titel, bijvoorbeeld "Beurt 10:00".
+// Naam, kenteken en wensen blijven op de site bij Medewerkers, niet in de agenda.
 export async function maakAfspraak(
   koppeling: AgendaKoppeling,
   afspraak: { summary: string; description: string; start: string; end: string },

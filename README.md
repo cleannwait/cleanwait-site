@@ -274,6 +274,22 @@ Het WhatsApp-nummer, de prijzen en de openingstijden zijn **geen** Vercel-instel
 
 ---
 
+## Medewerkers
+
+Het team logt in op `/medewerkers`. Klanten zien die pagina niet.
+
+Zonder de instellingen hieronder kun je niet inloggen. Zonder Redis blijft wat je invult niet bewaard op de live site.
+
+1. Vercel → het project → **Settings** → **Environment Variables**.
+2. Zet `STAFF_SECRET` (een lange willekeurige tekst), `STAFF_OWNER_NAME` en `STAFF_OWNER_PASSWORD`.
+3. Voor later een extra medewerker: `STAFF_USERS` als JSON, bijvoorbeeld `[{"naam":"Sam","wachtwoord":"een-lang-wachtwoord"}]`.
+4. **Storage** → **Create** → **Redis** (gratis). Koppel die aan dit project. Vercel zet dan zelf `KV_REST_API_URL` en `KV_REST_API_TOKEN`.
+5. **Deployments** → **Redeploy**.
+
+De publieke site bewaart een boeking, een bericht of een offerte pas in dit overzicht als Redis aan staat. Tot die tijd gaat een boeking naar Google Agenda of WhatsApp, en een formulier alleen naar de mail.
+
+Later hoort in Apple of Google Agenda alleen een korte titel, bijvoorbeeld `Beurt 10:00`. De details blijven op de site.
+
 ## 7. Als iets niet werkt
 
 - **De bezoeker moet de aanvraag zelf via WhatsApp sturen.** De agenda-instellingen ontbreken, of de agenda is niet gedeeld met het serviceaccount. Controleer hoofdstuk 3, vooral het delen in stap 11, en doe een redeploy.

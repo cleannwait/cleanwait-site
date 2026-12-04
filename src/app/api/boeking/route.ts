@@ -7,6 +7,7 @@ import { mailNaarKlantEnZaak } from "@/lib/mail";
 import { formatWanneer, vindSlot } from "@/lib/slots";
 import { mailtoUrl, whatsappUrl } from "@/lib/tekst";
 import { valideerBoeking } from "@/lib/validatie";
+import { bewaarBoekingVanSite } from "@/lib/staff/van-website";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -89,6 +90,16 @@ export async function POST(request: Request) {
 
   const koppeling = leesAgendaKoppeling();
   if (!koppeling) {
+    await bewaarBoekingVanSite({
+      startIso: slot.start,
+      naam: data.naam,
+      telefoon: data.telefoon,
+      email: data.email,
+      kenteken: data.kenteken,
+      voertuig: data.voertuig,
+      werk: pakket.naam,
+      bevestigd: false,
+    }).catch((error) => console.error("Boeking niet in medewerkers opgeslagen.", error));
     return NextResponse.json({
       ok: true,
       modus: "fallback",
@@ -126,6 +137,16 @@ export async function POST(request: Request) {
     });
   } catch (error) {
     console.error("Afspraak zetten in Google Agenda mislukt.", error);
+    await bewaarBoekingVanSite({
+      startIso: slot.start,
+      naam: data.naam,
+      telefoon: data.telefoon,
+      email: data.email,
+      kenteken: data.kenteken,
+      voertuig: data.voertuig,
+      werk: pakket.naam,
+      bevestigd: false,
+    }).catch((fout) => console.error("Boeking niet in medewerkers opgeslagen.", fout));
     return NextResponse.json({
       ok: true,
       modus: "fallback",
@@ -164,6 +185,17 @@ export async function POST(request: Request) {
   } catch (error) {
     console.error("Bevestigingsmail mislukt.", error);
   }
+
+  await bewaarBoekingVanSite({
+    startIso: slot.start,
+    naam: data.naam,
+    telefoon: data.telefoon,
+    email: data.email,
+    kenteken: data.kenteken,
+    voertuig: data.voertuig,
+    werk: pakket.naam,
+    bevestigd: true,
+  }).catch((error) => console.error("Boeking niet in medewerkers opgeslagen.", error));
 
   return NextResponse.json({
     ok: true,

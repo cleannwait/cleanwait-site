@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { mailNaarZaak } from "@/lib/mail";
 import { mailtoUrl, whatsappUrl } from "@/lib/tekst";
 import { valideerOfferte } from "@/lib/validatie";
+import { bewaarAanvraagVanSite } from "@/lib/staff/van-website";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -40,6 +41,13 @@ export async function POST(request: Request) {
     data.bericht,
   ];
   const tekst = regels.join("\n");
+  await bewaarAanvraagVanSite({
+    soort: "offerte",
+    naam: data.naam,
+    email: data.email,
+    telefoon: data.telefoon,
+    tekst: `${data.bedrijfsnaam} · ${data.soort} · ${data.aantal || "aantal niet ingevuld"}\n${data.bericht}`,
+  }).catch((error) => console.error("Offerte niet in medewerkers opgeslagen.", error));
 
   try {
     const verstuurd = await mailNaarZaak({
