@@ -4,15 +4,19 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { voorNa, type VoorNaSet } from "@/data/fotos";
 
-export function VoorNa() {
+export function VoorNa({ kop = true }: { kop?: boolean }) {
   const [actief, setActief] = useState(0);
   const set = voorNa[actief] ?? voorNa[0];
 
   return (
     <section id="resultaat" className="border-t border-white/10">
-      <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 lg:py-24">
-        <p className="kicker">03 — Voor en na</p>
-        <h2 className="mt-4 font-display text-4xl leading-tight sm:text-5xl">Sleep de lijn</h2>
+      <div className="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-14">
+        {kop && (
+          <>
+            <p className="kicker">Voor en na</p>
+            <h2 className="mt-4 font-display text-4xl leading-tight sm:text-5xl">Sleep de lijn</h2>
+          </>
+        )}
         <p className="mt-4 max-w-2xl text-silver">
           Zelfde plek, vóór en na de reiniging. Sleep of veeg over de foto.
         </p>

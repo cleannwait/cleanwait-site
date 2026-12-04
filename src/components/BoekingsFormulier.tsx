@@ -164,7 +164,7 @@ export function BoekingsFormulier() {
         <p className="mt-1 text-sm text-mute">{resultaat.samenvatting}</p>
         <div className="mt-6 flex flex-col gap-3 sm:flex-row">
           <a className="knop" href={resultaat.whatsappUrl} target="_blank" rel="noopener noreferrer">
-            Stuur via WhatsApp
+            Appen via WhatsApp
           </a>
           <a className="knop-lijn" href={resultaat.mailtoUrl}>
             Stuur via e-mail

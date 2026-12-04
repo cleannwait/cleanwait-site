@@ -62,7 +62,7 @@ export function OfferteFormulier() {
           De mail vanaf de site is nog niet gekoppeld. Je tekst staat klaar in WhatsApp of in je e-mailprogramma.
         </p>
         <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-          <a className="knop" href={resultaat.whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a className="knop min-h-12" href={resultaat.whatsappUrl} target="_blank" rel="noopener noreferrer">Appen via WhatsApp</a>
           <a className="knop-lijn" href={resultaat.mailtoUrl}>E-mail</a>
         </div>
       </div>

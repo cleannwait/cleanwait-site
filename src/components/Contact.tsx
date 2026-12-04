@@ -1,8 +1,6 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import { openingsregels, site } from "@/data/config";
-import { whatsappUrl } from "@/lib/tekst";
 import { Honeypot } from "@/components/Honeypot";
 
 type Resultaat =
@@ -43,32 +41,12 @@ export function Contact() {
   }
 
   return (
-    <section id="contact" className="border-t border-white/10">
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:px-8 lg:grid-cols-2 lg:py-24">
+    <section id="bericht" className="border-t border-white/10">
+      <div className="mx-auto grid max-w-6xl gap-8 px-5 py-14 sm:px-8 lg:grid-cols-[0.8fr_1.2fr]">
         <div>
-          <p className="kicker">04 — Contact</p>
-          <h2 className="mt-4 font-display text-4xl leading-tight sm:text-5xl">Zeg het maar</h2>
-          <p className="mt-4 max-w-md text-silver">
-            Een vraag over een pakket, of een moment dat niet in de planner past? Stuur een bericht.
-          </p>
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-            <a className="knop min-h-12 w-full sm:w-auto" href={`mailto:${site.email}`}>
-              Mail {site.email}
-            </a>
-            <a className="knop-lijn min-h-12 w-full sm:w-auto" href={whatsappUrl("Hoi Clean&Wait, ik heb een vraag.")} target="_blank" rel="noopener noreferrer">
-              App via WhatsApp
-            </a>
-          </div>
-          <ul className="mt-8 space-y-3 text-sm">
-            <li className="text-silver">{site.stad}, {site.regio}</li>
-            {openingsregels().map((regel) => (
-              <li key={regel.dagen} className="capitalize text-silver">
-                {regel.dagen} {regel.uren}
-              </li>
-            ))}
-          </ul>
+          <h2 className="font-display text-3xl">Stuur een bericht</h2>
+          <p className="mt-3 text-silver">Een vraag over een pakket of een moment dat niet in de planner past.</p>
         </div>
-
         <div aria-live="polite">
           {resultaat?.modus === "mail" || resultaat?.modus === "stil" ? (
             <div className="border border-white/10 bg-panel p-6">
@@ -82,7 +60,7 @@ export function Contact() {
                 De mail vanaf de site is nog niet gekoppeld. Je bericht staat klaar in WhatsApp of in je e-mailprogramma.
               </p>
               <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-                <a className="knop" href={resultaat.whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                <a className="knop min-h-12" href={resultaat.whatsappUrl} target="_blank" rel="noopener noreferrer">Appen via WhatsApp</a>
                 <a className="knop-lijn" href={resultaat.mailtoUrl}>E-mail</a>
               </div>
             </div>

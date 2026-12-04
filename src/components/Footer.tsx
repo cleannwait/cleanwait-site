@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { openingsregels, site } from "@/data/config";
+import { menu } from "@/data/menu";
 import { whatsappUrl } from "@/lib/tekst";
 
 export function Footer() {
@@ -17,9 +18,10 @@ export function Footer() {
         <div>
           <p className="kicker">Pagina&apos;s</p>
           <ul className="mt-4 space-y-2 text-sm text-silver">
-            <li><Link href="/#pakketten" className="hover:text-white">Pakketten</Link></li>
-            <li><Link href="/zakelijk" className="hover:text-white">Zakelijk</Link></li>
-            <li><Link href="/boeken" className="hover:text-white">Afspraak maken</Link></li>
+            {menu.map((link) => (
+              <li key={link.href}><Link href={link.href} className="hover:text-white">{link.label}</Link></li>
+            ))}
+            <li><Link href="/boeken" className="hover:text-white">Boek nu</Link></li>
             <li><Link href="/privacy" className="hover:text-white">Privacy</Link></li>
           </ul>
         </div>
@@ -29,7 +31,7 @@ export function Footer() {
             <li><a className="hover:text-white" href={`mailto:${site.email}`}>{site.email}</a></li>
             <li>
               <a className="hover:text-white" href={whatsappUrl("Hoi Clean&Wait, ik heb een vraag.")} target="_blank" rel="noopener noreferrer">
-                WhatsApp
+                Appen via WhatsApp
               </a>
             </li>
             <li>{site.stad}</li>

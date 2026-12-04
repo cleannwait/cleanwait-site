@@ -1,76 +1,69 @@
-import Link from "next/link";
 import { OfferteFormulier } from "@/components/OfferteFormulier";
-import { pakketten } from "@/data/pakketten";
+import { Acties } from "@/components/Acties";
 import { paginaMeta } from "@/lib/seo";
 
 export const metadata = paginaMeta({
-  titel: "Meerdere auto's",
+  titel: "Zakelijk",
   beschrijving:
-    "Meerdere auto's laten reinigen in Dordrecht? Zelfde pakketten als voor je eigen auto. Vraag een voorstel, of boek meteen.",
+    "Personenauto's en werkbusjes in Dordrecht, op een vast ritme. Geen prijs op de site: je krijgt eerst een voorstel.",
   pad: "/zakelijk",
 });
 
 export default function ZakelijkPage() {
   return (
-    <>
-      <section className="border-b border-white/10">
-        <div className="mx-auto max-w-3xl px-5 py-14 sm:px-8 sm:py-20">
-          <p className="kicker">Voor een bedrijf</p>
-          <h1 className="mt-4 font-display text-4xl leading-[0.98] sm:text-6xl">
-            Meerdere auto&apos;s. Eén aanspreekpunt.
-          </h1>
-          <p className="mt-5 text-lg leading-relaxed text-silver">
-            Dezelfde beurten als voor een eigen auto. Geen aparte prijslijst. We spreken het bedrag af
-            vóór we beginnen, en plannen een vast moment.
-          </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Link href="/boeken" className="knop min-h-12 w-full sm:w-auto">
-              Boek nu
-            </Link>
-            <a href="#offerte" className="knop-lijn min-h-12 w-full sm:w-auto">
-              Vraag een voorstel
-            </a>
-          </div>
-        </div>
-      </section>
+    <article className="relative overflow-hidden border-b border-white/10">
+      <img src="/fotos/deur-na.webp" alt="" className="pointer-events-none absolute inset-y-0 right-0 hidden h-full w-1/3 object-cover opacity-20 lg:block" />
+      <div className="relative mx-auto max-w-3xl px-5 py-14 sm:px-8 sm:py-20">
+        <p className="kicker">Voor bedrijven</p>
+        <h1 className="mt-3 font-display text-4xl leading-tight sm:text-6xl">Zakelijk</h1>
+        <p className="mt-5 text-lg leading-relaxed text-silver">
+          Personenauto&apos;s en werkbusjes of bedrijfsbussen, op een ritme dat bij het werk past.
+          Op deze pagina staan geen prijzen. Je krijgt eerst een voorstel.
+        </p>
 
-      <section className="border-b border-white/10">
-        <div className="mx-auto grid max-w-3xl gap-8 px-5 py-14 sm:px-8">
-          <article>
-            <h2 className="font-display text-2xl">Dezelfde pakketten</h2>
-            <ul className="mt-3 space-y-2 text-silver">
-              {pakketten.map((pakket) => (
-                <li key={pakket.id}>
-                  {pakket.naam}: {pakket.prijs} ({pakket.prijsSoort === "vast" ? "vaste prijs" : "richtprijs"})
-                </li>
-              ))}
-            </ul>
-          </article>
-          <article>
-            <h2 className="font-display text-2xl">Vast moment</h2>
-            <p className="mt-3 leading-relaxed text-silver">
-              Wekelijks of maandelijks kan. Eén aanspreekpunt. Factuur in overleg. Er start niets tot jij ja zegt.
+        <div className="mt-10 space-y-8">
+          <section>
+            <h2 className="font-display text-2xl">Hoe vaak</h2>
+            <p className="mt-2 leading-relaxed text-silver">
+              Wekelijks, om de week of maandelijks. Dat spreken we af. Eén aanspreekpunt.
             </p>
-          </article>
-          <article>
-            <h2 className="font-display text-2xl">Ophalen</h2>
-            <p className="mt-3 leading-relaxed text-silver">
-              In en rond Dordrecht kunnen we een auto ophalen en terugbrengen. Dat spreken we vooraf af.
+          </section>
+          <section>
+            <h2 className="font-display text-2xl">Welke voertuigen</h2>
+            <p className="mt-2 leading-relaxed text-silver">Personenauto&apos;s en werkbusjes of bedrijfsbussen.</p>
+          </section>
+          <section>
+            <h2 className="font-display text-2xl">Wat we doen bij een auto</h2>
+            <p className="mt-2 leading-relaxed text-silver">
+              Interieur en buitenkant, of een glansbeurt als de lak dof is. Stof, vlekken en aanslag gaan eraf.
             </p>
-          </article>
+          </section>
+          <section>
+            <h2 className="font-display text-2xl">Wat we doen bij een werkbus</h2>
+            <p className="mt-2 leading-relaxed text-silver">
+              Cabine, deuren en de buitenkant. De laadruimte doen we als je dat wilt. Vuil en stof gaan eraf.
+              Schade repareren we niet. Gescheurd vinyl blijft gescheurd.
+            </p>
+          </section>
+          <section>
+            <h2 className="font-display text-2xl">De prijs</h2>
+            <p className="mt-2 leading-relaxed text-silver">
+              Die hangt af van het aantal voertuigen, hoe vies ze zijn en hoe vaak we komen.
+              Je hoort het bedrag in het voorstel, voordat we starten.
+            </p>
+          </section>
         </div>
-      </section>
 
-      <section className="border-b border-white/10">
-        <div className="mx-auto max-w-3xl px-5 py-14 sm:px-8 sm:py-20">
-          <p className="kicker">Voorstel</p>
-          <h2 className="mt-3 font-display text-4xl">Vertel hoeveel auto&apos;s</h2>
-          <p className="mt-3 mb-6 text-silver">
-            We antwoorden met een voorstel. Liever meteen een moment? Boek hierboven.
-          </p>
+        <div className="mt-10">
+          <Acties bericht="Hoi Clean&Wait, ik wil een voorstel voor mijn auto's of werkbusjes." />
+        </div>
+
+        <div className="mt-14">
+          <h2 className="font-display text-3xl">Vraag een voorstel</h2>
+          <p className="mt-2 mb-6 text-silver">Zeg hoeveel voertuigen, hoe vaak, en of het auto&apos;s, busjes of allebei zijn.</p>
           <OfferteFormulier />
         </div>
-      </section>
-    </>
+      </div>
+    </article>
   );
 }

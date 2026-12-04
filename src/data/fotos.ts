@@ -28,8 +28,8 @@ export const voorNa: VoorNaSet[] = [
     titel: "Stoel",
     before: "/fotos/stoel-voor.webp",
     after: "/fotos/stoel-na.webp",
-    altBefore: "Stofzetel vóór de reiniging, met vlekken en stof",
-    altAfter: "Dezelfde stofzetel na de reiniging",
+    altBefore: "Stoel vóór de reiniging, met vlekken en stof",
+    altAfter: "Dezelfde stoel na de reiniging",
   },
   {
     id: "deur",

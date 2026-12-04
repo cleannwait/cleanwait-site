@@ -8,12 +8,11 @@ export function Pakketten() {
       <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 lg:py-24">
         <div className="flex items-end justify-between gap-6">
           <div>
-            <p className="kicker">02 — Pakketten &amp; prijzen</p>
-            <h2 className="mt-4 max-w-xl font-display text-4xl leading-tight sm:text-5xl">
+            <p className="kicker">Pakketten</p>
+            <h1 className="mt-4 max-w-xl font-display text-4xl leading-tight sm:text-5xl">
               Kies wat de auto nodig heeft
-            </h2>
+            </h1>
           </div>
-          <span className="hidden font-display text-sm text-white/30 sm:block">02</span>
         </div>
         <p className="mt-5 max-w-2xl text-silver">
           Prijzen met een streepje zijn richtprijzen. Formaat, vervuiling en staat bepalen het
