@@ -20,10 +20,10 @@ export function Pakketten() {
         </p>
         <div className="mt-8 grid gap-4 md:grid-cols-2">
           {pakketten.map((pakket) => (
-            <article key={pakket.id} className="flex flex-col border border-white/10 bg-panel p-5 sm:p-7">
+            <article key={pakket.id} className="glas flex flex-col p-5 sm:p-7">
               <p className="kicker">{pakket.voor}</p>
               <h3 className="mt-2 font-display text-3xl leading-tight">{pakket.naam}</h3>
-              <p className="mt-3 font-display text-4xl">{pakket.prijs}</p>
+              <p className="neon-tekst mt-3 font-display text-4xl text-brand">{pakket.prijs}</p>
               <p className="mt-1 text-sm text-mute">
                 {pakket.prijsSoort === "vast" ? "Vaste prijs" : "Richtprijs"} · {duurLabel(pakket.duurMinuten)}
               </p>

@@ -7,7 +7,7 @@ import { whatsappUrl } from "@/lib/tekst";
 export function Footer() {
   const jaar = new Date().getFullYear();
   return (
-    <footer className="border-t border-white/10 pb-24">
+    <footer className="border-t border-brand/40 pb-24">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-[1.3fr_1fr_1fr]">
         <div>
           <Image src="/logo.jpg" alt="Clean&Wait" width={320} height={320} className="h-36 w-36 object-cover" />

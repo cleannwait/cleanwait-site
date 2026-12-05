@@ -26,7 +26,7 @@ export default function WerkPage() {
         <div className="mx-auto max-w-3xl px-5 py-14 sm:px-8 sm:py-20">
           <h2 className="font-display text-3xl sm:text-4xl">Reviews</h2>
           {reviews.length === 0 ? (
-            <div className="mt-5 border border-dashed border-white/20 p-6">
+            <div className="glas mt-5 border-dashed p-6">
               <p className="font-display text-2xl">Nog geen reviews online. Jij kunt de eerste zijn.</p>
               <p className="mt-3 leading-relaxed text-silver">
                 Tevreden over een beurt? Stuur een kort bericht via WhatsApp of mail.
