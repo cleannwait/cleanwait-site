@@ -25,8 +25,8 @@ export function Hero() {
             <Link href="/boeken" className="knop min-h-12 w-full sm:w-auto">
               Boek nu
             </Link>
-            <Link href="/keuzehulp" className="knop-lijn min-h-12 w-full sm:w-auto">
-              Keuzehulp
+            <Link href="/tools" className="knop-lijn min-h-12 w-full sm:w-auto">
+              Tools
             </Link>
             <a
               href={whatsappUrl("Hoi Clean&Wait, ik wil graag een afspraak maken.")}

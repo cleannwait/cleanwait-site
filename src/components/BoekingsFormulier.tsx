@@ -2,7 +2,7 @@
 
 import { FormEvent, useEffect, useState, type ReactNode } from "react";
 import { useSearchParams } from "next/navigation";
-import { pakketten, getPakket } from "@/data/pakketten";
+import { boekbarePakketten, getPakket } from "@/data/pakketten";
 import { duurLabel } from "@/lib/duur";
 import { Honeypot } from "@/components/Honeypot";
 import { VOERTUIGEN, type Voertuig } from "@/lib/validatie";
@@ -31,7 +31,8 @@ type Resultaat =
 export function BoekingsFormulier() {
   const params = useSearchParams();
   const gevraagd = params.get("pakket") ?? "";
-  const startPakket = getPakket(gevraagd)?.id ?? "";
+  const gevonden = getPakket(gevraagd);
+  const startPakket = gevonden?.boekbaar ? gevonden.id : "";
 
   const [stap, setStap] = useState(startPakket ? 2 : 1);
   const [pakketId, setPakketId] = useState(startPakket);
@@ -197,7 +198,7 @@ export function BoekingsFormulier() {
 
       {stap === 1 && (
         <div className="mt-8 space-y-3">
-          {pakketten.map((item) => {
+          {boekbarePakketten().map((item) => {
             const gekozen = item.id === pakketId;
             return (
               <button

@@ -43,15 +43,17 @@ export function localBusinessJsonLd() {
     priceRange: "€125–€195",
     currenciesAccepted: "EUR",
     openingHoursSpecification,
-    makesOffer: pakketten.map((pakket) => ({
-      "@type": "Offer",
-      name: pakket.naam,
-      description: pakket.kort,
-      priceCurrency: "EUR",
-      price: pakket.prijsVan,
-      url: `${site.url}/boeken?pakket=${pakket.id}`,
-      availability: "https://schema.org/InStock",
-    })),
+    makesOffer: pakketten
+      .filter((pakket) => pakket.prijsVan != null && pakket.prijsSoort !== "aanvraag")
+      .map((pakket) => ({
+        "@type": "Offer",
+        name: pakket.naam,
+        description: pakket.kort,
+        priceCurrency: "EUR",
+        price: pakket.prijsVan,
+        url: `${site.url}/boeken?pakket=${pakket.id}`,
+        availability: "https://schema.org/InStock",
+      })),
     slogan: "Professioneel schoon. Terwijl jij wacht of werkt.",
     knowsLanguage: "nl",
     timeZone: agenda.tijdzone,

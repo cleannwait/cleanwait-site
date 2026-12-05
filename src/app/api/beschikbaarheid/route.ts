@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 export async function GET(request: Request) {
   const url = new URL(request.url);
   const pakket = getPakket(url.searchParams.get("pakket") ?? "");
-  if (!pakket) {
+  if (!pakket || !pakket.boekbaar) {
     return NextResponse.json({ ok: false, fout: "Onbekend pakket." }, { status: 400 });
   }
 

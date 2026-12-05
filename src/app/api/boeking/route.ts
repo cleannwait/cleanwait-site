@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { site } from "@/data/config";
-import { getPakket } from "@/data/pakketten";
+import { getPakket, prijsSoortLabel } from "@/data/pakketten";
 import { duurLabel } from "@/lib/duur";
 import { bezetteMomenten, leesAgendaKoppeling, maakAfspraak, overlapt } from "@/lib/google";
 import { mailNaarKlantEnZaak } from "@/lib/mail";
@@ -60,8 +60,8 @@ export async function POST(request: Request) {
   }
 
   const pakket = getPakket(data.pakketId);
-  if (!pakket) {
-    return NextResponse.json({ ok: false, fout: "Onbekend pakket." }, { status: 400 });
+  if (!pakket || !pakket.boekbaar) {
+    return NextResponse.json({ ok: false, fout: "Dit onderdeel boek je nog niet online. Vraag de prijs even na." }, { status: 400 });
   }
   const slot = vindSlot(pakket, data.start);
   if (!slot) {
@@ -127,7 +127,7 @@ export async function POST(request: Request) {
         `Kenteken: ${data.kenteken}`,
         `Voertuig: ${data.voertuig}`,
         `Pakket: ${pakket.naam}`,
-        `Prijs: ${pakket.prijs} (${pakket.prijsSoort === "vast" ? "vaste prijs" : "richtprijs"})`,
+        `Prijs: ${pakket.prijs} (${prijsSoortLabel(pakket)})`,
         `Duur: ${duurLabel(pakket.duurMinuten)}`,
         "",
         "Aangemaakt via cleanwait.nl",
@@ -166,7 +166,7 @@ export async function POST(request: Request) {
       regelsKlant: [
         `Hoi ${data.naam},`,
         `Je afspraak staat gepland: ${wanneer}.`,
-        `Pakket: ${pakket.naam} (${pakket.prijs}, ${pakket.prijsSoort === "vast" ? "vaste prijs" : "richtprijs"}).`,
+        `Pakket: ${pakket.naam} (${pakket.prijs}, ${prijsSoortLabel(pakket)}).`,
         `Kenteken: ${data.kenteken}. Voertuig: ${data.voertuig}.`,
         `We werken op afspraak in ${site.stad}. De exacte plek bevestigen we per e-mail of WhatsApp.`,
         "Wil je verzetten? Antwoord op deze mail.",

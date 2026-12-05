@@ -1,28 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { AanbodKaarten, OpnieuwKnop, uniek } from "@/components/tools/AanbodKaarten";
+import { Quiz, type QuizVraag } from "@/components/tools/Quiz";
+import { getPakket } from "@/data/pakketten";
 
-type Wie = "particulier" | "zakelijk";
-type Wat = "binnen" | "buiten" | "allebei";
-type Vies = "licht" | "normaal" | "flink";
-type Vaak = "eenmalig" | "regelmatig";
-type AanbodId = "glans" | "compleet" | "contract" | "zakelijk";
-
-type Antwoorden = {
-  wie?: Wie;
-  wat?: Wat;
-  vies?: Vies;
-  vaak?: Vaak;
-};
-
-const vragen: {
-  sleutel: keyof Antwoorden;
-  titel: string;
-  opties: { id: string; label: string; tekst: string }[];
-}[] = [
+const vragen: QuizVraag[] = [
   {
-    sleutel: "wie",
+    id: "wie",
     titel: "Voor wie is het?",
     opties: [
       { id: "particulier", label: "Particulier", tekst: "Je eigen auto." },
@@ -30,206 +15,199 @@ const vragen: {
     ],
   },
   {
-    sleutel: "wat",
-    titel: "Wat wil je?",
+    id: "wat",
+    titel: "Wat moet er gebeuren?",
     opties: [
-      { id: "binnen", label: "Binnen", tekst: "Stoelen, matten, dashboard." },
-      { id: "buiten", label: "Buiten, glans", tekst: "Lak polijsten, meer glans." },
-      { id: "allebei", label: "Allebei", tekst: "Binnen én buiten." },
+      { id: "binnen", label: "Alleen binnen", tekst: "Stoelen, matten, dashboard." },
+      { id: "buiten", label: "Alleen buiten", tekst: "Wassen, of de lak." },
+      { id: "allebei", label: "Binnen en buiten", tekst: "Eén complete beurt." },
+      { id: "lak", label: "Vooral de lak", tekst: "Glans of krassen." },
     ],
   },
   {
-    sleutel: "vies",
-    titel: "Hoe vies is het?",
+    id: "vies",
+    titel: "Hoe vies is de binnenkant?",
     opties: [
-      { id: "licht", label: "Licht", tekst: "Stof en een doffe plek." },
-      { id: "normaal", label: "Normaal", tekst: "Gebruikssporen, hier en daar vlekken." },
-      { id: "flink", label: "Flink", tekst: "Aanslag, veel vuil of doffe lak." },
+      { id: "licht", label: "Licht", tekst: "Stof. Bijna geen vlekken." },
+      { id: "normaal", label: "Normaal", tekst: "Gebruikssporen." },
+      { id: "flink", label: "Flink", tekst: "Vlekken, modder of kruimels." },
+      { id: "nvt", label: "Doet er niet toe", tekst: "De binnenkant blijft zoals hij is." },
     ],
   },
   {
-    sleutel: "vaak",
-    titel: "Hoe vaak?",
+    id: "bekleding",
+    titel: "Wat zit er op de stoelen?",
+    opties: [
+      { id: "stof", label: "Stof", tekst: "Textiel." },
+      { id: "leer", label: "Leer", tekst: "Lederen stoelen." },
+      { id: "mix", label: "Allebei", tekst: "Deels leer, deels stof." },
+      { id: "nvt", label: "Niet van toepassing", tekst: "We doen de stoelen niet." },
+    ],
+  },
+  {
+    id: "lak",
+    titel: "Hoe is de lak?",
+    opties: [
+      { id: "goed", label: "Tevreden", tekst: "Schoon is genoeg." },
+      { id: "dof", label: "Dof", tekst: "Weinig glans." },
+      { id: "swirls", label: "Swirls", tekst: "Lichte waskrassen." },
+      { id: "krassen", label: "Duidelijke krassen", tekst: "Die wil ik aanpakken." },
+    ],
+  },
+  {
+    id: "straat",
+    titel: "Wasstraat?",
+    opties: [
+      { id: "zelden", label: "Zelden", tekst: "Eerder met de hand." },
+      { id: "soms", label: "Soms", tekst: "Af en toe." },
+      { id: "vaak", label: "Vaak", tekst: "De borstels komen vaak langs." },
+    ],
+  },
+  {
+    id: "vaak",
+    titel: "Hoe vaak wil je langskomen?",
     opties: [
       { id: "eenmalig", label: "Eenmalig", tekst: "Eén beurt." },
-      { id: "regelmatig", label: "Regelmatig", tekst: "Vaker terug, op een vast ritme." },
+      { id: "regelmatig", label: "Regelmatig", tekst: "Een vast ritme." },
+    ],
+  },
+  {
+    id: "extra",
+    titel: "Is er iets extra's?",
+    opties: [
+      { id: "geen", label: "Nee", tekst: "Dit is het." },
+      { id: "geur", label: "Geur", tekst: "Rook, muf of huisdier." },
+      { id: "dieren", label: "Dierenhaar", tekst: "Haren in stoelen en naden." },
+      { id: "velgen", label: "Vieze velgen", tekst: "Remstof die er niet afgaat." },
     ],
   },
 ];
 
-const aanbod: {
-  id: AanbodId;
-  naam: string;
-  prijs: string;
-  duur: string;
-  inbegrepen: string[];
-  href: string;
-  knop: string;
-}[] = [
-  {
-    id: "glans",
-    naam: "1-staps glans / polijsten",
-    prijs: "€125–150",
-    duur: "Ongeveer 3 uur",
-    inbegrepen: ["Eén stap polijsten", "Lak krijgt glans terug", "Geen interieurbeurt"],
-    href: "/boeken?pakket=glans",
-    knop: "Boek nu",
-  },
-  {
-    id: "compleet",
-    naam: "Particulier compleet",
-    prijs: "€140–195",
-    duur: "Ongeveer 3 uur",
-    inbegrepen: ["Binnen en buiten", "Naden, velgen, dashboard", "Prijs hangt af van formaat en staat"],
-    href: "/boeken?pakket=particulier",
-    knop: "Boek nu",
-  },
-  {
-    id: "contract",
-    naam: "Contract",
-    prijs: "Op aanvraag",
-    duur: "Vast ritme, tijd spreken we af",
-    inbegrepen: ["Zelfde soort beurt als een los pakket", "Voordeliger dan steeds los", "Het bedrag hoor je vooraf"],
-    href: "/contracten",
-    knop: "Bekijk contracten",
-  },
-  {
-    id: "zakelijk",
-    naam: "Zakelijk",
-    prijs: "Voorstel op maat",
-    duur: "Ritme spreken we af",
-    inbegrepen: ["Personenauto's en werkbusjes", "Eén aanspreekpunt", "Geen prijs op de site"],
-    href: "/zakelijk",
-    knop: "Vraag een voorstel",
-  },
-];
+const naastElkaar = ["interieur", "exterieur", "particulier", "glans"];
 
-function kies(antwoorden: Antwoorden): AanbodId {
-  if (antwoorden.wie === "zakelijk") return "zakelijk";
-  if (antwoorden.vaak === "regelmatig") return "contract";
-  if (antwoorden.wat === "buiten") return "glans";
-  return "compleet";
+function beurtIds(antwoorden: Record<string, string>): string[] {
+  const ids: string[] = [];
+  const lakZwaar = antwoorden.lak === "krassen" || (antwoorden.lak === "swirls" && antwoorden.straat === "vaak");
+  const lakLicht = antwoorden.lak === "dof" || (antwoorden.lak === "swirls" && !lakZwaar);
+  const binnen = antwoorden.wat === "binnen" || antwoorden.wat === "allebei";
+
+  if (antwoorden.wat === "binnen") {
+    if (antwoorden.vies === "flink") ids.push("extractor");
+    ids.push("interieur");
+  } else if (antwoorden.wat === "buiten") {
+    if (antwoorden.lak === "goed") ids.push("exterieur");
+    else ids.push(lakZwaar ? "correctie" : "glans");
+  } else if (antwoorden.wat === "lak") {
+    if (antwoorden.lak === "goed") ids.push("exterieur");
+    else ids.push(lakZwaar ? "correctie" : "glans");
+  } else {
+    ids.push("particulier");
+    if (lakZwaar) ids.push("correctie");
+    else if (lakLicht) ids.push("glans");
+    if (antwoorden.vies === "flink") ids.push("extractor");
+  }
+
+  if (binnen && (antwoorden.bekleding === "leer" || antwoorden.bekleding === "mix")) ids.push("leer");
+  if (antwoorden.extra === "geur" && binnen) ids.push("ozon");
+  if (antwoorden.extra === "dieren" && binnen) ids.push("haren");
+  if (antwoorden.extra === "velgen" && antwoorden.wat === "binnen") ids.push("velgen");
+  if (antwoorden.extra === "velgen" && antwoorden.wat === "lak") ids.push("velgen");
+
+  return uniek(ids);
 }
 
-function reden(antwoorden: Antwoorden, id: AanbodId): string {
-  if (id === "zakelijk") {
-    return "Voor een bedrijf maken we een voorstel. Daar staat geen bedrag op deze site.";
+function waaromTekst(antwoorden: Record<string, string>, ids: string[]): string {
+  const namen = ids
+    .map((id) => getPakket(id)?.naam)
+    .filter((naam): naam is string => Boolean(naam))
+    .join(", ");
+  if (antwoorden.wat === "lak" && antwoorden.lak === "goed") {
+    return "De lak is in orde. Polijsten kan wachten. Een exterieurbeurt is genoeg.";
   }
-  if (id === "contract") {
-    return "Je wilt vaker terug. Een contract is voordeliger dan steeds een losse beurt. Het bedrag spreken we vooraf af.";
+  if (ids.includes("correctie")) {
+    return `Duidelijke krassen of een lak die vaak door de wasstraat gaat, vragen meer dan één polijststap. We noemen geen percentage dat weggaat. Advies: ${namen}.`;
   }
-  if (id === "glans") {
-    const extra = antwoorden.vies === "flink" ? " Bij een doffe lak zit de prijs eerder aan de bovenkant." : "";
-    return `Je wilt glans op de lak, eenmalig. Dat is de polijstbeurt.${extra}`;
+  if (ids.includes("glans") && ids.includes("particulier")) {
+    return `De complete beurt maakt hem schoon. De lak is daarnaast dof of heeft lichte swirls, dus één polijststap erbij. Advies: ${namen}.`;
   }
-  const extra = antwoorden.vies === "flink" ? " Bij flink vuil rekenen we dat vooraf mee." : "";
-  return `Je wilt de auto van binnen, of binnen én buiten, in één beurt.${extra}`;
+  return `Dit sluit aan op wat je aankruiste: ${namen}. Het bedrag van een nieuwe behandeling hoor je voor we beginnen.`;
 }
 
 export function Keuzehulp() {
-  const [stap, setStap] = useState(0);
-  const [antwoorden, setAntwoorden] = useState<Antwoorden>({});
-  const klaar = stap >= vragen.length;
-  const adviesId = useMemo(() => (klaar ? kies(antwoorden) : null), [klaar, antwoorden]);
-  const advies = aanbod.find((item) => item.id === adviesId);
-  const vraag = vragen[stap];
-  const voortgang = klaar ? 100 : Math.round((stap / vragen.length) * 100);
-
-  function kiesOptie(id: string) {
-    if (!vraag) return;
-    setAntwoorden((huidig) => ({ ...huidig, [vraag.sleutel]: id }));
-    setStap((huidig) => huidig + 1);
-  }
-
   return (
-    <div>
-      <div className="mb-6">
-        <div className="flex items-center justify-between text-sm text-silver">
-          <span>{klaar ? "Klaar" : `Vraag ${stap + 1} van ${vragen.length}`}</span>
-          <span>{voortgang}%</span>
-        </div>
-        <div className="mt-2 h-2 bg-white/10" role="progressbar" aria-valuenow={voortgang} aria-valuemin={0} aria-valuemax={100}>
-          <div className="h-full bg-brand shadow-[0_0_12px_#e10613] transition-[width] duration-300" style={{ width: `${voortgang}%` }} />
-        </div>
-      </div>
+    <Quiz
+      vragen={vragen}
+      uitslag={(antwoorden, opnieuw) => {
+        const ids = beurtIds(antwoorden);
+        const zakelijk = antwoorden.wie === "zakelijk";
+        const contract = !zakelijk && antwoorden.vaak === "regelmatig";
+        const ritme = antwoorden.straat === "vaak" || antwoorden.vies === "flink" ? "ongeveer elke maand" : "elke paar maanden";
 
-      {!klaar && vraag && (
-        <div>
-          <h2 className="font-display text-3xl sm:text-5xl">{vraag.titel}</h2>
-          <div className="mt-6 grid gap-3 sm:grid-cols-2">
-            {vraag.opties.map((optie) => {
-              const gekozen = antwoorden[vraag.sleutel] === optie.id;
-              return (
-                <button
-                  key={optie.id}
-                  type="button"
-                  onClick={() => kiesOptie(optie.id)}
-                  className={`glas min-h-28 px-5 py-5 text-left ${gekozen ? "border-brand shadow-[0_0_24px_rgba(225,6,19,0.45)]" : ""}`}
-                >
-                  <span className="block font-display text-2xl">{optie.label}</span>
-                  <span className="mt-1 block text-sm text-silver">{optie.tekst}</span>
-                </button>
-              );
-            })}
-          </div>
-          {stap > 0 && (
-            <button type="button" className="knop-lijn mt-6 min-h-12" onClick={() => setStap((huidig) => huidig - 1)}>
-              Vorige vraag
-            </button>
-          )}
-        </div>
-      )}
-
-      {klaar && advies && (
-        <div>
-          <p className="kicker">Ons advies</p>
-          <h2 className="neon-tekst mt-2 font-display text-4xl text-brand sm:text-5xl">{advies.naam}</h2>
-          <p className="mt-3 font-display text-3xl">{advies.prijs}</p>
-          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-silver">{reden(antwoorden, advies.id)}</p>
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-            <Link href={advies.href} className="knop min-h-12">
-              {advies.knop}
-            </Link>
-            <button
-              type="button"
-              className="knop-lijn min-h-12"
-              onClick={() => {
-                setStap(0);
-                setAntwoorden({});
-              }}
-            >
-              Opnieuw
-            </button>
-          </div>
-
-          <h3 className="mt-12 font-display text-2xl sm:text-3xl">Naast elkaar</h3>
-          <p className="mt-2 text-silver">Het advies licht op. De andere opties blijven zichtbaar.</p>
-          <div className="mt-6 grid gap-4 lg:grid-cols-4">
-            {aanbod.map((item) => {
-              const aanbevolen = item.id === advies.id;
-              return (
-                <article
-                  key={item.id}
-                  className={`glas flex flex-col p-5 ${aanbevolen ? "border-brand shadow-[0_0_28px_rgba(225,6,19,0.45)]" : "opacity-80"}`}
-                >
-                  {aanbevolen ? <p className="kicker">Advies</p> : <p className="text-xs uppercase tracking-[0.2em] text-mute">Optie</p>}
-                  <h4 className="mt-2 font-display text-2xl leading-tight">{item.naam}</h4>
-                  <p className={`mt-3 font-display text-2xl ${aanbevolen ? "neon-tekst text-brand" : ""}`}>{item.prijs}</p>
-                  <p className="mt-2 text-sm text-mute">{item.duur}</p>
-                  <ul className="mt-4 space-y-2 text-sm text-silver">
-                    {item.inbegrepen.map((punt) => (
-                      <li key={punt}>{punt}</li>
-                    ))}
-                  </ul>
-                  <Link href={item.href} className={`${aanbevolen ? "knop" : "knop-lijn"} mt-5 min-h-12`}>
-                    {item.knop}
+        return (
+          <div>
+            <p className="kicker">Keuzehulp</p>
+            {zakelijk ? (
+              <>
+                <h2 className="neon-tekst mt-2 font-display text-4xl text-brand sm:text-5xl">Zakelijk</h2>
+                <p className="mt-4 max-w-2xl text-lg leading-relaxed text-silver">
+                  Voor een bedrijf maken we een voorstel. Daar staat geen bedrag op deze site. Het hangt af van het aantal
+                  voertuigen, hoe vies ze zijn en hoe vaak we komen.
+                </p>
+                <Link href="/zakelijk" className="knop mt-6 min-h-12 max-sm:w-[calc(100%-3.5rem)]">
+                  Vraag een voorstel
+                </Link>
+                <p className="mt-8 text-silver">Dit soort werk past bij je antwoorden. De prijs op de pakketpagina is niet het zakelijke voorstel.</p>
+                <AanbodKaarten ids={ids} toonPrijs={false} />
+              </>
+            ) : (
+              <>
+                <h2 className="mt-2 font-display text-3xl sm:text-5xl">
+                  {contract ? "Een vast ritme" : "Dit past bij je antwoorden"}
+                </h2>
+                <p className="mt-4 max-w-2xl text-lg leading-relaxed text-silver">
+                  {contract
+                    ? `Je wilt vaker terug, ${ritme}. Een contract heeft geen bedrag op deze site. We spreken het af, en het is voordeliger dan steeds los. De beurt zelf staat hieronder.`
+                    : waaromTekst(antwoorden, ids)}
+                </p>
+                {contract && (
+                  <Link href="/contracten" className="knop mt-6 min-h-12 max-sm:w-[calc(100%-3.5rem)]">
+                    Bekijk contracten
                   </Link>
-                </article>
-              );
-            })}
+                )}
+                <AanbodKaarten ids={ids} />
+              </>
+            )}
+
+            <h3 className="mt-12 font-display text-2xl sm:text-3xl">Naast elkaar</h3>
+            <p className="mt-2 max-w-2xl text-silver">
+              De vier hoofdpaden. Wat bij jouw antwoorden hoort, licht op. Prijzen komen uit het aanbod. Een contract en een zakelijk voorstel hebben geen eurobedrag.
+            </p>
+            <div className="mt-6 grid gap-4 lg:grid-cols-4">
+              {naastElkaar.map((id) => {
+                const item = getPakket(id);
+                if (!item) return null;
+                const aanbevolen = ids.includes(id);
+                return (
+                  <article
+                    key={id}
+                    className={`glas flex flex-col p-5 ${aanbevolen ? "border-brand shadow-[0_0_28px_rgba(225,6,19,0.45)]" : "opacity-80"}`}
+                  >
+                    <p className={aanbevolen ? "kicker" : "text-xs uppercase tracking-[0.2em] text-mute"}>
+                      {aanbevolen ? "In je advies" : item.voor}
+                    </p>
+                    <h4 className="mt-2 font-display text-2xl leading-tight">{item.naam}</h4>
+                    <p className={`mt-3 font-display text-2xl ${aanbevolen ? "neon-tekst text-brand" : ""}`}>{item.prijs}</p>
+                    <p className="mt-3 text-sm text-silver">{item.kort}</p>
+                  </article>
+                );
+              })}
+            </div>
+            <div className="mt-6">
+              <OpnieuwKnop onClick={opnieuw} />
+            </div>
           </div>
-        </div>
-      )}
-    </div>
+        );
+      }}
+    />
   );
 }

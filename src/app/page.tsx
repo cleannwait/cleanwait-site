@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Hero } from "@/components/Hero";
 import { Onthul } from "@/components/Onthul";
 import { site } from "@/data/config";
-import { pakketten } from "@/data/pakketten";
+import { boekbarePakketten } from "@/data/pakketten";
 import { whatsappUrl } from "@/lib/tekst";
 
 const stappen = [
@@ -52,15 +52,23 @@ export default function HomePage() {
       <section className="border-t border-brand/30">
         <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8">
           <Onthul>
-            <div className="glas flex flex-col gap-5 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
-              <div>
-                <p className="kicker">Keuzehulp</p>
-                <h2 className="mt-2 font-display text-3xl sm:text-4xl">Welk pakket past bij jou?</h2>
-                <p className="mt-2 max-w-lg text-silver">Vier korte vragen. Je ziet meteen welk aanbod past, naast de andere opties.</p>
+            <div className="glas flex flex-col gap-5 p-6 sm:p-8">
+              <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <p className="kicker">Tools</p>
+                  <h2 className="mt-2 font-display text-3xl sm:text-4xl">Welke beurt past?</h2>
+                  <p className="mt-2 max-w-lg text-silver">Lak, interieur, een pakket of een vast ritme. Elke tool eindigt met een advies.</p>
+                </div>
+                <Link href="/tools" className="knop min-h-12 w-full sm:w-auto">
+                  Naar de tools
+                </Link>
               </div>
-              <Link href="/keuzehulp" className="knop min-h-12 w-full sm:w-auto">
-                Start de keuzehulp
-              </Link>
+              <ul className="grid gap-3 sm:grid-cols-2">
+                <li><Link href="/tools/polijsten" className="text-paper underline decoration-brand underline-offset-4">Polijstadvies</Link></li>
+                <li><Link href="/tools/interieur" className="text-paper underline decoration-brand underline-offset-4">Stoelen en interieur</Link></li>
+                <li><Link href="/keuzehulp" className="text-paper underline decoration-brand underline-offset-4">Keuzehulp</Link></li>
+                <li><Link href="/tools/onderhoud" className="text-paper underline decoration-brand underline-offset-4">Hoe vaak onderhoud?</Link></li>
+              </ul>
             </div>
           </Onthul>
         </div>
@@ -75,7 +83,7 @@ export default function HomePage() {
             </Link>
           </div>
           <ul className="mt-6 grid gap-4 md:grid-cols-2">
-            {pakketten.map((pakket) => (
+            {boekbarePakketten().map((pakket) => (
               <li key={pakket.id} className="glas p-5">
                 <p className="text-sm text-silver">{pakket.naam}</p>
                 <p className="neon-tekst mt-1 font-display text-4xl text-brand">{pakket.prijs}</p>

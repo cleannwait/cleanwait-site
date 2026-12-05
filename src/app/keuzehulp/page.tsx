@@ -4,7 +4,7 @@ import { paginaMeta } from "@/lib/seo";
 export const metadata = paginaMeta({
   titel: "Keuzehulp",
   beschrijving:
-    "Vier korte vragen. Je ziet of een glansbeurt, een complete beurt, een contract of een zakelijk voorstel past.",
+    "Acht vragen over je auto. Je ziet welke beurt past: particulier, een contract of een zakelijk voorstel.",
   pad: "/keuzehulp",
 });
 
@@ -16,8 +16,8 @@ export default function KeuzehulpPage() {
         <p className="kicker">Keuzehulp</p>
         <h1 className="mt-3 max-w-3xl font-display text-4xl leading-tight sm:text-6xl">Welk pakket past bij jou?</h1>
         <p className="mt-4 max-w-2xl text-silver">
-          Tik een antwoord. We wijzen één optie aan: glans, compleet, een contract of zakelijk. Prijzen met een streepje zijn
-          richtprijzen. Een contract en een zakelijk voorstel hebben geen bedrag op de site.
+          Acht vragen over binnen, buiten, lak en hoe vaak je terugkomt. Een contract en een zakelijk voorstel hebben geen
+          bedrag op de site. Andere prijzen komen uit het aanbod. Wat nog niet vaststaat, is prijs op aanvraag.
         </p>
         <div className="mt-10">
           <Keuzehulp />
