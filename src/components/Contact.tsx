@@ -71,11 +71,11 @@ export function Contact() {
               <Honeypot value={cwHp} onChange={setCwHp} />
               <div>
                 <label className="lbl" htmlFor="contact-naam">Naam</label>
-                <input id="contact-naam" className="veld" autoComplete="name" placeholder="Sam de Vries" value={naam} onChange={(event) => setNaam(event.target.value)} required />
+                <input id="contact-naam" className="veld" autoComplete="name" placeholder="Je naam" value={naam} onChange={(event) => setNaam(event.target.value)} required />
               </div>
               <div>
                 <label className="lbl" htmlFor="contact-email">E-mail</label>
-                <input id="contact-email" className="veld" type="email" autoComplete="email" placeholder="sam@example.com" value={email} onChange={(event) => setEmail(event.target.value)} required />
+                <input id="contact-email" className="veld" type="email" autoComplete="email" placeholder="naam@email.nl" value={email} onChange={(event) => setEmail(event.target.value)} required />
               </div>
               <div>
                 <label className="lbl" htmlFor="contact-bericht">Bericht</label>

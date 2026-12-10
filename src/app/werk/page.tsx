@@ -19,7 +19,7 @@ export default function WerkPage() {
       <div className="mx-auto max-w-6xl px-5 pt-14 sm:px-8 sm:pt-20">
         <p className="kicker">Geleverd werk</p>
         <h1 className="mt-3 font-display text-4xl leading-tight sm:text-6xl">Voor en na</h1>
-        <p className="mt-4 max-w-xl text-silver">Echte foto&apos;s. Sleep de lijn. We verzinnen geen resultaten.</p>
+        <p className="mt-4 max-w-xl text-silver">Echte foto&apos;s van uitgevoerde beurten. Sleep de lijn om voor en na te vergelijken.</p>
       </div>
       <VoorNa kop={false} />
 

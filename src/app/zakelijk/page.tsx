@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { OfferteFormulier } from "@/components/OfferteFormulier";
 import { Acties } from "@/components/Acties";
 import { paginaMeta } from "@/lib/seo";
@@ -18,7 +19,11 @@ export default function ZakelijkPage() {
         <h1 className="neon-tekst mt-3 font-display text-4xl leading-tight text-brand-text sm:text-6xl">Zakelijk</h1>
         <p className="mt-5 text-lg leading-relaxed text-silver">
           Personenauto&apos;s en werkbusjes of bedrijfsbussen, op een ritme dat bij het werk past.
-          Op deze pagina staan geen prijzen. Je krijgt eerst een voorstel.
+          Op deze pagina staan geen prijzen. Je krijgt eerst een voorstel. Twijfel je wat een auto nodig heeft? De{" "}
+          <Link href="/keuzehulp" className="text-paper underline decoration-brand underline-offset-4">
+            keuzehulp
+          </Link>{" "}
+          staat bij Tools. Een bedrijf krijgt daarna alsnog een voorstel.
         </p>
 
         <div className="mt-10 space-y-8">

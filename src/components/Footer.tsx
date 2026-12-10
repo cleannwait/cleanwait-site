@@ -8,7 +8,7 @@ export function Footer() {
   const appLink = whatsappUrl("Hoi Clean&Wait, ik heb een vraag.");
   const jaar = new Date().getFullYear();
   return (
-    <footer className="donkere-balk border-t border-brand/40 bg-ink pb-24">
+    <footer className="donkere-balk border-t border-brand/40 bg-ink pb-28 sm:pb-24">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-[1.3fr_1fr_1fr]">
         <div>
           <Image src="/logo.jpg" alt="Clean&Wait" width={320} height={320} className="h-36 w-36 rounded-4xl object-cover" />
