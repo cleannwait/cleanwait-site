@@ -71,15 +71,15 @@ export function Contact() {
               <Honeypot value={cwHp} onChange={setCwHp} />
               <div>
                 <label className="lbl" htmlFor="contact-naam">Naam</label>
-                <input id="contact-naam" className="veld" autoComplete="name" placeholder="Bijv. Sam de Vries" value={naam} onChange={(event) => setNaam(event.target.value)} required />
+                <input id="contact-naam" className="veld" autoComplete="name" placeholder="Sam de Vries" value={naam} onChange={(event) => setNaam(event.target.value)} required />
               </div>
               <div>
                 <label className="lbl" htmlFor="contact-email">E-mail</label>
-                <input id="contact-email" className="veld" type="email" autoComplete="email" placeholder="Bijv. sam@example.com" value={email} onChange={(event) => setEmail(event.target.value)} required />
+                <input id="contact-email" className="veld" type="email" autoComplete="email" placeholder="sam@example.com" value={email} onChange={(event) => setEmail(event.target.value)} required />
               </div>
               <div>
                 <label className="lbl" htmlFor="contact-bericht">Bericht</label>
-                <textarea id="contact-bericht" className="veld min-h-36" placeholder="Bijv. Hebben jullie zaterdag plek voor een interieurreiniging?" value={bericht} onChange={(event) => setBericht(event.target.value)} required />
+                <textarea id="contact-bericht" className="veld min-h-36" placeholder="Hebben jullie zaterdag plek voor een interieurreiniging?" value={bericht} onChange={(event) => setBericht(event.target.value)} required />
               </div>
               {fout && <p className="text-sm text-brand-text" role="alert">{fout}</p>}
               <button className="knop w-full sm:w-auto" type="submit" disabled={bezig}>
