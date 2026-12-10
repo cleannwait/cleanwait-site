@@ -10,7 +10,7 @@ export function Hero() {
       <div className="streep top-8" />
       <div className="relative mx-auto grid max-w-6xl items-center gap-8 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[auto_1fr] lg:gap-14 lg:py-20">
         <div className="order-2 mx-auto hidden w-72 lg:order-none lg:mx-0 lg:block">
-          <img src="/logo.jpg" alt="Clean&Wait, monogram CW" width={288} height={288} className="w-full rounded-2xl" />
+          <img src="/logo.jpg" alt="Clean&Wait, monogram CW" width={288} height={288} className="w-full rounded-4xl" />
         </div>
         <div>
           <h1 className="font-display text-5xl leading-[0.92] tracking-tight sm:text-7xl">

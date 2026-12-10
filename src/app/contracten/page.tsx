@@ -11,7 +11,7 @@ export const metadata = paginaMeta({
 export default function ContractenPage() {
   return (
     <article className="relative overflow-hidden">
-      <img src="/logo.jpg" alt="" className="pointer-events-none absolute -right-8 top-6 w-48 rounded-2xl opacity-[0.14] sm:w-72" />
+      <img src="/logo.jpg" alt="" className="pointer-events-none absolute -right-8 top-6 w-48 rounded-4xl opacity-[0.14] sm:w-72" />
       <div className="relative mx-auto max-w-3xl px-5 py-14 sm:px-8 sm:py-20">
         <p className="kicker">Particulier</p>
         <h1 className="mt-3 font-display text-4xl leading-tight sm:text-6xl">

@@ -104,7 +104,7 @@ function Vergelijker({
   return (
     <div
       ref={vlak}
-      className={`rounded-2xl ${vlakClassName}`}
+      className={`rounded-4xl ${vlakClassName}`}
       style={verhouding ? { aspectRatio: verhouding } : undefined}
       role="slider"
       tabIndex={0}
