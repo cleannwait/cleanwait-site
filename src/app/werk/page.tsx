@@ -13,6 +13,7 @@ export const metadata = paginaMeta({
 });
 
 export default function WerkPage() {
+  const appLink = whatsappUrl("Hoi Clean&Wait, ik wil een korte review sturen.");
   return (
     <>
       <div className="mx-auto max-w-6xl px-5 pt-14 sm:px-8 sm:pt-20">
@@ -29,18 +30,20 @@ export default function WerkPage() {
             <div className="glas mt-5 border-dashed p-6">
               <p className="font-display text-2xl">Nog geen reviews online. Jij kunt de eerste zijn.</p>
               <p className="mt-3 leading-relaxed text-silver">
-                Tevreden over een beurt? Stuur een kort bericht via WhatsApp of mail.
+                Tevreden over een beurt? Stuur ons een kort bericht.
                 We plaatsen alleen echte reacties, en alleen als jij dat wilt. Geen verzonnen cijfers.
               </p>
               <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-                <a
-                  className="knop min-h-12"
-                  href={whatsappUrl("Hoi Clean&Wait, ik wil een korte review sturen.")}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Appen via WhatsApp
-                </a>
+                {appLink && (
+                  <a
+                    className="knop min-h-12"
+                    href={appLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Appen via WhatsApp
+                  </a>
+                )}
                 <a className="knop-lijn min-h-12" href={`mailto:${site.email}?subject=Review`}>
                   Mail ons
                 </a>

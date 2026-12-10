@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getPakket, prijsSoortLabel, type Pakket } from "@/data/pakketten";
 import { duurLabel } from "@/lib/duur";
-import { whatsappUrl } from "@/lib/tekst";
+import { mailtoUrl, whatsappUrl } from "@/lib/tekst";
 
 export function uniek(ids: string[]): string[] {
   return [...new Set(ids)];
@@ -57,7 +57,7 @@ export function AanbodKaarten({
             ) : toonPrijs ? (
               <a
                 className="knop-lijn mt-5 min-h-12 max-sm:w-[calc(100%-3.5rem)]"
-                href={whatsappUrl(`Hoi Clean&Wait, wat kost ${item.naam}?`)}
+                href={whatsappUrl(`Hoi Clean&Wait, wat kost ${item.naam}?`) ?? mailtoUrl("Prijs aanvragen", `Hoi Clean&Wait, wat kost ${item.naam}?`)}
                 target="_blank"
                 rel="noopener noreferrer"
               >

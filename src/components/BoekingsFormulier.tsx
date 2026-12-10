@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useEffect, useState, type ReactNode } from "react";
+import { FormEvent, useEffect, useRef, useState, type ReactNode } from "react";
 import { useSearchParams } from "next/navigation";
 import { boekbarePakketten, getPakket } from "@/data/pakketten";
 import { duurLabel } from "@/lib/duur";
@@ -25,7 +25,7 @@ type AgendaData = {
 };
 type Resultaat =
   | { modus: "agenda"; wanneer: string; samenvatting: string; emailVerstuurd: boolean; email?: string }
-  | { modus: "fallback"; reden?: string; wanneer: string; samenvatting: string; whatsappUrl: string; mailtoUrl: string }
+  | { modus: "fallback"; reden?: string; wanneer: string; samenvatting: string; whatsappUrl?: string; mailtoUrl: string }
   | { modus: "stil" };
 
 export function BoekingsFormulier() {
@@ -51,6 +51,14 @@ export function BoekingsFormulier() {
   const [fout, setFout] = useState("");
   const [bezig, setBezig] = useState(false);
   const [resultaat, setResultaat] = useState<Resultaat | null>(null);
+
+  const stapKop = useRef<HTMLHeadingElement>(null);
+  const laatsteStap = useRef(stap);
+
+  useEffect(() => {
+    if (laatsteStap.current !== stap || resultaat) stapKop.current?.focus();
+    laatsteStap.current = stap;
+  }, [stap, resultaat]);
 
   const pakket = getPakket(pakketId);
 
@@ -125,7 +133,7 @@ export function BoekingsFormulier() {
   if (resultaat?.modus === "stil") {
     return (
       <Kader>
-        <h1 className="font-display text-4xl">Bedankt</h1>
+        <h1 ref={stapKop} tabIndex={-1} className="font-display text-4xl">Bedankt</h1>
         <p className="mt-3 text-silver">We hebben je verzoek.</p>
       </Kader>
     );
@@ -135,7 +143,7 @@ export function BoekingsFormulier() {
     return (
       <Kader>
         <p className="kicker">Afspraak</p>
-        <h1 className="mt-3 font-display text-4xl sm:text-5xl">Je staat in de agenda</h1>
+        <h1 ref={stapKop} tabIndex={-1} className="mt-3 font-display text-4xl sm:text-5xl">Je staat in de agenda</h1>
         <p className="mt-4 text-lg text-paper">{resultaat.wanneer}</p>
         <p className="mt-2 text-silver">{resultaat.samenvatting}</p>
         <p className="mt-4 text-silver">
@@ -151,22 +159,23 @@ export function BoekingsFormulier() {
   }
 
   if (resultaat?.modus === "fallback") {
-    const titel = resultaat.reden === "agenda-fout" ? "We hebben je voorkeur" : "Bijna rond";
     const tekst =
       resultaat.reden === "agenda-fout"
         ? "De agenda reageerde niet, dus de afspraak is nog niet vastgezet. Stuur je aanvraag hieronder, dan plannen we hem handmatig."
-        : "De automatische agenda is nog niet actief. Stuur je voorkeur hieronder. We bevestigen het moment persoonlijk.";
+        : "Open hieronder het ingevulde bericht en verstuur het zelf. We bevestigen je voorkeursmoment persoonlijk.";
     return (
       <Kader>
         <p className="kicker">Afspraak</p>
-        <h1 className="mt-3 font-display text-4xl sm:text-5xl">{titel}</h1>
+        <h1 ref={stapKop} tabIndex={-1} className="mt-3 font-display text-4xl sm:text-5xl">Verstuur je aanvraag</h1>
         <p className="mt-4 text-silver">{tekst}</p>
         <p className="mt-4 text-paper">{resultaat.wanneer}</p>
         <p className="mt-1 text-sm text-mute">{resultaat.samenvatting}</p>
         <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-          <a className="knop" href={resultaat.whatsappUrl} target="_blank" rel="noopener noreferrer">
+          {resultaat.whatsappUrl && (
+            <a className="knop" href={resultaat.whatsappUrl} target="_blank" rel="noopener noreferrer">
             Appen via WhatsApp
           </a>
+          )}
           <a className="knop-lijn" href={resultaat.mailtoUrl}>
             Stuur via e-mail
           </a>
@@ -189,7 +198,7 @@ export function BoekingsFormulier() {
           const actief = stap === nummer;
           const klaar = stap > nummer;
           return (
-            <li key={label} className={actief ? "text-brand" : klaar ? "text-paper" : "text-white/35"}>
+            <li key={label} aria-current={actief ? "step" : undefined} className={actief ? "text-brand-text" : klaar ? "text-paper" : "text-mute"}>
               0{nummer} {label}
             </li>
           );
@@ -197,7 +206,8 @@ export function BoekingsFormulier() {
       </ol>
 
       {stap === 1 && (
-        <div className="mt-8 space-y-3">
+        <div className="boekingsstap mt-8 space-y-3">
+          <h2 ref={stapKop} tabIndex={-1} className="mb-4 font-display text-2xl">Kies een pakket</h2>
           {boekbarePakketten().map((item) => {
             const gekozen = item.id === pakketId;
             return (
@@ -208,14 +218,14 @@ export function BoekingsFormulier() {
                 className={`block w-full border p-4 text-left ${gekozen ? "border-brand bg-white/[0.03]" : "border-white/15"}`}
                 aria-pressed={gekozen}
               >
-                <span className="flex items-start justify-between gap-4">
+                <span className="flex flex-col items-start gap-2 sm:flex-row sm:justify-between sm:gap-4">
                   <span>
                     <span className="kicker">{item.voor}</span>
                     <span className="mt-1 block font-display text-2xl">{item.naam}</span>
                     <span className="mt-1 block text-sm text-silver">{item.kort}</span>
                   </span>
-                  <span className="text-right">
-                    <span className="block font-display text-2xl">{item.prijs}</span>
+                  <span className="shrink-0 sm:text-right">
+                    <span className="block whitespace-nowrap font-display text-2xl">{item.prijs}</span>
                     <span className="text-xs text-mute">{duurLabel(item.duurMinuten)}</span>
                   </span>
                 </span>
@@ -231,13 +241,14 @@ export function BoekingsFormulier() {
       )}
 
       {stap === 2 && pakket && (
-        <div className="mt-8">
+        <div className="boekingsstap mt-8">
+          <h2 ref={stapKop} tabIndex={-1} className="mb-4 font-display text-2xl">Kies een moment</h2>
           <p className="text-sm text-silver">
             {pakket.naam} · {pakket.prijs} · {duurLabel(pakket.duurMinuten)}. De tijd is het startmoment.
           </p>
-          {!configured && (
+          {dagen && !configured && !fout && (
             <p className="mt-3 text-sm text-mute">
-              De online agenda is nog niet gekoppeld. Kies een voorkeurstijd. Je aanvraag gaat daarna via WhatsApp of e-mail.
+              De online agenda is nog niet gekoppeld. Kies een voorkeurstijd. Je kunt je aanvraag in de laatste stap zelf versturen.
             </p>
           )}
           {agendaFout && (
@@ -245,8 +256,8 @@ export function BoekingsFormulier() {
               De agenda reageerde niet. Kies een voorkeur, we bevestigen het moment persoonlijk.
             </p>
           )}
-          {laden && <p className="mt-6 text-silver">Momenten laden…</p>}
-          {fout && <p className="mt-4 text-sm text-brand" role="alert">{fout}</p>}
+          <p role="status" className={laden ? "mt-6 text-silver" : "sr-only"}>{laden ? "Momenten laden…" : ""}</p>
+          {fout && <p className="mt-4 text-sm text-brand-text" role="alert">{fout}</p>}
           {dagen && (
             <>
               <div className="mt-6 flex gap-2 overflow-x-auto pb-2">
@@ -257,6 +268,7 @@ export function BoekingsFormulier() {
                       key={dag.datum}
                       type="button"
                       disabled={!dag.open}
+                      aria-pressed={gekozen}
                       onClick={() => {
                         setDatum(dag.datum);
                         setStart("");
@@ -279,6 +291,7 @@ export function BoekingsFormulier() {
                       key={slot.start}
                       type="button"
                       disabled={!slot.beschikbaar}
+                      aria-pressed={start === slot.start}
                       onClick={() => setStart(slot.start)}
                       className={`border px-2 py-3 text-sm ${
                         start === slot.start ? "border-brand bg-brand text-white" : "border-white/15"
@@ -306,14 +319,15 @@ export function BoekingsFormulier() {
       )}
 
       {stap === 3 && pakket && gekozenSlot && (
-        <form onSubmit={bevestig} className="relative mt-8 space-y-4">
+        <form onSubmit={bevestig} className="boekingsstap relative mt-8 space-y-4">
+          <h2 ref={stapKop} tabIndex={-1} className="mb-4 font-display text-2xl">Vul je gegevens in</h2>
           <Honeypot value={cwHp} onChange={setCwHp} />
           <div className="border border-white/10 bg-panel p-4 text-sm">
             <p className="font-display text-2xl">{pakket.naam}</p>
             <p className="mt-1 text-silver">
               {gekozenDag?.weekdagKort} {gekozenDag?.dagNummer} {gekozenDag?.maand} · {gekozenSlot.label} · {pakket.prijs}
             </p>
-            <button type="button" className="mt-2 text-brand" onClick={() => setStap(2)}>
+            <button type="button" className="mt-2 text-brand-text" onClick={() => setStap(2)}>
               Moment wijzigen
             </button>
           </div>
@@ -343,13 +357,13 @@ export function BoekingsFormulier() {
               </select>
             </div>
           </div>
-          {fout && <p className="text-sm text-brand" role="alert">{fout}</p>}
+          {fout && <p className="text-sm text-brand-text" role="alert">{fout}</p>}
           <div className="flex flex-col gap-3 pr-20 sm:flex-row sm:pr-0">
             <button type="button" className="knop-lijn" onClick={() => setStap(2)}>
               Terug
             </button>
             <button type="submit" className="knop" disabled={bezig}>
-              {bezig ? "Bezig…" : configured && !agendaFout ? "Bevestig afspraak" : "Verstuur aanvraag"}
+              {bezig ? "Bezig…" : configured && !agendaFout ? "Bevestig afspraak" : "Doorgaan naar versturen"}
             </button>
           </div>
         </form>

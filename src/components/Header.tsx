@@ -2,37 +2,61 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { menu } from "@/data/menu";
 import { site } from "@/data/config";
 import { whatsappUrl } from "@/lib/tekst";
 
 export function Header() {
+  const appLink = whatsappUrl("Hoi Clean&Wait, ik wil graag een afspraak maken.");
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const header = useRef<HTMLElement>(null);
+  const menuKnop = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
 
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [open]);
+    if (!open || !header.current) return;
+    const buitenMenu = [...document.body.children].filter(
+      (element): element is HTMLElement =>
+        element instanceof HTMLElement && element !== header.current && !element.inert,
+    );
+    const eerdereOverflow = document.body.style.overflow;
+    buitenMenu.forEach((element) => { element.inert = true; });
+    document.body.style.overflow = "hidden";
 
-  useEffect(() => {
-    if (!open) return;
-    const sluit = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+    const bedienMenu = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setOpen(false);
+        menuKnop.current?.focus();
+      }
+      if (event.key !== "Tab") return;
+      const acties = header.current?.querySelectorAll<HTMLElement>("a[href], button");
+      if (!acties?.length) return;
+      const eerste = acties[0];
+      const laatste = acties[acties.length - 1];
+      if (event.shiftKey && document.activeElement === eerste) {
+        event.preventDefault();
+        laatste.focus();
+      } else if (!event.shiftKey && document.activeElement === laatste) {
+        event.preventDefault();
+        eerste.focus();
+      }
     };
-    window.addEventListener("keydown", sluit);
-    return () => window.removeEventListener("keydown", sluit);
+    window.addEventListener("keydown", bedienMenu);
+    return () => {
+      buitenMenu.forEach((element) => { element.inert = false; });
+      document.body.style.overflow = eerdereOverflow;
+      window.removeEventListener("keydown", bedienMenu);
+    };
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-50">
+    <header ref={header} className="sticky top-0 z-50">
       <div className={`${open ? "fixed inset-x-0 top-0 z-[70]" : ""} border-b border-brand/40 bg-black/90 backdrop-blur-md`}>
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-8">
           <Link href="/" className="flex min-w-0 items-center gap-3" onClick={() => setOpen(false)}>
@@ -51,10 +75,11 @@ export function Header() {
               Boek nu
             </Link>
             <button
+              ref={menuKnop}
               type="button"
               className="flex h-12 w-12 items-center justify-center border border-brand/70 shadow-[0_0_16px_rgba(225,6,19,0.45)]"
               aria-expanded={open}
-              aria-controls="hoofdmenu"
+              aria-controls={open ? "hoofdmenu" : undefined}
               aria-label={open ? "Menu sluiten" : "Menu openen"}
               onClick={() => setOpen((waarde) => !waarde)}
             >
@@ -106,14 +131,16 @@ export function Header() {
             <Link href="/boeken" className="knop min-h-12" onClick={() => setOpen(false)}>
               Boek nu
             </Link>
-            <a
-              className="knop-lijn min-h-12"
-              href={whatsappUrl("Hoi Clean&Wait, ik wil graag een afspraak maken.")}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Appen via WhatsApp
-            </a>
+            {appLink && (
+              <a
+                className="knop-lijn min-h-12"
+                href={appLink}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Appen via WhatsApp
+              </a>
+            )}
             <a className="knop-lijn min-h-12" href={`mailto:${site.email}`}>
               Mail ons
             </a>

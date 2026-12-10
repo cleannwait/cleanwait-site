@@ -7,6 +7,7 @@
   --color-silver: #c8c8d0;
   --color-mute: #9a9aa4;
   --color-brand: #e10613;
+  --color-brand-text: #ff6268;
 }
 
 html {
@@ -38,7 +39,7 @@ section[id] {
   font-weight: 600;
   letter-spacing: 0.28em;
   text-transform: uppercase;
-  color: #e10613;
+  color: var(--color-brand-text);
 }
 
 .veld {
@@ -92,7 +93,7 @@ section[id] {
 }
 
 .knop:hover {
-  background: #ff2430;
+  background: #c90815;
   box-shadow: 0 0 28px rgba(225, 6, 19, 0.75);
 }
 
@@ -283,4 +284,22 @@ dialog::backdrop {
     animation: none;
   }
   .logo-sweep::after { display: none; }
+}
+
+@keyframes boekingsstap-in {
+  from { opacity: 0.85; }
+  to { opacity: 1; }
+}
+
+.boekingsstap {
+  animation: boekingsstap-in 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @keyframes boekingsstap-in {
+    from { opacity: 0.95; }
+    to { opacity: 1; }
+  }
+
+  .boekingsstap { animation-duration: 80ms; }
 }

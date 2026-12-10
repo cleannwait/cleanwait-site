@@ -5,6 +5,7 @@ import { menu } from "@/data/menu";
 import { whatsappUrl } from "@/lib/tekst";
 
 export function Footer() {
+  const appLink = whatsappUrl("Hoi Clean&Wait, ik heb een vraag.");
   const jaar = new Date().getFullYear();
   return (
     <footer className="border-t border-brand/40 pb-24">
@@ -29,11 +30,13 @@ export function Footer() {
           <p className="kicker">Contact</p>
           <ul className="mt-4 space-y-2 text-sm text-silver">
             <li><a className="hover:text-white" href={`mailto:${site.email}`}>{site.email}</a></li>
-            <li>
-              <a className="hover:text-white" href={whatsappUrl("Hoi Clean&Wait, ik heb een vraag.")} target="_blank" rel="noopener noreferrer">
-                Appen via WhatsApp
-              </a>
-            </li>
+            {appLink && (
+              <li>
+                <a className="hover:text-white" href={appLink} target="_blank" rel="noopener noreferrer">
+                  Appen via WhatsApp
+                </a>
+              </li>
+            )}
             <li>{site.stad}</li>
             {openingsregels().map((regel) => (
               <li key={regel.dagen} className="capitalize">

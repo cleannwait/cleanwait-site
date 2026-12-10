@@ -24,6 +24,7 @@ const stappen = [
 ];
 
 export default function HomePage() {
+  const appLink = whatsappUrl("Hoi Clean&Wait, ik heb een vraag.");
   return (
     <>
       <Hero />
@@ -103,14 +104,16 @@ export default function HomePage() {
             <a className="knop-lijn min-h-12" href={`mailto:${site.email}`}>
               {site.email}
             </a>
-            <a
-              className="knop min-h-12"
-              href={whatsappUrl("Hoi Clean&Wait, ik heb een vraag.")}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Appen via WhatsApp
-            </a>
+            {appLink && (
+              <a
+                className="knop min-h-12"
+                href={appLink}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Appen via WhatsApp
+              </a>
+            )}
           </div>
         </div>
       </section>

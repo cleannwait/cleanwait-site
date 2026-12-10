@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { categorieen, pakkettenIn, prijsSoortLabel, type Pakket } from "@/data/pakketten";
 import { duurLabel } from "@/lib/duur";
-import { whatsappUrl } from "@/lib/tekst";
+import { mailtoUrl, whatsappUrl } from "@/lib/tekst";
 
 function toelichting(pakket: Pakket): string {
   if (pakket.prijsSoort === "aanvraag") return "Het bedrag hoor je voor we beginnen.";
@@ -49,7 +49,7 @@ export function Pakketten() {
                     ) : (
                       <a
                         className="knop-lijn mt-6 min-h-12 max-sm:w-[calc(100%-3.5rem)]"
-                        href={whatsappUrl(`Hoi Clean&Wait, wat kost ${pakket.naam}?`)}
+                        href={whatsappUrl(`Hoi Clean&Wait, wat kost ${pakket.naam}?`) ?? mailtoUrl("Prijs aanvragen", `Hoi Clean&Wait, wat kost ${pakket.naam}?`)}
                         target="_blank"
                         rel="noopener noreferrer"
                       >

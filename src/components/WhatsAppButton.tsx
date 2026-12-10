@@ -1,9 +1,12 @@
 import { whatsappUrl } from "@/lib/tekst";
 
 export function WhatsAppButton() {
+  const url = whatsappUrl("Hoi Clean&Wait, ik wil graag een afspraak maken.");
+  if (!url) return null;
+
   return (
     <a
-      href={whatsappUrl("Hoi Clean&Wait, ik wil graag een afspraak maken.")}
+      href={url}
       className="fixed bottom-4 right-4 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-white text-black shadow-[0_10px_30px_rgba(0,0,0,0.45)] ring-1 ring-black/10 transition hover:scale-105 sm:w-auto sm:gap-2 sm:px-4"
       target="_blank"
       rel="noopener noreferrer"

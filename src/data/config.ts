@@ -19,7 +19,7 @@ export const site = {
   email: "info@cleanwait.nl",
   domein: "cleanwait.nl",
   url: "https://cleanwait.nl",
-  whatsapp: "31600000000",
+  whatsapp: "",
   kvk: "volgt",
   straat: "",
   postcode: "",

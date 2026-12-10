@@ -6,7 +6,7 @@ import { SOORTEN, type Bedrijfssoort } from "@/lib/validatie";
 
 type Resultaat =
   | { modus: "mail" }
-  | { modus: "fallback"; whatsappUrl: string; mailtoUrl: string }
+  | { modus: "fallback"; whatsappUrl?: string; mailtoUrl: string }
   | { modus: "stil" };
 
 export function OfferteFormulier() {
@@ -59,10 +59,12 @@ export function OfferteFormulier() {
       <div className="border border-white/10 bg-panel p-6">
         <h3 className="font-display text-3xl">Stuur de aanvraag door</h3>
         <p className="mt-3 text-silver">
-          De mail vanaf de site is nog niet gekoppeld. Je tekst staat klaar in WhatsApp of in je e-mailprogramma.
+          De mail vanaf de site is nog niet gekoppeld. Open de ingevulde aanvraag hieronder en verstuur die zelf.
         </p>
         <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-          <a className="knop min-h-12" href={resultaat.whatsappUrl} target="_blank" rel="noopener noreferrer">Appen via WhatsApp</a>
+          {resultaat.whatsappUrl && (
+            <a className="knop min-h-12" href={resultaat.whatsappUrl} target="_blank" rel="noopener noreferrer">Appen via WhatsApp</a>
+          )}
           <a className="knop-lijn" href={resultaat.mailtoUrl}>E-mail</a>
         </div>
       </div>

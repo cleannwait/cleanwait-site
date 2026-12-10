@@ -6,11 +6,12 @@ import { paginaMeta } from "@/lib/seo";
 
 export const metadata = paginaMeta({
   titel: "Contact",
-  beschrijving: `Mail ${site.email}, app via WhatsApp of boek een beurt. Clean&Wait, ${site.stad}.`,
+  beschrijving: `Mail ${site.email} of boek een beurt. Clean&Wait, ${site.stad}.`,
   pad: "/contact",
 });
 
 export default function ContactPage() {
+  const appLink = whatsappUrl("Hoi Clean&Wait, ik heb een vraag.");
   return (
     <>
       <div className="relative overflow-hidden border-b border-white/10">
@@ -24,16 +25,18 @@ export default function ContactPage() {
                 {site.email}
               </a>
             </li>
-            <li>
-              <a
-                className="text-paper underline decoration-brand underline-offset-4"
-                href={whatsappUrl("Hoi Clean&Wait, ik heb een vraag.")}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Appen via WhatsApp
-              </a>
-            </li>
+            {appLink && (
+              <li>
+                <a
+                  className="text-paper underline decoration-brand underline-offset-4"
+                  href={appLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Appen via WhatsApp
+                </a>
+              </li>
+            )}
             <li>{site.stad}</li>
             {openingsregels().map((regel) => (
               <li key={regel.dagen} className="capitalize">

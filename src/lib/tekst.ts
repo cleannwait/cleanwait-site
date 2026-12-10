@@ -1,7 +1,8 @@
 import { site } from "@/data/config";
 
-export function whatsappUrl(bericht: string): string {
+export function whatsappUrl(bericht: string): string | undefined {
   const nummer = site.whatsapp.replace(/\D/g, "");
+  if (!nummer || nummer === "31600000000") return undefined;
   return `https://wa.me/${nummer}?text=${encodeURIComponent(bericht)}`;
 }
 
