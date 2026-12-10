@@ -44,6 +44,7 @@ function opTijd(dag: DateTime, hhmm: string): DateTime {
 
 export function maakDagen(pakket: Pakket, nu = DateTime.now().setZone(agenda.tijdzone)): Dag[] {
   const duur = duurVan(pakket);
+  const interval = Math.max(1, agenda.startIntervalMinuten);
   const grens = nu.plus({ hours: agenda.minUrenVooruit });
   const dagen: Dag[] = [];
 
@@ -70,7 +71,7 @@ export function maakDagen(pakket: Pakket, nu = DateTime.now().setZone(agenda.tij
           beschikbaar: true,
         });
       }
-      cursor = cursor.plus({ minutes: duur });
+      cursor = cursor.plus({ minutes: interval });
     }
 
     dagen.push({

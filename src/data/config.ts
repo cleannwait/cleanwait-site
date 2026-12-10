@@ -30,9 +30,10 @@ export const agenda = {
   /**
    * Standaard lengte van een afspraak, in minuten.
    * Een pakket kan een eigen duur hebben in pakketten.ts.
-   * Tijdsloten sluiten op elkaar aan en overlappen niet.
    */
   slotMinuten: 120,
+  /** Afstand in minuten tussen twee aangeboden starttijden. */
+  startIntervalMinuten: 30,
   /** Hoeveel uur van tevoren iemand nog mag boeken. */
   minUrenVooruit: 4,
   /** Hoeveel dagen vooruit de agenda open staat. */
@@ -43,12 +44,12 @@ export const agenda = {
    * Tijden als "uu:mm", 24-uurs.
    */
   openingstijden: {
-    1: { open: "08:00", dicht: "18:00" },
-    2: { open: "08:00", dicht: "18:00" },
-    3: { open: "08:00", dicht: "18:00" },
-    4: { open: "08:00", dicht: "18:00" },
-    5: { open: "08:00", dicht: "18:00" },
-    6: { open: "09:00", dicht: "16:00" },
+    1: { open: "08:00", dicht: "20:00" },
+    2: { open: "08:00", dicht: "20:00" },
+    3: { open: "08:00", dicht: "20:00" },
+    4: { open: "08:00", dicht: "20:00" },
+    5: { open: "08:00", dicht: "20:00" },
+    6: { open: "09:00", dicht: "18:00" },
     7: null,
   } satisfies Record<number, { open: string; dicht: string } | null>,
 };

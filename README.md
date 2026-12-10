@@ -204,10 +204,11 @@ Ook in `src/data/config.ts`, bij `agenda`.
 - `null` betekent dicht.
 - `"08:00"` en `"18:00"` zijn opening en sluiting, in 24-uursnotatie.
 - `slotMinuten` is de standaard lengte van een afspraak in minuten. Een pakket kan een eigen lengte hebben.
+- `startIntervalMinuten` bepaalt hoe ver aangeboden starttijden uit elkaar liggen. De volledige behandeling moet binnen de openingstijden en buiten bezette afspraken passen.
 - `minUrenVooruit` is hoeveel uur van tevoren iemand nog mag boeken.
 - `dagenVooruit` is hoe ver vooruit de planner open staat.
 
-Tijden sluiten op elkaar aan. Een afspraak van 2 uur op een dag van 08:00 tot 18:00 geeft dus 08:00, 10:00, 12:00, 14:00 en 16:00. Een bezet blok in de agenda wordt niet aangeboden.
+Bij stappen van 30 minuten kan een afspraak van 3 uur op een dag van 08:00 tot 20:00 om 08:00, 08:30, 09:00 enzovoort beginnen, tot en met 17:00. Starttijden die met een bezette afspraak overlappen worden geblokkeerd.
 
 ### Prijzen en pakketten
 
