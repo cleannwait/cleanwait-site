@@ -29,7 +29,7 @@ export function Header() {
     <header className="donkere-balk relative z-50 rounded-b-3xl border-b border-line/15 bg-ink lg:sticky lg:top-0">
       <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 px-4 sm:px-8 lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:gap-x-5">
         <Link href="/" className="my-2 flex min-h-11 min-w-0 items-center gap-2 sm:gap-3">
-          <span className="relative h-9 w-9 shrink-0 overflow-hidden rounded-sm sm:h-10 sm:w-10">
+          <span className="relative h-9 w-9 shrink-0 overflow-hidden rounded-lg sm:h-10 sm:w-10">
             <img
               src="/logo.jpg"
               alt=""

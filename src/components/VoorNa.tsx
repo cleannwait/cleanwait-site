@@ -60,21 +60,17 @@ export function VoorNaSchuif({
   handvatClassName?: string;
 }) {
   return (
-    <div>
-      <div className="mb-2 flex justify-between text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-mute">
-        <span>Voor</span>
-        <span className="text-brand-text">Na</span>
-      </div>
-      <Vergelijker
-        set={set}
-        verhouding={verhouding}
-        sizes={sizes}
-        vlakClassName={vlakClassName}
-        handvatClassName={handvatClassName}
-      />
-    </div>
+    <Vergelijker
+      set={set}
+      verhouding={verhouding}
+      sizes={sizes}
+      vlakClassName={vlakClassName}
+      handvatClassName={handvatClassName}
+    />
   );
 }
+
+const fotoLabel = "pointer-events-none absolute top-3 rounded-full bg-black/85 px-3 py-1 text-[0.7rem] font-semibold uppercase tracking-wide text-white";
 
 function Vergelijker({
   set,
@@ -108,7 +104,7 @@ function Vergelijker({
   return (
     <div
       ref={vlak}
-      className={vlakClassName}
+      className={`rounded-2xl ${vlakClassName}`}
       style={verhouding ? { aspectRatio: verhouding } : undefined}
       role="slider"
       tabIndex={0}
@@ -147,8 +143,10 @@ function Vergelijker({
       }}
     >
       <Image src={set.after} alt={set.altAfter} fill sizes={sizes} className="object-cover" draggable={false} />
+      <span className={`${fotoLabel} right-3`} aria-hidden="true">Na</span>
       <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}>
         <Image src={set.before} alt={set.altBefore} fill sizes={sizes} className="object-cover" draggable={false} />
+        <span className={`${fotoLabel} left-3`} aria-hidden="true">Voor</span>
       </div>
       <div className="pointer-events-none absolute inset-y-0 z-10" style={{ left: `${pos}%` }}>
         <div className="absolute inset-y-0 -ml-px w-0.5 bg-white" />
@@ -158,10 +156,6 @@ function Vergelijker({
           </svg>
         </div>
       </div>
-      <span className="pointer-events-none absolute left-3 top-3 h-4 w-4 border-l border-t border-white/50" />
-      <span className="pointer-events-none absolute right-3 top-3 h-4 w-4 border-r border-t border-white/50" />
-      <span className="pointer-events-none absolute bottom-3 left-3 h-4 w-4 border-b border-l border-white/50" />
-      <span className="pointer-events-none absolute bottom-3 right-3 h-4 w-4 border-b border-r border-white/50" />
     </div>
   );
 }
