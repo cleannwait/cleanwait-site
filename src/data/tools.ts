@@ -1,6 +1,6 @@
 export type ToolKaart = {
   href: string;
-  kicker: string;
+  kicker?: string;
   titel: string;
   tekst: string;
   hoofd?: boolean;
@@ -29,7 +29,6 @@ export const toolKaarten: ToolKaart[] = [
   },
   {
     href: "/tools/onderhoud",
-    kicker: "Ritme",
     titel: "Hoe vaak onderhoud?",
     tekst: "Hoe vaak terugkomen. Een contract heeft geen prijs op de site.",
   },

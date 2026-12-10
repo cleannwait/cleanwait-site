@@ -132,6 +132,7 @@ export function keuzeAdvies(antwoorden: Antwoorden): Advies {
   if (binnen && extra.includes("geur")) extras.push("ozon");
   if (binnen && extra.includes("dieren")) extras.push("haren");
   if (lakWerk && extra.includes("velgen")) extras.push("velgen");
+  if (lakWerk && extra.includes("motor")) extras.push("motor");
 
   const waarom: string[] = [];
   const gebeurt: string[] = [];
@@ -196,6 +197,11 @@ export function keuzeAdvies(antwoorden: Antwoorden): Advies {
   if (extras.includes("velgen")) {
     waarom.push("Op de velgen zit remstof die met een gewone was blijft zitten.");
     niet.push("Stoeprandschade aan de velg repareren we niet.");
+  }
+  if (extras.includes("motor")) {
+    waarom.push("De motorruimte maken we apart schoon. Stof en aanslag gaan weg.");
+    gebeurt.push("We nemen de motorruimte voorzichtig af. Geen hogedruk op stekkers en elektronica.");
+    niet.push("De motorruimte wordt alleen uiterlijk schoon. Geen reparatie en geen diagnose.");
   }
 
   if (hoofd === "particulier") {

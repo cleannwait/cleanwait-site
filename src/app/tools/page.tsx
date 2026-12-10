@@ -39,8 +39,8 @@ export default function ToolsPage() {
             <li key={tool.href}>
               <Onthul wacht={index * 80} className="h-full">
                 <Link href={tool.href} className="glas flex h-full flex-col p-6">
-                  <span className="kicker">{tool.kicker}</span>
-                  <span className="mt-3 font-display text-3xl leading-tight">{tool.titel}</span>
+                  {tool.kicker ? <span className="kicker">{tool.kicker}</span> : null}
+                  <span className={`${tool.kicker ? "mt-3" : ""} font-display text-3xl leading-tight`}>{tool.titel}</span>
                   <span className="mt-3 text-silver">{tool.tekst}</span>
                   <span className="mt-6 text-sm font-semibold text-brand-text">Start</span>
                 </Link>
