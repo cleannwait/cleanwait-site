@@ -21,11 +21,7 @@ export function VoorNa({ kop = true }: { kop?: boolean }) {
           Zelfde plek, vóór en na de reiniging. Sleep of veeg over de foto.
         </p>
         <div className="mt-6">
-          <div className="mb-2 flex justify-between text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-mute">
-            <span>Voor</span>
-            <span className="text-brand-text">Na</span>
-          </div>
-          <Vergelijker set={set} />
+          <VoorNaSchuif set={set} />
         </div>
         {voorNa.length > 1 && (
           <div className="mt-4 flex flex-wrap gap-2" role="tablist" aria-label="Kies een vergelijking">
@@ -50,7 +46,49 @@ export function VoorNa({ kop = true }: { kop?: boolean }) {
   );
 }
 
-function Vergelijker({ set }: { set: VoorNaSet }) {
+export function VoorNaSchuif({
+  set,
+  verhouding,
+  sizes = "(max-width: 768px) 100vw, 576px",
+  vlakClassName = "relative mx-auto aspect-[3/4] w-full max-w-xl touch-none select-none overflow-hidden bg-panel outline-none ring-brand focus-visible:ring-2",
+  handvatClassName = "absolute top-1/2 -ml-6 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-white/40 bg-black text-white",
+}: {
+  set: VoorNaSet;
+  verhouding?: string;
+  sizes?: string;
+  vlakClassName?: string;
+  handvatClassName?: string;
+}) {
+  return (
+    <div>
+      <div className="mb-2 flex justify-between text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-mute">
+        <span>Voor</span>
+        <span className="text-brand-text">Na</span>
+      </div>
+      <Vergelijker
+        set={set}
+        verhouding={verhouding}
+        sizes={sizes}
+        vlakClassName={vlakClassName}
+        handvatClassName={handvatClassName}
+      />
+    </div>
+  );
+}
+
+function Vergelijker({
+  set,
+  verhouding,
+  sizes,
+  vlakClassName,
+  handvatClassName,
+}: {
+  set: VoorNaSet;
+  verhouding?: string;
+  sizes: string;
+  vlakClassName: string;
+  handvatClassName: string;
+}) {
   const vlak = useRef<HTMLDivElement>(null);
   const sleep = useRef(false);
   const [pos, setPos] = useState(58);
@@ -70,7 +108,8 @@ function Vergelijker({ set }: { set: VoorNaSet }) {
   return (
     <div
       ref={vlak}
-      className="relative mx-auto aspect-[3/4] w-full max-w-xl touch-none select-none overflow-hidden bg-panel outline-none ring-brand focus-visible:ring-2"
+      className={vlakClassName}
+      style={verhouding ? { aspectRatio: verhouding } : undefined}
       role="slider"
       tabIndex={0}
       aria-label={`Vergelijk voor en na: ${set.titel}`}
@@ -107,13 +146,13 @@ function Vergelijker({ set }: { set: VoorNaSet }) {
         }
       }}
     >
-      <Image src={set.after} alt={set.altAfter} fill sizes="(max-width: 768px) 100vw, 576px" className="object-cover" draggable={false} />
+      <Image src={set.after} alt={set.altAfter} fill sizes={sizes} className="object-cover" draggable={false} />
       <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}>
-        <Image src={set.before} alt={set.altBefore} fill sizes="(max-width: 768px) 100vw, 576px" className="object-cover" draggable={false} />
+        <Image src={set.before} alt={set.altBefore} fill sizes={sizes} className="object-cover" draggable={false} />
       </div>
       <div className="pointer-events-none absolute inset-y-0 z-10" style={{ left: `${pos}%` }}>
         <div className="absolute inset-y-0 -ml-px w-0.5 bg-white" />
-        <div className="absolute top-1/2 -ml-6 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-white/40 bg-black text-white">
+        <div className={handvatClassName}>
           <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
             <path d="M7 4 L3 9 L7 14 M11 4 L15 9 L11 14" fill="none" stroke="currentColor" strokeWidth="1.6" />
           </svg>

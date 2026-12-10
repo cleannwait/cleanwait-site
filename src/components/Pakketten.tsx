@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { VoorNaSchuif } from "@/components/VoorNa";
+import { motorruimte } from "@/data/fotos";
 import { categorieen, pakkettenIn, prijsSoortLabel, type Pakket } from "@/data/pakketten";
 import { duurLabel } from "@/lib/duur";
 import { mailtoUrl, whatsappUrl } from "@/lib/tekst";
@@ -26,9 +28,25 @@ export function Pakketten() {
               <p className="mt-2 max-w-2xl text-silver">{categorie.tekst}</p>
               <div className="mt-6 grid gap-4 md:grid-cols-2">
                 {pakkettenIn(categorie.id).map((pakket) => (
-                  <article key={pakket.id} id={pakket.id} className="glas flex scroll-mt-24 flex-col p-5 sm:p-7">
+                  <article
+                    key={pakket.id}
+                    id={pakket.id}
+                    className={`glas flex scroll-mt-24 flex-col p-5 sm:p-7 ${pakket.id === "motor" ? "md:col-span-2" : ""}`}
+                  >
                     <p className="kicker">{pakket.voor}</p>
                     <h3 className="mt-2 font-display text-3xl leading-tight">{pakket.naam}</h3>
+                    {pakket.id === "motor" && (
+                      <div className="mt-5">
+                        <VoorNaSchuif
+                          set={motorruimte}
+                          verhouding="2000 / 1124"
+                          sizes="(max-width: 768px) calc(100vw - 2.5rem), 1100px"
+                          vlakClassName="relative w-full touch-none select-none overflow-hidden rounded-2xl bg-black outline-none ring-brand focus-visible:ring-2"
+                          handvatClassName="absolute top-1/2 -ml-6 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-brand bg-black text-white shadow-[0_0_18px_rgba(225,6,19,0.75)]"
+                        />
+                        <p className="mt-2 text-sm text-mute">Sleep of veeg over de foto. Met het toetsenbord: pijltjes links en rechts.</p>
+                      </div>
+                    )}
                     <p className={`mt-3 font-display text-4xl ${pakket.prijsSoort === "aanvraag" ? "text-paper" : "neon-tekst text-brand-text"}`}>
                       {pakket.prijs}
                     </p>

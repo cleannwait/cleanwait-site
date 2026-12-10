@@ -22,6 +22,16 @@ export type VoorNaSet = {
   noot?: string;
 };
 
+/** Eigen voor- en nafoto van een Toyota-motorruimte. Alleen bij het pakket Motorruimte. */
+export const motorruimte: VoorNaSet = {
+  id: "motorruimte",
+  titel: "Motorruimte",
+  before: "/fotos/motorruimte-voor.webp",
+  after: "/fotos/motorruimte-na.webp",
+  altBefore: "Toyota-motorruimte vóór de reiniging, met stof en aanslag",
+  altAfter: "Dezelfde Toyota-motorruimte na de reiniging",
+};
+
 export const voorNa: VoorNaSet[] = [
   {
     id: "stoel",
