@@ -38,7 +38,7 @@ export default async function AfspraakPage({
   return (
     <>
       <h1 className="font-display text-4xl">{id === "nieuw" ? "Nieuwe afspraak" : "Afspraak"}</h1>
-      {query.fout && <p className="mt-3 text-sm text-brand">Vul datum, tijd en naam in.</p>}
+      {query.fout && <p className="mt-3 text-sm text-brand-text">Vul datum, tijd en naam in.</p>}
       <form action={bewaarAfspraak} className="mt-6 grid gap-4 sm:grid-cols-2">
         <input type="hidden" name="id" value={bestaand.id} />
         <div>

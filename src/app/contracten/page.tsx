@@ -15,7 +15,7 @@ export default function ContractenPage() {
       <div className="relative mx-auto max-w-3xl px-5 py-14 sm:px-8 sm:py-20">
         <p className="kicker">Particulier</p>
         <h1 className="mt-3 font-display text-4xl leading-tight sm:text-6xl">
-          Contracten voor <span className="neon-tekst text-brand">particuliere klanten</span>
+          Contracten voor <span className="neon-tekst text-brand-text">particuliere klanten</span>
         </h1>
         <p className="mt-5 text-lg leading-relaxed text-silver">
           Kom je vaker terug, dan spreken we een vaste afspraak af. Die is voordeliger dan steeds een losse beurt.

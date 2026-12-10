@@ -41,7 +41,7 @@ export function Contact() {
   }
 
   return (
-    <section id="bericht" className="border-t border-white/10">
+    <section id="bericht" className="border-t border-line/10">
       <div className="mx-auto grid max-w-6xl gap-8 px-5 py-14 sm:px-8 lg:grid-cols-[0.8fr_1.2fr]">
         <div>
           <h2 className="font-display text-3xl">Stuur een bericht</h2>
@@ -49,12 +49,12 @@ export function Contact() {
         </div>
         <div aria-live="polite">
           {resultaat?.modus === "mail" || resultaat?.modus === "stil" ? (
-            <div className="border border-white/10 bg-panel p-6">
+            <div className="rounded-2xl border border-line/10 bg-panel p-6">
               <h3 className="font-display text-3xl">Bericht ontvangen</h3>
               <p className="mt-3 text-silver">We lezen het en reageren via e-mail.</p>
             </div>
           ) : resultaat?.modus === "fallback" ? (
-            <div className="border border-white/10 bg-panel p-6">
+            <div className="rounded-2xl border border-line/10 bg-panel p-6">
               <h3 className="font-display text-3xl">Stuur het zelf even door</h3>
               <p className="mt-3 text-silver">
                 De mail vanaf de site is nog niet gekoppeld. Open het ingevulde bericht hieronder en verstuur het zelf.
@@ -81,7 +81,7 @@ export function Contact() {
                 <label className="lbl" htmlFor="contact-bericht">Bericht</label>
                 <textarea id="contact-bericht" className="veld min-h-36" value={bericht} onChange={(event) => setBericht(event.target.value)} required />
               </div>
-              {fout && <p className="text-sm text-brand" role="alert">{fout}</p>}
+              {fout && <p className="text-sm text-brand-text" role="alert">{fout}</p>}
               <button className="knop w-full sm:w-auto" type="submit" disabled={bezig}>
                 {bezig ? "Versturen…" : "Verstuur"}
               </button>

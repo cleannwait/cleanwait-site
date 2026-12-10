@@ -23,7 +23,7 @@ export default function WerkPage() {
       </div>
       <VoorNa kop={false} />
 
-      <section className="border-t border-white/10">
+      <section className="border-t border-line/10">
         <div className="mx-auto max-w-3xl px-5 py-14 sm:px-8 sm:py-20">
           <h2 className="font-display text-3xl sm:text-4xl">Reviews</h2>
           {reviews.length === 0 ? (
@@ -52,7 +52,7 @@ export default function WerkPage() {
           ) : (
             <ul className="mt-6 space-y-4">
               {reviews.map((review) => (
-                <li key={`${review.naam}-${review.datum}`} className="border border-white/10 p-5">
+                <li key={`${review.naam}-${review.datum}`} className="border border-line/10 p-5">
                   <p className="text-paper">{review.tekst}</p>
                   <p className="mt-3 text-sm text-mute">
                     {review.naam} · {review.datum}

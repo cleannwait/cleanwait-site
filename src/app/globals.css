@@ -7,7 +7,14 @@
   --color-silver: #c8c8d0;
   --color-mute: #9a9aa4;
   --color-brand: #e10613;
+  --color-line: #ffffff;
   --color-brand-text: #ff6268;
+}
+
+:root {
+  --radius-veld: 0.875rem;
+  --radius-paneel: 1.25rem;
+  --radius-knop: 9999px;
 }
 
 html {
@@ -15,8 +22,30 @@ html {
   color-scheme: dark;
 }
 
+html[data-thema="licht"] {
+  color-scheme: light;
+  --color-ink: #faf8f7;
+  --color-panel: #ffffff;
+  --color-paper: #211b1c;
+  --color-silver: #493f41;
+  --color-mute: #66575a;
+  --color-brand-text: #a51423;
+  --color-line: #211b1c;
+}
+
+.donkere-balk {
+  color-scheme: dark;
+  --color-ink: #000000;
+  --color-paper: #f4f4f5;
+  --color-silver: #c8c8d0;
+  --color-mute: #9a9aa4;
+  --color-brand-text: #ff6268;
+  --color-line: #ffffff;
+  color: var(--color-paper);
+}
+
 body {
-  background: #000;
+  background: var(--color-ink);
   color: var(--color-paper);
   overflow-x: clip;
 }
@@ -44,17 +73,17 @@ section[id] {
 
 .veld {
   width: 100%;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: #000;
-  color: #f4f4f5;
+  border: 1px solid color-mix(in srgb, var(--color-line) 42%, transparent);
+  background: var(--color-ink);
+  color: var(--color-paper);
   padding: 0.9rem 0.95rem;
   font-size: 1rem;
   line-height: 1.4;
-  border-radius: 0;
+  border-radius: var(--radius-veld);
 }
 
 .veld::placeholder {
-  color: #8d8d98;
+  color: var(--color-mute);
 }
 
 .veld:focus {
@@ -70,7 +99,7 @@ section[id] {
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #c8c8d0;
+  color: var(--color-silver);
 }
 
 .knop,
@@ -80,6 +109,7 @@ section[id] {
   justify-content: center;
   gap: 0.5rem;
   min-height: 3rem;
+  border-radius: var(--radius-knop);
   padding: 0.85rem 1.25rem;
   font-size: 0.95rem;
   font-weight: 600;
@@ -89,18 +119,18 @@ section[id] {
 .knop {
   background: #e10613;
   color: #fff;
-  box-shadow: 0 0 18px rgba(225, 6, 19, 0.45);
+  box-shadow: 0 5px 16px rgba(225, 6, 19, 0.24);
 }
 
 .knop:hover {
   background: #c90815;
-  box-shadow: 0 0 28px rgba(225, 6, 19, 0.75);
+  box-shadow: 0 6px 18px rgba(225, 6, 19, 0.32);
 }
 
 .knop-lijn {
   border: 1px solid rgba(225, 6, 19, 0.55);
-  color: #f4f4f5;
-  background: rgba(255, 255, 255, 0.03);
+  color: var(--color-paper);
+  background: color-mix(in srgb, var(--color-line) 3%, transparent);
   box-shadow: inset 0 0 0 1px rgba(225, 6, 19, 0.15);
 }
 
@@ -110,7 +140,8 @@ section[id] {
 }
 
 .glas {
-  background: rgba(12, 12, 14, 0.72);
+  border-radius: var(--radius-paneel);
+  background: color-mix(in srgb, var(--color-panel) 72%, transparent);
   border: 1px solid rgba(225, 6, 19, 0.35);
   box-shadow: 0 0 24px rgba(225, 6, 19, 0.08), inset 0 0 40px rgba(225, 6, 19, 0.04);
   backdrop-filter: blur(8px);
@@ -123,6 +154,69 @@ section[id] {
 
 .neon-tekst {
   text-shadow: 0 0 18px rgba(225, 6, 19, 0.85);
+}
+
+html[data-thema="licht"] .neon-tekst {
+  text-shadow: none;
+}
+
+.headerlink[aria-current] {
+  background: color-mix(in srgb, var(--color-brand) 10%, transparent);
+}
+
+.headerlink:focus-visible,
+.themaknop:focus-visible {
+  outline: 2px solid var(--color-brand-text);
+  outline-offset: -2px;
+}
+
+.thema-maan,
+html[data-thema="licht"] .thema-zon {
+  display: none;
+}
+
+html[data-thema="licht"] .thema-maan {
+  display: block;
+}
+
+.vaste-contactpositie {
+  --contact-onder: max(1rem, env(safe-area-inset-bottom));
+  position: fixed;
+  inset: auto max(1rem, env(safe-area-inset-right)) var(--contact-onder) auto;
+}
+
+.whatsapp-knop {
+  z-index: 40;
+  transition: background-color 140ms ease-out, transform 140ms ease-out;
+}
+
+.whatsapp-knop:hover {
+  background: var(--color-panel);
+}
+
+.whatsapp-knop:focus-visible {
+  outline: 2px solid var(--color-brand-text);
+  outline-offset: 3px;
+}
+
+.whatsapp-venster {
+  bottom: calc(var(--contact-onder) + 4.25rem);
+  margin: 0;
+  width: min(19rem, calc(100% - 2rem));
+  padding: 1.125rem;
+  border: 1px solid color-mix(in srgb, var(--color-line) 15%, transparent);
+  border-radius: var(--radius-paneel);
+  background: var(--color-panel);
+  color: var(--color-paper);
+  box-shadow: 0 12px 40px rgb(0 0 0 / 22%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .knop:active:not(:disabled),
+  .knop-lijn:active:not(:disabled),
+  .whatsapp-knop:active {
+    transform: scale(0.98);
+  }
 }
 
 body::before {
@@ -154,7 +248,7 @@ body::after {
   );
 }
 
-main, header, footer {
+main, footer {
   position: relative;
 }
 
@@ -197,8 +291,8 @@ a {
 }
 
 input:-webkit-autofill {
-  -webkit-text-fill-color: #f4f4f5;
-  caret-color: #f4f4f5;
+  -webkit-text-fill-color: var(--color-paper);
+  caret-color: var(--color-paper);
   transition: background-color 9999s ease-out;
 }
 
@@ -261,13 +355,6 @@ dialog::backdrop {
   pointer-events: none;
 }
 
-@keyframes menu-in {
-  from { opacity: 0; transform: translateY(16px); }
-  to { opacity: 1; transform: none; }
-}
-
-.menu-in { animation: menu-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
-
 @keyframes lijn {
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
@@ -280,7 +367,7 @@ dialog::backdrop {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .rise, .rise-2, .rise-3, .rise-4, .glow, .logo-sweep::after, .menu-in, .lijn-groei {
+  .rise, .rise-2, .rise-3, .rise-4, .glow, .logo-sweep::after, .lijn-groei {
     animation: none;
   }
   .logo-sweep::after { display: none; }

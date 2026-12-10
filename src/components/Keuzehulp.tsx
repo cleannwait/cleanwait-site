@@ -148,7 +148,7 @@ export function Keuzehulp() {
             <p className="kicker">Keuzehulp</p>
             {zakelijk ? (
               <>
-                <h2 className="neon-tekst mt-2 font-display text-4xl text-brand sm:text-5xl">Zakelijk</h2>
+                <h2 className="neon-tekst mt-2 font-display text-4xl text-brand-text sm:text-5xl">Zakelijk</h2>
                 <p className="mt-4 max-w-2xl text-lg leading-relaxed text-silver">
                   Voor een bedrijf maken we een voorstel. Daar staat geen bedrag op deze site. Het hangt af van het aantal
                   voertuigen, hoe vies ze zijn en hoe vaak we komen.
@@ -196,7 +196,7 @@ export function Keuzehulp() {
                       {aanbevolen ? "In je advies" : item.voor}
                     </p>
                     <h4 className="mt-2 font-display text-2xl leading-tight">{item.naam}</h4>
-                    <p className={`mt-3 font-display text-2xl ${aanbevolen ? "neon-tekst text-brand" : ""}`}>{item.prijs}</p>
+                    <p className={`mt-3 font-display text-2xl ${aanbevolen ? "neon-tekst text-brand-text" : ""}`}>{item.prijs}</p>
                     <p className="mt-3 text-sm text-silver">{item.kort}</p>
                   </article>
                 );

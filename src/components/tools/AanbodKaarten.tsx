@@ -35,7 +35,7 @@ export function AanbodKaarten({
             </p>
             <h3 className="mt-2 font-display text-2xl leading-tight">{item.naam}</h3>
             {toonPrijs && (
-              <p className={`mt-3 font-display text-3xl ${advies ? "neon-tekst text-brand" : "text-paper"}`}>{item.prijs}</p>
+              <p className={`mt-3 font-display text-3xl ${advies ? "neon-tekst text-brand-text" : "text-paper"}`}>{item.prijs}</p>
             )}
             <p className="mt-2 text-sm text-mute">
               {!toonPrijs

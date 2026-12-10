@@ -53,7 +53,7 @@ export default function ToolsPage() {
                 <span className="kicker">{tool.kicker}</span>
                 <span className="mt-3 font-display text-3xl">{tool.titel}</span>
                 <span className="mt-3 text-silver">{tool.tekst}</span>
-                <span className="mt-6 text-sm font-semibold text-brand">Start</span>
+                <span className="mt-6 text-sm font-semibold text-brand-text">Start</span>
               </Link>
             </li>
           ))}

@@ -215,7 +215,7 @@ export function BoekingsFormulier() {
                 key={item.id}
                 type="button"
                 onClick={() => setPakketId(item.id)}
-                className={`block w-full border p-4 text-left ${gekozen ? "border-brand bg-white/[0.03]" : "border-white/15"}`}
+                className={`block w-full rounded-2xl border p-4 text-left ${gekozen ? "border-brand bg-line/[0.03]" : "border-line/15"}`}
                 aria-pressed={gekozen}
               >
                 <span className="flex flex-col items-start gap-2 sm:flex-row sm:justify-between sm:gap-4">
@@ -273,8 +273,8 @@ export function BoekingsFormulier() {
                         setDatum(dag.datum);
                         setStart("");
                       }}
-                      className={`min-w-16 shrink-0 border px-3 py-2 text-center ${
-                        gekozen ? "border-brand bg-brand text-white" : "border-white/15 text-silver"
+                      className={`min-w-16 shrink-0 rounded-xl border px-3 py-2 text-center ${
+                        gekozen ? "border-brand bg-brand text-white" : "border-line/15 text-silver"
                       } disabled:opacity-30`}
                     >
                       <span className="block text-[0.65rem] uppercase tracking-wider">{dag.weekdagKort}</span>
@@ -293,8 +293,8 @@ export function BoekingsFormulier() {
                       disabled={!slot.beschikbaar}
                       aria-pressed={start === slot.start}
                       onClick={() => setStart(slot.start)}
-                      className={`border px-2 py-3 text-sm ${
-                        start === slot.start ? "border-brand bg-brand text-white" : "border-white/15"
+                      className={`rounded-full border px-2 py-3 text-sm ${
+                        start === slot.start ? "border-brand bg-brand text-white" : "border-line/15"
                       } disabled:opacity-35`}
                     >
                       {slot.label}
@@ -322,7 +322,7 @@ export function BoekingsFormulier() {
         <form onSubmit={bevestig} className="boekingsstap relative mt-8 space-y-4">
           <h2 ref={stapKop} tabIndex={-1} className="mb-4 font-display text-2xl">Vul je gegevens in</h2>
           <Honeypot value={cwHp} onChange={setCwHp} />
-          <div className="border border-white/10 bg-panel p-4 text-sm">
+          <div className="rounded-2xl border border-line/10 bg-panel p-4 text-sm">
             <p className="font-display text-2xl">{pakket.naam}</p>
             <p className="mt-1 text-silver">
               {gekozenDag?.weekdagKort} {gekozenDag?.dagNummer} {gekozenDag?.maand} · {gekozenSlot.label} · {pakket.prijs}

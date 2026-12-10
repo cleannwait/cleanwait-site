@@ -14,7 +14,7 @@ export default function ContactPage() {
   const appLink = whatsappUrl("Hoi Clean&Wait, ik heb een vraag.");
   return (
     <>
-      <div className="relative overflow-hidden border-b border-white/10">
+      <div className="relative overflow-hidden border-b border-line/10">
         <img src="/logo.jpg" alt="" className="pointer-events-none absolute -right-10 top-0 w-48 opacity-[0.14]" />
         <div className="relative mx-auto max-w-6xl px-5 py-14 sm:px-8">
           <p className="kicker">Contact</p>

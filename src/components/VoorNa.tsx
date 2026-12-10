@@ -9,7 +9,7 @@ export function VoorNa({ kop = true }: { kop?: boolean }) {
   const set = voorNa[actief] ?? voorNa[0];
 
   return (
-    <section id="resultaat" className="border-t border-white/10">
+    <section id="resultaat" className="border-t border-line/10">
       <div className="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-14">
         {kop && (
           <>
@@ -23,7 +23,7 @@ export function VoorNa({ kop = true }: { kop?: boolean }) {
         <div className="mt-6">
           <div className="mb-2 flex justify-between text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-mute">
             <span>Voor</span>
-            <span className="text-brand">Na</span>
+            <span className="text-brand-text">Na</span>
           </div>
           <Vergelijker set={set} />
         </div>
@@ -35,7 +35,7 @@ export function VoorNa({ kop = true }: { kop?: boolean }) {
                 type="button"
                 role="tab"
                 aria-selected={index === actief}
-                className={`min-h-12 px-5 text-sm ${index === actief ? "bg-brand text-white" : "border border-white/15 text-silver"}`}
+                className={`min-h-12 rounded-full px-5 text-sm ${index === actief ? "bg-brand text-white" : "border border-line/15 text-silver"}`}
                 onClick={() => setActief(index)}
               >
                 {item.titel}

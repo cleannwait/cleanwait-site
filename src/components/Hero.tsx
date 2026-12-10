@@ -15,7 +15,7 @@ export function Hero() {
         <div>
           <h1 className="font-display text-5xl leading-[0.92] tracking-tight sm:text-7xl">
             Schoon.
-            <span className="neon-tekst mt-1 block text-brand">Terwijl jij wacht.</span>
+            <span className="neon-tekst mt-1 block text-brand-text">Terwijl jij wacht.</span>
           </h1>
           <div className="lijn-groei mt-5 h-px w-40 bg-brand shadow-[0_0_12px_#e10613]" />
           <p className="mt-5 max-w-md text-base text-silver sm:text-lg">

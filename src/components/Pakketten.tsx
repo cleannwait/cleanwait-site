@@ -11,7 +11,7 @@ function toelichting(pakket: Pakket): string {
 
 export function Pakketten() {
   return (
-    <section id="pakketten" className="border-t border-white/10">
+    <section id="pakketten" className="border-t border-line/10">
       <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 lg:py-24">
         <p className="kicker">Pakketten</p>
         <h1 className="mt-4 max-w-xl font-display text-4xl leading-tight sm:text-5xl">Kies wat de auto nodig heeft</h1>
@@ -29,7 +29,7 @@ export function Pakketten() {
                   <article key={pakket.id} id={pakket.id} className="glas flex scroll-mt-24 flex-col p-5 sm:p-7">
                     <p className="kicker">{pakket.voor}</p>
                     <h3 className="mt-2 font-display text-3xl leading-tight">{pakket.naam}</h3>
-                    <p className={`mt-3 font-display text-4xl ${pakket.prijsSoort === "aanvraag" ? "text-paper" : "neon-tekst text-brand"}`}>
+                    <p className={`mt-3 font-display text-4xl ${pakket.prijsSoort === "aanvraag" ? "text-paper" : "neon-tekst text-brand-text"}`}>
                       {pakket.prijs}
                     </p>
                     <p className="mt-1 text-sm text-mute">{toelichting(pakket)}</p>
@@ -37,7 +37,7 @@ export function Pakketten() {
                     <ul className="mt-4 space-y-2 text-sm text-silver">
                       {pakket.punten.map((punt) => (
                         <li key={punt} className="flex gap-2">
-                          <span className="text-brand" aria-hidden="true">–</span>
+                          <span className="text-brand-text" aria-hidden="true">–</span>
                           <span>{punt}</span>
                         </li>
                       ))}

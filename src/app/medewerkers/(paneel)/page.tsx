@@ -33,10 +33,10 @@ export default async function DashboardPage() {
         {vanVandaag.length === 0 ? (
           <p className="mt-3 text-silver">Nog niets voor vandaag.</p>
         ) : (
-          <ul className="mt-3 divide-y divide-white/10 border border-white/10">
+          <ul className="mt-3 divide-y divide-line/10 border border-line/10">
             {vanVandaag.map((item) => (
               <li key={item.id}>
-                <Link href={`/medewerkers/afspraken/${item.id}`} className="block px-4 py-3 hover:bg-white/[0.03]">
+                <Link href={`/medewerkers/afspraken/${item.id}`} className="block px-4 py-3 hover:bg-line/[0.03]">
                   <span className="font-display text-xl">{item.tijd}</span> {item.klantNaam}
                   <span className="mt-1 block text-sm text-mute">
                     {item.werk || "Geen pakket"} · {item.kenteken || "geen kenteken"} · {item.status}
@@ -49,11 +49,11 @@ export default async function DashboardPage() {
       </section>
 
       <section className="mt-8 grid gap-4 sm:grid-cols-2">
-        <Link href="/medewerkers/aanvragen" className="border border-white/10 p-4">
+        <Link href="/medewerkers/aanvragen" className="border border-line/10 p-4">
           <p className="text-sm text-mute">Open aanvragen</p>
           <p className="font-display text-4xl">{open.length}</p>
         </Link>
-        <div className="border border-white/10 p-4">
+        <div className="border border-line/10 p-4">
           <p className="text-sm text-mute">Contract, beurt binnen 7 dagen</p>
           {herinnering.length === 0 ? (
             <p className="mt-2 text-silver">Geen.</p>
@@ -61,7 +61,7 @@ export default async function DashboardPage() {
             <ul className="mt-2 space-y-2">
               {herinnering.map((klant) => (
                 <li key={klant.id}>
-                  <Link href={`/medewerkers/klanten/${klant.id}`} className="hover:text-white">
+                  <Link href={`/medewerkers/klanten/${klant.id}`} className="hover:text-paper">
                     {klant.naam} · {klant.volgendeBeurt}
                   </Link>
                 </li>

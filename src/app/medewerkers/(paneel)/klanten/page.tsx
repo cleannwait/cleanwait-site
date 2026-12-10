@@ -23,10 +23,10 @@ export default async function KlantenPage() {
       {bestand.klanten.length === 0 ? (
         <p className="mt-6 text-silver">Nog geen klanten.</p>
       ) : (
-        <ul className="mt-6 divide-y divide-white/10 border border-white/10">
+        <ul className="mt-6 divide-y divide-line/10 border border-line/10">
           {bestand.klanten.map((klant) => (
             <li key={klant.id}>
-              <Link href={`/medewerkers/klanten/${klant.id}`} className="block px-4 py-3 hover:bg-white/[0.03]">
+              <Link href={`/medewerkers/klanten/${klant.id}`} className="block px-4 py-3 hover:bg-line/[0.03]">
                 <span className="text-paper">{klant.naam}</span>
                 <span className="mt-1 block text-sm text-mute">
                   {label[klant.soort]} · {klant.voertuigen.length} voertuig{klant.voertuigen.length === 1 ? "" : "en"}

@@ -6,6 +6,7 @@ import { Header } from "@/components/Header";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { site } from "@/data/config";
 import { localBusinessJsonLd } from "@/lib/jsonld";
+import { themaInitialisatie } from "@/lib/thema";
 import "./globals.css";
 
 const outfit = Outfit({ subsets: ["latin"], display: "swap" });
@@ -55,7 +56,6 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#000000",
   width: "device-width",
   initialScale: 1,
 };
@@ -63,7 +63,10 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   const jsonLd = JSON.stringify(localBusinessJsonLd()).replace(/</g, "\\u003c");
   return (
-    <html lang="nl" className={syne.variable}>
+    <html lang="nl" className={syne.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themaInitialisatie }} />
+      </head>
       <body className={`${outfit.className} ${syne.variable} flex min-h-screen flex-col antialiased`}>
         <a className="skip" href="#inhoud">
           Naar de inhoud

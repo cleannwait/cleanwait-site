@@ -8,7 +8,7 @@ De site werkt ook als je de agenda nog niet hebt gekoppeld. Bezoekers kunnen dan
 
 ## Doe dit eerst
 
-1. Vul desgewenst je zakelijke WhatsApp-nummer in `src/data/config.ts` in (uitleg verderop). Zolang het veld leeg is, kunnen bezoekers hun aanvraag per e-mail versturen.
+1. Vul desgewenst je zakelijke WhatsApp-nummer in `src/data/config.ts` in (uitleg verderop). Zolang het voorbeeldnummer is ingesteld of het veld leeg is, opent de WhatsApp-knop een contactvenster met e-mail.
 2. Zet de site online via Vercel (hoofdstuk 1).
 3. Koppel het domein cleanwait.nl (hoofdstuk 2).
 4. Koppel Google Agenda als je wilt dat een boeking meteen een afspraak wordt (hoofdstuk 3).

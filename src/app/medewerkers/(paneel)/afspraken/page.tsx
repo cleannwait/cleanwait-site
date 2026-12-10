@@ -18,10 +18,10 @@ export default async function AfsprakenPage() {
       {lijst.length === 0 ? (
         <p className="mt-6 text-silver">Nog geen afspraken. Voeg er een toe, of wacht tot de site er een binnenkrijgt.</p>
       ) : (
-        <ul className="mt-6 divide-y divide-white/10 border border-white/10">
+        <ul className="mt-6 divide-y divide-line/10 border border-line/10">
           {lijst.map((item) => (
             <li key={item.id}>
-              <Link href={`/medewerkers/afspraken/${item.id}`} className="block px-4 py-3 hover:bg-white/[0.03]">
+              <Link href={`/medewerkers/afspraken/${item.id}`} className="block px-4 py-3 hover:bg-line/[0.03]">
                 <span className="text-paper">
                   {item.datum} · {item.tijd} · {item.klantNaam}
                 </span>

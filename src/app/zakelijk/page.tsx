@@ -11,11 +11,11 @@ export const metadata = paginaMeta({
 
 export default function ZakelijkPage() {
   return (
-    <article className="relative overflow-hidden border-b border-white/10">
+    <article className="relative overflow-hidden border-b border-line/10">
       <img src="/fotos/deur-na.webp" alt="" className="pointer-events-none absolute inset-y-0 right-0 hidden h-full w-1/3 object-cover opacity-20 lg:block" />
       <div className="relative mx-auto max-w-3xl px-5 py-14 sm:px-8 sm:py-20">
         <p className="kicker">Voor bedrijven</p>
-        <h1 className="neon-tekst mt-3 font-display text-4xl leading-tight text-brand sm:text-6xl">Zakelijk</h1>
+        <h1 className="neon-tekst mt-3 font-display text-4xl leading-tight text-brand-text sm:text-6xl">Zakelijk</h1>
         <p className="mt-5 text-lg leading-relaxed text-silver">
           Personenauto&apos;s en werkbusjes of bedrijfsbussen, op een ritme dat bij het werk past.
           Op deze pagina staan geen prijzen. Je krijgt eerst een voorstel.

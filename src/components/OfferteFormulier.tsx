@@ -47,7 +47,7 @@ export function OfferteFormulier() {
 
   if (resultaat?.modus === "mail" || resultaat?.modus === "stil") {
     return (
-      <div className="border border-white/10 bg-panel p-6">
+      <div className="rounded-2xl border border-line/10 bg-panel p-6">
         <h3 className="font-display text-3xl">Aanvraag binnen</h3>
         <p className="mt-3 text-silver">We reageren met een voorstel. Geen contract voordat jij ja zegt.</p>
       </div>
@@ -56,7 +56,7 @@ export function OfferteFormulier() {
 
   if (resultaat?.modus === "fallback") {
     return (
-      <div className="border border-white/10 bg-panel p-6">
+      <div className="rounded-2xl border border-line/10 bg-panel p-6">
         <h3 className="font-display text-3xl">Stuur de aanvraag door</h3>
         <p className="mt-3 text-silver">
           De mail vanaf de site is nog niet gekoppeld. Open de ingevulde aanvraag hieronder en verstuur die zelf.
@@ -110,7 +110,7 @@ export function OfferteFormulier() {
         <label className="lbl" htmlFor="offerte-bericht">Wat heb je nodig?</label>
         <textarea id="offerte-bericht" className="veld min-h-32" value={bericht} onChange={(event) => setBericht(event.target.value)} required />
       </div>
-      {fout && <p className="text-sm text-brand" role="alert">{fout}</p>}
+      {fout && <p className="text-sm text-brand-text" role="alert">{fout}</p>}
       <button className="knop w-full sm:w-auto" type="submit" disabled={bezig}>
         {bezig ? "Versturen…" : "Vraag een offerte aan"}
       </button>

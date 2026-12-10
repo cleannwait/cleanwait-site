@@ -40,7 +40,7 @@ export default function HomePage() {
               <Onthul key={stap.nr} wacht={index * 90} className="h-full">
                 <article className="glas h-full p-5 sm:p-6">
                   <p className="font-display text-sm text-mute">Stap {stap.nr}</p>
-                  <p className="neon-tekst mt-2 font-display text-3xl text-brand">{stap.nr}</p>
+                  <p className="neon-tekst mt-2 font-display text-3xl text-brand-text">{stap.nr}</p>
                   <h3 className="mt-3 font-display text-2xl">{stap.titel}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-silver">{stap.tekst}</p>
                 </article>
@@ -79,7 +79,7 @@ export default function HomePage() {
         <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8">
           <div className="flex items-end justify-between gap-4">
             <h2 className="font-display text-3xl">Losse beurt</h2>
-            <Link href="/pakketten" className="text-sm font-semibold text-brand">
+            <Link href="/pakketten" className="text-sm font-semibold text-brand-text">
               Alle pakketten
             </Link>
           </div>
@@ -87,7 +87,7 @@ export default function HomePage() {
             {boekbarePakketten().map((pakket) => (
               <li key={pakket.id} className="glas p-5">
                 <p className="text-sm text-silver">{pakket.naam}</p>
-                <p className="neon-tekst mt-1 font-display text-4xl text-brand">{pakket.prijs}</p>
+                <p className="neon-tekst mt-1 font-display text-4xl text-brand-text">{pakket.prijs}</p>
                 <p className="mt-2 text-sm text-mute">Richtprijs. Het precieze bedrag hoor je vooraf.</p>
               </li>
             ))}

@@ -20,12 +20,12 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
       <h1 className="mt-3 font-display text-4xl">Inloggen</h1>
       <p className="mt-3 text-sm text-silver">Voor Krzysztof en later voor medewerkers. Klanten komen hier niet.</p>
       {!klaar && (
-        <p className="mt-4 border border-white/15 p-4 text-sm text-silver">
+        <p className="mt-4 border border-line/15 p-4 text-sm text-silver">
           Zet in Vercel deze drie instellingen: STAFF_SECRET, STAFF_OWNER_NAME en STAFF_OWNER_PASSWORD. Daarna Redeploy.
         </p>
       )}
       {fout && (
-        <p className="mt-4 text-sm text-brand" role="alert">
+        <p className="mt-4 text-sm text-brand-text" role="alert">
           {fout}
         </p>
       )}

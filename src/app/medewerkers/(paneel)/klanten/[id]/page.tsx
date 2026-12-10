@@ -36,7 +36,7 @@ export default async function KlantPage({
   return (
     <>
       <h1 className="font-display text-4xl">{id === "nieuw" ? "Nieuwe klant" : klant.naam}</h1>
-      {query.fout && <p className="mt-3 text-sm text-brand">Vul een naam in.</p>}
+      {query.fout && <p className="mt-3 text-sm text-brand-text">Vul een naam in.</p>}
       <form action={bewaarKlant} className="mt-6 grid gap-4">
         <input type="hidden" name="id" value={klant.id} />
         <div>

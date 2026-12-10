@@ -6,7 +6,7 @@
  * tussen de aanhalingstekens, en klik op Commit changes.
  *
  * whatsapp: jouw nummer zonder + en zonder spaties.
- *   06 12 34 56 78  →  31612345678
+ *   Het voorbeeldnummer 31600000000 opent het contactvenster met e-mail.
  * kvk: vervang "volgt" door het echte nummer zodra je het hebt.
  * straat en postcode: leeg laten tot je een vast adres hebt.
  */
@@ -19,7 +19,7 @@ export const site = {
   email: "info@cleanwait.nl",
   domein: "cleanwait.nl",
   url: "https://cleanwait.nl",
-  whatsapp: "",
+  whatsapp: "31600000000",
   kvk: "volgt",
   straat: "",
   postcode: "",

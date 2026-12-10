@@ -36,7 +36,7 @@ export function Quiz({
           <span>{voortgang}%</span>
         </div>
         <div
-          className="mt-2 h-2 bg-white/10"
+          className="mt-2 h-2 overflow-hidden rounded-full bg-line/10"
           role="progressbar"
           aria-valuenow={voortgang}
           aria-valuemin={0}
@@ -44,7 +44,7 @@ export function Quiz({
           aria-label="Voortgang"
         >
           <div
-            className="h-full bg-brand shadow-[0_0_12px_#e10613] transition-[width] duration-300"
+            className="h-full rounded-full bg-brand shadow-[0_0_12px_#e10613] transition-[width] duration-300"
             style={{ width: `${voortgang}%` }}
           />
         </div>

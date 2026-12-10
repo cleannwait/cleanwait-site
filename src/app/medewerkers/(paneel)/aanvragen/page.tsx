@@ -16,7 +16,7 @@ export default async function AanvragenPage() {
       ) : (
         <ul className="mt-6 space-y-4">
           {lijst.map((item) => (
-            <li key={item.id} className="border border-white/10 p-4">
+            <li key={item.id} className="border border-line/10 p-4">
               <p className="text-sm text-mute">
                 {item.soort} · {item.status} · {item.aangemaakt.slice(0, 16).replace("T", " ")}
               </p>
