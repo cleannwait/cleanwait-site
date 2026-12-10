@@ -97,6 +97,12 @@ const vragen: QuizVraag[] = [
         tekst: "Remstof die met een gewone was blijft zitten.",
         tonen: lakRelevant,
       },
+      {
+        id: "motor",
+        label: "Motorruimte",
+        tekst: "Stof en aanslag uit de motorruimte.",
+        tonen: lakRelevant,
+      },
       { id: "geen", label: "Geen extra's nodig", tekst: "De gekozen beurt is genoeg." },
     ],
   },

@@ -4,6 +4,6 @@ export const menu = [
   { href: "/pakketten", label: "Pakketten" },
   { href: "/contracten", label: "Contracten" },
   { href: "/zakelijk", label: "Zakelijk" },
-  { href: "/werk", label: "Werk" },
+  { href: "/werk", label: "Resultaten" },
   { href: "/contact", label: "Contact" },
 ];

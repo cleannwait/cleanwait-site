@@ -28,6 +28,29 @@ const buitenVelgen = keuzeAdvies({
 assert.equal(buitenVelgen.hoofdId, "exterieur");
 assert.deepEqual(buitenVelgen.extraIds, ["velgen"]);
 
+const buitenMotor = keuzeAdvies({
+  wie: "particulier",
+  wat: "buiten",
+  lak: "goed",
+  vaak: "eenmalig",
+  extra: "velgen,motor",
+});
+assert.equal(buitenMotor.hoofdId, "exterieur");
+assert.deepEqual(buitenMotor.extraIds, ["velgen", "motor"]);
+assert.match(buitenMotor.waarom, /motorruimte/i);
+assert.match(buitenMotor.niet, /geen diagnose/i);
+
+const binnenMotor = keuzeAdvies({
+  wie: "particulier",
+  wat: "binnen",
+  vies: "licht",
+  bekleding: "stof",
+  vaak: "eenmalig",
+  extra: "motor,geur",
+});
+assert.equal(binnenMotor.extraIds.includes("motor"), false);
+assert.deepEqual(binnenMotor.extraIds, ["ozon"]);
+
 const lakKrassen = keuzeAdvies({
   wie: "particulier",
   wat: "lak",
