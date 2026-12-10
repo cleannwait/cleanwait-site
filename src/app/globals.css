@@ -92,6 +92,78 @@ section[id] {
   box-shadow: 0 0 0 3px rgba(225, 6, 19, 0.22);
 }
 
+select.veld {
+  appearance: none;
+  padding-inline-end: 2.75rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='m3.5 6 4.5 4.5L12.5 6' stroke='%2379757e' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-position: right 0.95rem center;
+  background-repeat: no-repeat;
+  background-size: 1rem;
+}
+
+select.veld option {
+  background: var(--color-panel);
+  color: var(--color-paper);
+}
+
+@supports (appearance: base-select) and selector(::picker(select)) {
+  select.veld,
+  select.veld::picker(select) {
+    appearance: base-select;
+  }
+
+  select.veld {
+    align-items: center;
+    gap: 0.75rem;
+    padding-inline-end: 0.95rem;
+    background-image: none;
+  }
+
+  select.veld::picker-icon {
+    color: var(--color-mute);
+  }
+
+  select.veld:open::picker-icon {
+    rotate: 180deg;
+  }
+
+  select.veld::picker(select) {
+    inline-size: anchor-size(width);
+    max-block-size: min(20rem, 55dvh);
+    margin-block: 0.35rem;
+    padding: 0.3rem;
+    border: 1px solid color-mix(in srgb, var(--color-line) 22%, transparent);
+    border-radius: var(--radius-veld);
+    background: var(--color-panel);
+    color: var(--color-paper);
+    box-shadow: 0 12px 32px rgb(0 0 0 / 22%);
+  }
+
+  select.veld option {
+    gap: 0.5rem;
+    min-block-size: 2.75rem;
+    padding: 0.55rem 0.7rem;
+    border-radius: 0.65rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  select.veld option:checked {
+    background: color-mix(in srgb, var(--color-brand) 12%, var(--color-panel));
+    color: var(--color-brand-text);
+  }
+
+  select.veld option:enabled:hover,
+  select.veld option:focus-visible {
+    outline: 1px solid var(--color-brand-text);
+    outline-offset: -1px;
+  }
+
+  select.veld option:disabled {
+    color: var(--color-mute);
+  }
+}
+
 .lbl {
   display: block;
   margin-bottom: 0.4rem;
