@@ -87,13 +87,13 @@ export function valideerBoeking(
 export function valideerOfferte(
   bron: Record<string, unknown>,
 ): { ok: true; data: OfferteInvoer } | { ok: false; fout: string } {
-  const soort = veld(bron, "soort");
+  const soort = SOORTEN.find((optie) => optie === veld(bron, "soort"));
   const data: OfferteInvoer = {
     bedrijfsnaam: veld(bron, "bedrijfsnaam"),
     naam: veld(bron, "naam"),
     telefoon: veld(bron, "telefoon"),
     email: veld(bron, "email").toLowerCase(),
-    soort: SOORTEN.includes(soort as Bedrijfssoort) ? (soort as Bedrijfssoort) : "Anders",
+    soort: soort ?? "Anders",
     aantal: veld(bron, "aantal").slice(0, 40),
     bericht: typeof bron.bericht === "string" ? bron.bericht.replace(/\r/g, "").trim() : "",
     cw_hp: typeof bron.cw_hp === "string" ? bron.cw_hp : "",
@@ -105,7 +105,7 @@ export function valideerOfferte(
   if (data.naam.length < 2 || data.naam.length > 80) return { ok: false, fout: "Vul je naam in." };
   if (!telefoonOk(data.telefoon)) return { ok: false, fout: "Vul een geldig telefoonnummer in." };
   if (!emailOk(data.email)) return { ok: false, fout: "Vul een geldig e-mailadres in." };
-  if (!SOORTEN.includes(data.soort)) return { ok: false, fout: "Kies het type bedrijf." };
+  if (!soort) return { ok: false, fout: "Kies het type bedrijf." };
   if (data.bericht.length < 10 || data.bericht.length > 2000) {
     return { ok: false, fout: "Schrijf kort wat je nodig hebt (minimaal een zin)." };
   }
