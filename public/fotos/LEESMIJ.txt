@@ -5,6 +5,8 @@ Echte foto's (webp, 1200×1600):
 
 stoel-voor.webp / stoel-na.webp  = stoel, voor en na
 deur-voor.webp / deur-na.webp    = deurpaneel, voor en na
+motorruimte-voor.webp / motorruimte-na.webp = Toyota-motorruimte, voor en na
+Die motorfoto's horen bij het pakket Motorruimte op de pakkettenpagina.
 De scheuren in het vinyl van de deur zijn schade. Die tekst staat op de site. Haal die niet weg.
 
 Oudere voorbeeldbestanden (jpg) staan er nog bij, maar de homepage gebruikt de webp-foto's hierboven.
