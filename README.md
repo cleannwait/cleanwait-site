@@ -208,7 +208,7 @@ Ook in `src/data/config.ts`, bij `agenda`.
 - `minUrenVooruit` is hoeveel uur van tevoren iemand nog mag boeken.
 - `dagenVooruit` is hoe ver vooruit de planner open staat.
 
-Bij stappen van 30 minuten kan een afspraak van 3 uur op een dag van 08:00 tot 20:00 om 08:00, 08:30, 09:00 enzovoort beginnen, tot en met 17:00. Starttijden die met een bezette afspraak overlappen worden geblokkeerd.
+Met starttijden op hele uren kan een afspraak van 3 uur op een dag van 08:00 tot 20:00 om 08:00, 09:00, 10:00 enzovoort beginnen, tot en met 17:00. Starttijden die met een bezette afspraak overlappen worden geblokkeerd.
 
 ### Prijzen en pakketten
 

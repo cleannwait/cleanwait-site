@@ -33,7 +33,7 @@ export const agenda = {
    */
   slotMinuten: 120,
   /** Afstand in minuten tussen twee aangeboden starttijden. */
-  startIntervalMinuten: 30,
+  startIntervalMinuten: 60,
   /** Hoeveel uur van tevoren iemand nog mag boeken. */
   minUrenVooruit: 4,
   /** Hoeveel dagen vooruit de agenda open staat. */
