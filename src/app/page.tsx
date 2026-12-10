@@ -53,7 +53,7 @@ export default function HomePage() {
       <section className="border-t border-brand/30">
         <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8">
           <Onthul>
-            <div className="glas flex flex-col gap-5 p-6 sm:p-8">
+            <div className="home-tools glas flex flex-col gap-5 p-6 sm:p-8">
               <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <p className="kicker">Tools</p>
@@ -65,17 +65,17 @@ export default function HomePage() {
                 </Link>
               </div>
               <ul className="grid gap-3 sm:grid-cols-2">
-                <li><Link href="/tools/polijsten" className="text-paper underline decoration-brand underline-offset-4">Polijstadvies</Link></li>
-                <li><Link href="/tools/interieur" className="text-paper underline decoration-brand underline-offset-4">Stoelen en interieur</Link></li>
-                <li><Link href="/keuzehulp" className="text-paper underline decoration-brand underline-offset-4">Keuzehulp</Link></li>
-                <li><Link href="/tools/onderhoud" className="text-paper underline decoration-brand underline-offset-4">Hoe vaak onderhoud?</Link></li>
+                <li><Link href="/tools/polijsten" className="text-paper underline decoration-brand-text underline-offset-4">Polijstadvies</Link></li>
+                <li><Link href="/tools/interieur" className="text-paper underline decoration-brand-text underline-offset-4">Stoelen en interieur</Link></li>
+                <li><Link href="/keuzehulp" className="text-paper underline decoration-brand-text underline-offset-4">Keuzehulp</Link></li>
+                <li><Link href="/tools/onderhoud" className="text-paper underline decoration-brand-text underline-offset-4">Hoe vaak onderhoud?</Link></li>
               </ul>
             </div>
           </Onthul>
         </div>
       </section>
 
-      <section className="border-t border-brand/30">
+      <section className="home-prijzen border-t border-brand/30">
         <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8">
           <div className="flex items-end justify-between gap-4">
             <h2 className="font-display text-3xl">Losse beurt</h2>

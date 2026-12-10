@@ -1,7 +1,9 @@
 import "server-only";
 import { DateTime } from "luxon";
 import { agenda, urenOp } from "@/data/config";
-import { duurVan, type Pakket } from "@/data/pakketten";
+import { duurVan, pakketten, type Pakket } from "@/data/pakketten";
+import { bezetteMomenten, type AgendaKoppeling, type BezetBlok } from "@/lib/google";
+import { leesBestand, opslagActief } from "@/lib/staff/store";
 
 export type Slot = {
   start: string;
@@ -91,6 +93,31 @@ export function vindSlot(pakket: Pakket, startIso: string): Slot | null {
   if (!dag) return null;
   const doel = start.toMillis();
   return dag.slots.find((slot) => DateTime.fromISO(slot.start).toMillis() === doel) ?? null;
+}
+
+export async function bezetteBoekingsmomenten(
+  koppeling: AgendaKoppeling | null,
+  start: string,
+  einde: string,
+): Promise<BezetBlok[]> {
+  const [agendaBlokken, medewerkers] = await Promise.all([
+    koppeling ? bezetteMomenten(koppeling, start, einde) : [],
+    opslagActief() ? leesBestand() : null,
+  ]);
+  if (!medewerkers) return agendaBlokken;
+
+  const blokken = [...agendaBlokken];
+  for (const afspraak of medewerkers.afspraken) {
+    if (afspraak.bron !== "handmatig" || afspraak.status === "afgezegd") continue;
+    const vanaf = DateTime.fromISO(`${afspraak.datum}T${afspraak.tijd}`, { zone: agenda.tijdzone });
+    if (!vanaf.isValid) continue;
+    const pakket = pakketten.find((item) => item.naam === afspraak.werk);
+    const tot = vanaf.plus({ minutes: pakket ? duurVan(pakket) : agenda.slotMinuten });
+    const startIso = vanaf.toISO();
+    const eindIso = tot.toISO();
+    if (startIso && eindIso) blokken.push({ start: startIso, end: eindIso });
+  }
+  return blokken;
 }
 
 export function formatWanneer(startIso: string, endIso: string): string {

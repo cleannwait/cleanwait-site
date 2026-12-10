@@ -24,6 +24,36 @@ function geheugen(): Bestand {
   return globaal.__cwBestand;
 }
 
+const actieveBoekingen = new Set<string>();
+
+/** Serialiseert de beschikbaarheidscheck en het aanmaken per kalenderdag. */
+export async function metBoekingsslot<T>(dag: string, taak: () => Promise<T>): Promise<T | null> {
+  const verbinding = redis();
+  if (!verbinding) {
+    if (actieveBoekingen.has(dag)) return null;
+    actieveBoekingen.add(dag);
+    try {
+      return await taak();
+    } finally {
+      actieveBoekingen.delete(dag);
+    }
+  }
+
+  const sleutel = `cleanwait:boeking:${dag}`;
+  const eigenaar = crypto.randomUUID();
+  const ingesteld = await redisCommando(verbinding, ["SET", sleutel, eigenaar, "NX", "EX", "120"]);
+  if (ingesteld !== "OK") return null;
+  try {
+    return await taak();
+  } finally {
+    await redisCommando(verbinding, [
+      "EVAL",
+      "if redis.call('GET', KEYS[1]) == ARGV[1] then return redis.call('DEL', KEYS[1]) end return 0",
+      "1", sleutel, eigenaar,
+    ]).catch((error) => console.error("Boekingsslot vrijgeven mislukt.", error));
+  }
+}
+
 async function redisCommando(verbinding: Redis, args: string[]): Promise<unknown> {
   const antwoord = await fetch(verbinding.url, {
     method: "POST",

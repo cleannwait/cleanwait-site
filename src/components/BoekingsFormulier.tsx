@@ -1,21 +1,15 @@
 "use client";
 
 import { FormEvent, useEffect, useRef, useState, type ReactNode } from "react";
+import { DateTime } from "luxon";
 import { useSearchParams } from "next/navigation";
 import { boekbarePakketten, getPakket } from "@/data/pakketten";
 import { duurLabel } from "@/lib/duur";
+import { MaandAgenda } from "@/components/MaandAgenda";
+import type { Dag } from "@/lib/slots";
 import { Honeypot } from "@/components/Honeypot";
 import { VOERTUIGEN, type Voertuig } from "@/lib/validatie";
 
-type Slot = { start: string; end: string; label: string; beschikbaar: boolean };
-type Dag = {
-  datum: string;
-  weekdagKort: string;
-  dagNummer: string;
-  maand: string;
-  open: boolean;
-  slots: Slot[];
-};
 type AgendaData = {
   ok: boolean;
   fout?: string;
@@ -41,6 +35,9 @@ export function BoekingsFormulier() {
   const [configured, setConfigured] = useState(false);
   const [agendaFout, setAgendaFout] = useState(false);
   const [datum, setDatum] = useState("");
+  const [maand, setMaand] = useState("");
+  const [vernieuwing, setVernieuwing] = useState(0);
+  const [momentConflict, setMomentConflict] = useState("");
   const [start, setStart] = useState("");
   const [naam, setNaam] = useState("");
   const [telefoon, setTelefoon] = useState("");
@@ -54,6 +51,7 @@ export function BoekingsFormulier() {
 
   const stapKop = useRef<HTMLHeadingElement>(null);
   const laatsteStap = useRef(stap);
+  const conflictdatum = useRef("");
 
   useEffect(() => {
     if (laatsteStap.current !== stap || resultaat) stapKop.current?.focus();
@@ -64,13 +62,15 @@ export function BoekingsFormulier() {
 
   useEffect(() => {
     if (!pakketId) return;
-    let stop = false;
+    const controller = new AbortController();
     setLaden(true);
+    setDagen(null);
+    setStart("");
     setFout("");
-    fetch(`/api/beschikbaarheid?pakket=${encodeURIComponent(pakketId)}`, { cache: "no-store" })
+    fetch(`/api/beschikbaarheid?pakket=${encodeURIComponent(pakketId)}`, { cache: "no-store", signal: controller.signal })
       .then((response) => response.json())
       .then((data: AgendaData) => {
-        if (stop) return;
+        if (controller.signal.aborted) return;
         if (!data.ok) {
           setFout(data.fout || "De planner is even niet bereikbaar.");
           setDagen([]);
@@ -80,26 +80,31 @@ export function BoekingsFormulier() {
         setConfigured(data.configured);
         setAgendaFout(data.agendaFout);
         const eerste = data.dagen.find((dag) => dag.slots.some((slot) => slot.beschikbaar));
-        setDatum(eerste?.datum ?? data.dagen.find((dag) => dag.open)?.datum ?? "");
-        setStart("");
+        const vorigeDag = data.dagen.find((dag) => dag.datum === conflictdatum.current);
+        conflictdatum.current = "";
+        const geselecteerdeDag = vorigeDag ?? eerste;
+        const heeftTijden = geselecteerdeDag?.slots.some((slot) => slot.beschikbaar);
+        setDatum(heeftTijden ? geselecteerdeDag?.datum ?? "" : "");
+        setMaand((geselecteerdeDag?.datum || data.dagen[0]?.datum || "").slice(0, 7));
       })
       .catch(() => {
-        if (!stop) setFout("De planner is even niet bereikbaar. Vernieuw de pagina of app ons.");
+        if (!controller.signal.aborted) setFout("De planner is even niet bereikbaar. Vernieuw de pagina of neem contact op.");
       })
       .finally(() => {
-        if (!stop) setLaden(false);
+        if (!controller.signal.aborted) setLaden(false);
       });
     return () => {
-      stop = true;
+      controller.abort();
     };
-  }, [pakketId]);
+  }, [pakketId, vernieuwing]);
 
   const gekozenDag = dagen?.find((dag) => dag.datum === datum);
-  const gekozenSlot = gekozenDag?.slots.find((slot) => slot.start === start);
+  const gekozenSlot = gekozenDag?.slots.find((slot) => slot.beschikbaar && slot.start === start);
+  const datumLabel = gekozenDag ? DateTime.fromISO(gekozenDag.datum, { zone: "utc", locale: "nl" }).toFormat("cccc d LLLL") : "";
 
   async function bevestig(event: FormEvent) {
     event.preventDefault();
-    if (!pakket || !start) return;
+    if (!pakket || !gekozenSlot || bezig) return;
     setFout("");
     setBezig(true);
     try {
@@ -118,6 +123,14 @@ export function BoekingsFormulier() {
         }),
       });
       const data = (await response.json()) as { ok?: boolean; fout?: string } & Resultaat;
+      if (response.status === 409) {
+        conflictdatum.current = datum;
+        setMomentConflict(data.fout || "Dit moment is inmiddels bezet. Kies een ander tijdstip.");
+        setStart("");
+        setStap(2);
+        setVernieuwing((huidig) => huidig + 1);
+        return;
+      }
       if (!response.ok || !data.ok) {
         setFout(data.fout || "Boeken lukte niet. Kies een ander moment of app ons.");
         return;
@@ -214,7 +227,11 @@ export function BoekingsFormulier() {
               <button
                 key={item.id}
                 type="button"
-                onClick={() => setPakketId(item.id)}
+                onClick={() => {
+                  if (gekozen) return;
+                  setMomentConflict("");
+                  setPakketId(item.id);
+                }}
                 className={`block w-full rounded-2xl border p-4 text-left ${gekozen ? "border-brand bg-line/[0.03]" : "border-line/15"}`}
                 aria-pressed={gekozen}
               >
@@ -246,7 +263,7 @@ export function BoekingsFormulier() {
           <p className="text-sm text-silver">
             {pakket.naam} · {pakket.prijs} · {duurLabel(pakket.duurMinuten)}. De tijd is het startmoment.
           </p>
-          {dagen && !configured && !fout && (
+          {dagen && !configured && !agendaFout && !fout && (
             <p className="mt-3 text-sm text-mute">
               De online agenda is nog niet gekoppeld. Kies een voorkeurstijd. Je kunt je aanvraag in de laatste stap zelf versturen.
             </p>
@@ -258,54 +275,58 @@ export function BoekingsFormulier() {
           )}
           <p role="status" className={laden ? "mt-6 text-silver" : "sr-only"}>{laden ? "Momenten laden…" : ""}</p>
           {fout && <p className="mt-4 text-sm text-brand-text" role="alert">{fout}</p>}
-          {dagen && (
-            <>
-              <div className="mt-6 flex gap-2 overflow-x-auto pb-2">
-                {dagen.map((dag) => {
-                  const gekozen = dag.datum === datum;
-                  return (
-                    <button
-                      key={dag.datum}
-                      type="button"
-                      disabled={!dag.open}
-                      aria-pressed={gekozen}
-                      onClick={() => {
-                        setDatum(dag.datum);
-                        setStart("");
-                      }}
-                      className={`min-w-16 shrink-0 rounded-xl border px-3 py-2 text-center ${
-                        gekozen ? "border-brand bg-brand text-white" : "border-line/15 text-silver"
-                      } disabled:opacity-30`}
-                    >
-                      <span className="block text-[0.65rem] uppercase tracking-wider">{dag.weekdagKort}</span>
-                      <span className="block font-display text-xl">{dag.dagNummer}</span>
-                      <span className="block text-[0.65rem] uppercase">{dag.open ? dag.maand : "dicht"}</span>
-                    </button>
-                  );
-                })}
-              </div>
-              <div className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-4">
-                {gekozenDag?.slots.length ? (
-                  gekozenDag.slots.map((slot) => (
+          {momentConflict && <p className="mt-4 text-sm text-brand-text" role="alert">{momentConflict}</p>}
+          {dagen && maand && (
+            <MaandAgenda
+              dagen={dagen}
+              maand={maand}
+              datum={datum}
+              onMaand={(waarde) => {
+                setMaand(waarde);
+                setDatum("");
+                setStart("");
+              }}
+              onDatum={(waarde) => {
+                setDatum(waarde);
+                setStart("");
+                setMomentConflict("");
+              }}
+            />
+          )}
+          {dagen && !laden && !fout && (
+            <section className="mt-5" aria-labelledby="boekingsuren">
+              <h3 id="boekingsuren" className="font-display text-lg font-bold" aria-live="polite">
+                {datumLabel ? `Starttijden op ${datumLabel}` : "Starttijden"}
+              </h3>
+              {gekozenDag ? (
+                <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-4">
+                  {gekozenDag.slots.map((slot) => (
                     <button
                       key={slot.start}
                       type="button"
                       disabled={!slot.beschikbaar}
                       aria-pressed={start === slot.start}
-                      onClick={() => setStart(slot.start)}
-                      className={`rounded-full border px-2 py-3 text-sm ${
+                      onClick={() => {
+                        setStart(slot.start);
+                        setMomentConflict("");
+                      }}
+                      className={`min-h-11 rounded-full border px-2 py-2 text-sm ${
                         start === slot.start ? "border-brand bg-brand text-white" : "border-line/15"
-                      } disabled:opacity-35`}
+                      } disabled:opacity-45`}
                     >
                       {slot.label}
-                      {!slot.beschikbaar && <span className="mt-1 block text-[10px] uppercase tracking-wider">bezet</span>}
+                      {!slot.beschikbaar && <span className="ml-1 text-xs">bezet</span>}
                     </button>
-                  ))
-                ) : (
-                  <p className="col-span-full text-sm text-mute">Geen vrije momenten op deze dag.</p>
-                )}
-              </div>
-            </>
+                  ))}
+                </div>
+              ) : (
+                <p className="mt-2 text-sm text-mute">
+                  {dagen.some((dag) => dag.datum.startsWith(maand) && dag.slots.some((slot) => slot.beschikbaar))
+                    ? "Kies een dag om de starttijden te zien."
+                    : "Deze maand zijn er binnen de boekingsperiode geen vrije momenten."}
+                </p>
+              )}
+            </section>
           )}
           <div className="mt-8 flex flex-col gap-3 pr-20 sm:flex-row sm:pr-0">
             <button type="button" className="knop-lijn" onClick={() => setStap(1)}>

@@ -36,7 +36,7 @@ export const agenda = {
   /** Hoeveel uur van tevoren iemand nog mag boeken. */
   minUrenVooruit: 4,
   /** Hoeveel dagen vooruit de agenda open staat. */
-  dagenVooruit: 21,
+  dagenVooruit: 60,
   /**
    * 1 = maandag … 7 = zondag.
    * null = die dag dicht.

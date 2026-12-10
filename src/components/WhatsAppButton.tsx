@@ -1,7 +1,7 @@
 import { mailtoUrl, whatsappUrl } from "@/lib/tekst";
 
 const bericht = "Hoi Clean&Wait, ik wil graag een afspraak maken.";
-const knopStijl = "whatsapp-knop vaste-contactpositie flex h-14 w-14 items-center justify-center gap-2 rounded-full border border-line/15 bg-panel/95 font-semibold text-paper shadow-lg backdrop-blur-md sm:w-auto sm:px-5";
+const knopStijl = "whatsapp-knop vaste-contactpositie flex h-14 w-14 items-center justify-center gap-2 rounded-full border border-line/15 font-semibold text-paper shadow-lg backdrop-blur-md sm:w-auto sm:px-5";
 
 export function WhatsAppButton() {
   const url = whatsappUrl(bericht);

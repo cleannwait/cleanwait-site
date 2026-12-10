@@ -2,11 +2,12 @@ import { NextResponse } from "next/server";
 import { site } from "@/data/config";
 import { getPakket, prijsSoortLabel } from "@/data/pakketten";
 import { duurLabel } from "@/lib/duur";
-import { bezetteMomenten, leesAgendaKoppeling, maakAfspraak, overlapt } from "@/lib/google";
+import { leesAgendaKoppeling, maakAfspraak, overlapt } from "@/lib/google";
 import { mailNaarKlantEnZaak } from "@/lib/mail";
-import { formatWanneer, vindSlot } from "@/lib/slots";
+import { bezetteBoekingsmomenten, formatWanneer, vindSlot } from "@/lib/slots";
 import { mailtoUrl, whatsappUrl } from "@/lib/tekst";
 import { valideerBoeking } from "@/lib/validatie";
+import { metBoekingsslot } from "@/lib/staff/store";
 import { bewaarBoekingVanSite } from "@/lib/staff/van-website";
 
 export const runtime = "nodejs";
@@ -89,52 +90,59 @@ export async function POST(request: Request) {
   };
 
   const koppeling = leesAgendaKoppeling();
-  if (!koppeling) {
-    await bewaarBoekingVanSite({
-      startIso: slot.start,
-      naam: data.naam,
-      telefoon: data.telefoon,
-      email: data.email,
-      kenteken: data.kenteken,
-      voertuig: data.voertuig,
-      werk: pakket.naam,
-      bevestigd: false,
-    }).catch((error) => console.error("Boeking niet in medewerkers opgeslagen.", error));
-    return NextResponse.json({
-      ok: true,
-      modus: "fallback",
-      reden: "niet-gekoppeld",
-      wanneer,
-      samenvatting,
-      ...links,
-    });
-  }
-
   try {
-    const bezet = await bezetteMomenten(koppeling, slot.start, slot.end);
-    if (overlapt(slot.start, slot.end, bezet)) {
+    const geboekt = await metBoekingsslot(slot.start.slice(0, 10), async () => {
+      const bezet = await bezetteBoekingsmomenten(koppeling, slot.start, slot.end);
+      if (overlapt(slot.start, slot.end, bezet)) return "bezet";
+      if (!koppeling) return "voorkeur";
+
+      await maakAfspraak(koppeling, {
+        summary: `Clean&Wait · ${pakket.naam} · ${data.kenteken}`,
+        description: [
+          `Naam: ${data.naam}`,
+          `Telefoon: ${data.telefoon}`,
+          `E-mail: ${data.email}`,
+          `Kenteken: ${data.kenteken}`,
+          `Voertuig: ${data.voertuig}`,
+          `Pakket: ${pakket.naam} (${pakket.prijs}, ${prijsSoortLabel(pakket)})`,
+          `Duur: ${duurLabel(pakket.duurMinuten)}`,
+          "",
+          "Aangemaakt via cleanwait.nl",
+        ].join("\n"),
+        start: slot.start,
+        end: slot.end,
+      });
+      return "bevestigd";
+    });
+
+    if (geboekt === null || geboekt === "bezet") {
       return NextResponse.json(
-        { ok: false, fout: "Dit moment is net bezet. Kies een ander tijdstip." },
+        { ok: false, fout: geboekt === "bezet"
+          ? "Dit moment is net bezet. Kies een ander tijdstip."
+          : "Er wordt net een boeking verwerkt. Kies het tijdstip opnieuw of probeer een ander moment." },
         { status: 409 },
       );
     }
-    await maakAfspraak(koppeling, {
-      summary: `Clean&Wait · ${pakket.naam} · ${data.kenteken}`,
-      description: [
-        `Naam: ${data.naam}`,
-        `Telefoon: ${data.telefoon}`,
-        `E-mail: ${data.email}`,
-        `Kenteken: ${data.kenteken}`,
-        `Voertuig: ${data.voertuig}`,
-        `Pakket: ${pakket.naam}`,
-        `Prijs: ${pakket.prijs} (${prijsSoortLabel(pakket)})`,
-        `Duur: ${duurLabel(pakket.duurMinuten)}`,
-        "",
-        "Aangemaakt via cleanwait.nl",
-      ].join("\n"),
-      start: slot.start,
-      end: slot.end,
-    });
+    if (geboekt === "voorkeur") {
+      await bewaarBoekingVanSite({
+        startIso: slot.start,
+        naam: data.naam,
+        telefoon: data.telefoon,
+        email: data.email,
+        kenteken: data.kenteken,
+        voertuig: data.voertuig,
+        werk: pakket.naam,
+        bevestigd: false,
+      }).catch((error) => console.error("Boeking niet in medewerkers opgeslagen.", error));
+      return NextResponse.json({
+        ok: true,
+        modus: "fallback",
+        reden: "niet-gekoppeld",
+        wanneer,
+        samenvatting,
+        ...links,
+      });
+    }
   } catch (error) {
     console.error("Afspraak zetten in Google Agenda mislukt.", error);
     await bewaarBoekingVanSite({

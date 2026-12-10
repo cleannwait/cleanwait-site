@@ -24,13 +24,13 @@ html {
 
 html[data-thema="licht"] {
   color-scheme: light;
-  --color-ink: #faf8f7;
-  --color-panel: #ffffff;
-  --color-paper: #211b1c;
-  --color-silver: #493f41;
-  --color-mute: #66575a;
+  --color-ink: #eee7df;
+  --color-panel: #fbf3eb;
+  --color-paper: #261b1c;
+  --color-silver: #503c3e;
+  --color-mute: #674e50;
   --color-brand-text: #a51423;
-  --color-line: #211b1c;
+  --color-line: #513335;
 }
 
 .donkere-balk {
@@ -224,6 +224,31 @@ select.veld option {
   box-shadow: 0 0 28px rgba(225, 6, 19, 0.28);
 }
 
+html[data-thema="licht"] .glas {
+  background: var(--color-panel);
+  border-color: color-mix(in srgb, var(--color-line) 24%, transparent);
+  box-shadow: 0 6px 18px rgb(73 34 31 / 7%);
+}
+
+html[data-thema="licht"] .glas:is(a, button):hover {
+  border-color: var(--color-brand-text);
+}
+
+html[data-thema="licht"] .home-tools {
+  --color-paper: #fff3ef;
+  --color-silver: #f0d7d9;
+  --color-brand-text: #ffabb4;
+  background: #381821;
+  border-color: #58313b;
+  color: var(--color-paper);
+  box-shadow: 0 10px 24px rgb(56 24 33 / 17%);
+}
+
+html[data-thema="licht"] .home-prijzen {
+  --color-panel: #f7e9e4;
+  background: #e7d0cd;
+}
+
 .neon-tekst {
   text-shadow: 0 0 18px rgba(225, 6, 19, 0.85);
 }
@@ -259,6 +284,7 @@ html[data-thema="licht"] .thema-maan {
 
 .whatsapp-knop {
   z-index: 40;
+  background: var(--color-panel);
   transition: background-color 140ms ease-out, transform 140ms ease-out;
 }
 
@@ -443,6 +469,46 @@ dialog::backdrop {
     animation: none;
   }
   .logo-sweep::after { display: none; }
+}
+
+.maandknop,
+.agendadag {
+  min-height: 2.75rem;
+  border: 1px solid color-mix(in srgb, var(--color-line) 32%, transparent);
+  border-radius: var(--radius-veld);
+  color: var(--color-paper);
+}
+
+.maandknop {
+  width: 2.75rem;
+  border-radius: var(--radius-knop);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.agendadag:disabled,
+.maandknop:disabled {
+  border-color: transparent;
+  color: var(--color-mute);
+  opacity: 0.62;
+}
+
+.agendadag:enabled:hover,
+.maandknop:enabled:hover {
+  border-color: var(--color-brand-text);
+}
+
+.agendadag[aria-pressed="true"] {
+  border-color: var(--color-brand);
+  background: var(--color-brand);
+  color: #fff;
+  font-weight: 700;
+}
+
+.agendadag:focus-visible,
+.maandknop:focus-visible {
+  outline: 2px solid var(--color-brand-text);
+  outline-offset: 2px;
 }
 
 @keyframes boekingsstap-in {
