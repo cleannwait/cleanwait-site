@@ -15,7 +15,7 @@
  * Verzin hier geen bedrag.
  */
 
-export type CategorieId = "interieur" | "exterieur" | "compleet" | "los";
+export type CategorieId = "beurt" | "lak" | "bescherming" | "binnen" | "buiten";
 export type PrijsSoort = "vast" | "richtprijs" | "aanvraag";
 
 export type Pakket = {
@@ -32,27 +32,55 @@ export type Pakket = {
   boekbaar: boolean;
 };
 
-export const categorieen: { id: CategorieId; label: string; tekst: string }[] = [
+export const categorieen: { id: CategorieId; label: string; tekst: string; los: boolean }[] = [
   {
-    id: "interieur",
-    label: "Interieur",
-    tekst: "Alleen de binnenkant.",
+    id: "beurt",
+    label: "Beurten",
+    tekst: "Een hele beurt. Compleet is binnen en buiten samen. Interieur en exterieur zijn elk één kant.",
+    los: false,
   },
   {
-    id: "exterieur",
-    label: "Exterieur",
-    tekst: "Alleen de buitenkant. Nog geen polijstbeurt.",
+    id: "lak",
+    label: "Lak",
+    tekst: "Alleen de lak. Los, of bovenop een beurt. Eén stap maakt glans. Meerdere stappen pakken sterkere krassen aan. Kleien gaat vóór het polijsten.",
+    los: true,
   },
   {
-    id: "compleet",
-    label: "Compleet",
-    tekst: "Binnen en buiten in één beurt.",
+    id: "bescherming",
+    label: "Bescherming",
+    tekst: "Een laag op schone lak. Wax gaat het kortst mee. Sealant langer. Coating het langst. Geen merk en geen jaren als belofte.",
+    los: true,
   },
   {
-    id: "los",
-    label: "Losse behandelingen",
-    tekst: "Eén gerichte behandeling. Los, of bovenop een pakket.",
+    id: "binnen",
+    label: "Binnen",
+    tekst: "Eén gerichte behandeling van de binnenkant. Los, of bovenop een interieurbeurt.",
+    los: true,
   },
+  {
+    id: "buiten",
+    label: "Buiten",
+    tekst: "Eén gerichte behandeling van de buitenkant. Los, of bovenop een exterieurbeurt.",
+    los: true,
+  },
+];
+
+const volgorde = [
+  "particulier",
+  "interieur",
+  "exterieur",
+  "glans",
+  "correctie",
+  "kleien",
+  "wax",
+  "sealant",
+  "coating",
+  "extractor",
+  "leer",
+  "ozon",
+  "haren",
+  "velgen",
+  "motor",
 ];
 
 const aanvraag = "Prijs op aanvraag";
@@ -65,8 +93,8 @@ export const pakketten: Pakket[] = [
     prijsVan: null,
     prijsSoort: "aanvraag",
     duurMinuten: 0,
-    categorie: "interieur",
-    voor: "Interieur",
+    categorie: "beurt",
+    voor: "Beurt",
     kort: "De binnenkant opfrissen. Stof en aanslag gaan eraf.",
     punten: [
       "Stofzuigen van stoelen, matten en kofferbak",
@@ -83,8 +111,8 @@ export const pakketten: Pakket[] = [
     prijsVan: null,
     prijsSoort: "aanvraag",
     duurMinuten: 0,
-    categorie: "exterieur",
-    voor: "Exterieur",
+    categorie: "beurt",
+    voor: "Beurt",
     kort: "De buitenkant wassen en drogen. De lak wordt niet gepolijst.",
     punten: [
       "Wassen met de hand en drogen",
@@ -101,8 +129,8 @@ export const pakketten: Pakket[] = [
     prijsVan: 140,
     prijsSoort: "richtprijs",
     duurMinuten: 180,
-    categorie: "compleet",
-    voor: "Compleet",
+    categorie: "beurt",
+    voor: "Beurt",
     kort: "Grondige beurt voor je eigen auto, binnen en buiten.",
     punten: [
       "Naden, deurposten en matten",
@@ -119,7 +147,7 @@ export const pakketten: Pakket[] = [
     prijsVan: 125,
     prijsSoort: "richtprijs",
     duurMinuten: 180,
-    categorie: "los",
+    categorie: "lak",
     voor: "Lak",
     kort: "Eén polijststap voor meer diepte en glans.",
     punten: [
@@ -137,7 +165,7 @@ export const pakketten: Pakket[] = [
     prijsVan: null,
     prijsSoort: "aanvraag",
     duurMinuten: 0,
-    categorie: "los",
+    categorie: "lak",
     voor: "Lak",
     kort: "Meerdere polijststappen voor sterkere swirls en krassen.",
     punten: [
@@ -155,7 +183,7 @@ export const pakketten: Pakket[] = [
     prijsVan: null,
     prijsSoort: "aanvraag",
     duurMinuten: 0,
-    categorie: "los",
+    categorie: "lak",
     voor: "Lak",
     kort: "Vastzittend vuil van de lak halen, vóór het polijsten.",
     punten: [
@@ -173,7 +201,7 @@ export const pakketten: Pakket[] = [
     prijsVan: null,
     prijsSoort: "aanvraag",
     duurMinuten: 0,
-    categorie: "los",
+    categorie: "bescherming",
     voor: "Bescherming",
     kort: "Een dunne laag voor glans en korte bescherming.",
     punten: [
@@ -191,7 +219,7 @@ export const pakketten: Pakket[] = [
     prijsVan: null,
     prijsSoort: "aanvraag",
     duurMinuten: 0,
-    categorie: "los",
+    categorie: "bescherming",
     voor: "Bescherming",
     kort: "Een synthetische laag. Langer dan wax, korter dan een coating.",
     punten: [
@@ -209,7 +237,7 @@ export const pakketten: Pakket[] = [
     prijsVan: null,
     prijsSoort: "aanvraag",
     duurMinuten: 0,
-    categorie: "los",
+    categorie: "bescherming",
     voor: "Bescherming",
     kort: "Een beschermlaag op een lak die eerst schoon en glad genoeg is.",
     punten: [
@@ -227,8 +255,8 @@ export const pakketten: Pakket[] = [
     prijsVan: null,
     prijsSoort: "aanvraag",
     duurMinuten: 0,
-    categorie: "los",
-    voor: "Interieur",
+    categorie: "binnen",
+    voor: "Binnen",
     kort: "Leder reinigen en voeden.",
     punten: [
       "Vuil en oude aanslag van het leer",
@@ -245,8 +273,8 @@ export const pakketten: Pakket[] = [
     prijsVan: null,
     prijsSoort: "aanvraag",
     duurMinuten: 0,
-    categorie: "los",
-    voor: "Interieur",
+    categorie: "binnen",
+    voor: "Binnen",
     kort: "Geur in het interieur aanpakken.",
     punten: [
       "Voor rook, huisdier of een muffe lucht",
@@ -263,8 +291,8 @@ export const pakketten: Pakket[] = [
     prijsVan: null,
     prijsSoort: "aanvraag",
     duurMinuten: 0,
-    categorie: "los",
-    voor: "Interieur",
+    categorie: "binnen",
+    voor: "Binnen",
     kort: "Sproei-extractie: vuil uit de stof trekken.",
     punten: [
       "Voor ingetrokken vlekken in stoelen en bekleding",
@@ -281,8 +309,8 @@ export const pakketten: Pakket[] = [
     prijsVan: null,
     prijsSoort: "aanvraag",
     duurMinuten: 0,
-    categorie: "los",
-    voor: "Exterieur",
+    categorie: "buiten",
+    voor: "Buiten",
     kort: "Remstof en aanslag van de velg.",
     punten: [
       "Velg schoon van remstof en aanslag",
@@ -299,8 +327,8 @@ export const pakketten: Pakket[] = [
     prijsVan: null,
     prijsSoort: "aanvraag",
     duurMinuten: 0,
-    categorie: "los",
-    voor: "Exterieur",
+    categorie: "buiten",
+    voor: "Buiten",
     kort: "Stof en aanslag weg, zonder de elektra nat te spuiten.",
     punten: [
       "Voorzichtig afnemen",
@@ -317,8 +345,8 @@ export const pakketten: Pakket[] = [
     prijsVan: null,
     prijsSoort: "aanvraag",
     duurMinuten: 0,
-    categorie: "los",
-    voor: "Interieur",
+    categorie: "binnen",
+    voor: "Binnen",
     kort: "Haren uit stoelen, naden en matten.",
     punten: [
       "Haren uit stof en naden",
@@ -339,7 +367,9 @@ export function boekbarePakketten(): Pakket[] {
 }
 
 export function pakkettenIn(categorie: CategorieId): Pakket[] {
-  return pakketten.filter((pakket) => pakket.categorie === categorie);
+  return pakketten
+    .filter((pakket) => pakket.categorie === categorie)
+    .sort((a, b) => volgorde.indexOf(a.id) - volgorde.indexOf(b.id));
 }
 
 export function duurVan(pakket: Pakket): number {

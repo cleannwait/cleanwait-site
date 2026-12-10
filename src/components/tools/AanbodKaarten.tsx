@@ -10,9 +10,11 @@ export function uniek(ids: string[]): string[] {
 export function AanbodKaarten({
   ids,
   toonPrijs = true,
+  alsAanvulling = false,
 }: {
   ids: string[];
   toonPrijs?: boolean;
+  alsAanvulling?: boolean;
 }) {
   const items = uniek(ids)
     .map((id) => getPakket(id))
@@ -23,23 +25,24 @@ export function AanbodKaarten({
   return (
     <div className={`mt-6 grid gap-4 ${items.length > 1 ? "lg:grid-cols-2" : ""}`}>
       {items.map((item, index) => {
-        const advies = index === 0;
+        const advies = !alsAanvulling && index === 0;
+        const prijsLink = whatsappUrl(`Hoi Clean&Wait, wat kost ${item.naam}?`) ?? mailtoUrl("Prijs aanvragen", `Hoi Clean&Wait, wat kost ${item.naam}?`);
         return (
           <article
             key={item.id}
             id={`advies-${item.id}`}
             className={`glas flex flex-col p-5 ${advies ? "border-brand shadow-[0_0_28px_rgba(225,6,19,0.45)]" : ""}`}
           >
-            <p className={advies ? "kicker" : "text-xs uppercase tracking-[0.2em] text-mute"}>
-              {advies ? "Advies" : "Erop of erbij"}
+            <p className={advies ? "kicker" : "text-xs font-semibold uppercase tracking-[0.16em] text-mute"}>
+              {advies ? "Advies" : "Aanvulling"}
             </p>
-            <h3 className="mt-2 font-display text-2xl leading-tight">{item.naam}</h3>
+            <h3 className="mt-2 font-display text-2xl leading-tight sm:text-3xl">{item.naam}</h3>
             {toonPrijs && (
               <p className={`mt-3 font-display text-3xl ${advies ? "neon-tekst text-brand-text" : "text-paper"}`}>{item.prijs}</p>
             )}
             <p className="mt-2 text-sm text-mute">
               {!toonPrijs
-                ? item.voor
+                ? "Prijs in het voorstel. Niet het bedrag van de pakketpagina."
                 : item.prijsSoort === "aanvraag"
                   ? "Het bedrag hoor je voor we beginnen."
                   : `${prijsSoortLabel(item)}${item.duurMinuten > 0 ? ` · ${duurLabel(item.duurMinuten)}` : ""}`}
@@ -50,24 +53,20 @@ export function AanbodKaarten({
                 <li key={punt}>{punt}</li>
               ))}
             </ul>
-            {toonPrijs && item.boekbaar ? (
-              <Link href={`/boeken?pakket=${item.id}`} className="knop mt-5 min-h-12 max-sm:w-[calc(100%-3.5rem)]">
-                Boek nu
+            <div className="mt-5 flex flex-col gap-3">
+              {toonPrijs && item.boekbaar ? (
+                <Link href={`/boeken?pakket=${item.id}`} className="knop min-h-12">
+                  Boek nu
+                </Link>
+              ) : toonPrijs ? (
+                <a className="knop-lijn min-h-12" href={prijsLink}>
+                  Vraag de prijs
+                </a>
+              ) : null}
+              <Link href={`/pakketten#${item.id}`} className="text-sm font-semibold text-brand-text">
+                Bekijk op pakketten
               </Link>
-            ) : toonPrijs ? (
-              <a
-                className="knop-lijn mt-5 min-h-12 max-sm:w-[calc(100%-3.5rem)]"
-                href={whatsappUrl(`Hoi Clean&Wait, wat kost ${item.naam}?`) ?? mailtoUrl("Prijs aanvragen", `Hoi Clean&Wait, wat kost ${item.naam}?`)}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Vraag de prijs
-              </a>
-            ) : (
-              <Link href={`/pakketten#${item.id}`} className="knop-lijn mt-5 min-h-12 max-sm:w-[calc(100%-3.5rem)]">
-                Bekijk de beurt
-              </Link>
-            )}
+            </div>
           </article>
         );
       })}

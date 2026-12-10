@@ -3,6 +3,7 @@ import { Hero } from "@/components/Hero";
 import { Onthul } from "@/components/Onthul";
 import { site } from "@/data/config";
 import { boekbarePakketten } from "@/data/pakketten";
+import { toolKaarten } from "@/data/tools";
 import { whatsappUrl } from "@/lib/tekst";
 
 const stappen = [
@@ -54,21 +55,33 @@ export default function HomePage() {
         <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8">
           <Onthul>
             <div className="home-tools glas flex flex-col gap-5 p-6 sm:p-8">
-              <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
                 <div>
                   <p className="kicker">Tools</p>
                   <h2 className="mt-2 font-display text-3xl sm:text-4xl">Welke beurt past?</h2>
-                  <p className="mt-2 max-w-lg text-silver">Lak, interieur, een pakket of een vast ritme. Elke tool eindigt met een advies.</p>
+                  <p className="mt-2 max-w-lg text-silver">
+                    Weet je het niet, start de keuzehulp. Weet je het wel, kies lak, de binnenkant of een vast ritme.
+                  </p>
                 </div>
-                <Link href="/tools" className="knop min-h-12 w-full sm:w-auto">
-                  Naar de tools
+                <Link href="/keuzehulp" className="knop min-h-12 w-full sm:w-auto">
+                  Start de keuzehulp
                 </Link>
               </div>
               <ul className="grid gap-3 sm:grid-cols-2">
-                <li><Link href="/tools/polijsten" className="text-paper underline decoration-brand-text underline-offset-4">Polijstadvies</Link></li>
-                <li><Link href="/tools/interieur" className="text-paper underline decoration-brand-text underline-offset-4">Stoelen en interieur</Link></li>
-                <li><Link href="/keuzehulp" className="text-paper underline decoration-brand-text underline-offset-4">Keuzehulp</Link></li>
-                <li><Link href="/tools/onderhoud" className="text-paper underline decoration-brand-text underline-offset-4">Hoe vaak onderhoud?</Link></li>
+                {toolKaarten
+                  .filter((tool) => !tool.hoofd)
+                  .map((tool) => (
+                    <li key={tool.href}>
+                      <Link href={tool.href} className="text-paper underline decoration-brand-text underline-offset-4">
+                        {tool.titel}
+                      </Link>
+                    </li>
+                  ))}
+                <li>
+                  <Link href="/tools" className="text-paper underline decoration-brand-text underline-offset-4">
+                    Alle tools
+                  </Link>
+                </li>
               </ul>
             </div>
           </Onthul>
@@ -78,7 +91,7 @@ export default function HomePage() {
       <section className="home-prijzen border-t border-brand/30">
         <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8">
           <div className="flex items-end justify-between gap-4">
-            <h2 className="font-display text-3xl">Losse beurt</h2>
+            <h2 className="font-display text-3xl">Richtprijzen</h2>
             <Link href="/pakketten" className="text-sm font-semibold text-brand-text">
               Alle pakketten
             </Link>

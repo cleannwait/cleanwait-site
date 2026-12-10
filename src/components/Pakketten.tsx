@@ -18,23 +18,42 @@ export function Pakketten() {
         <p className="kicker">Pakketten</p>
         <h1 className="mt-4 max-w-xl font-display text-4xl leading-tight sm:text-5xl">Kies wat de auto nodig heeft</h1>
         <p className="mt-5 max-w-2xl text-silver">
-          Twee beurten hebben een prijs: 1-staps glans / polijsten en Particulier compleet. Dat zijn richtprijzen. De rest is
-          prijs op aanvraag. Het bedrag hoor je voor we beginnen. Geen verrassing achteraf.
+          Eerst de beurten. Daarna losse behandelingen, per onderdeel. Twee hebben een richtprijs: Particulier compleet en
+          1-staps glans / polijsten. De rest is prijs op aanvraag. Het bedrag hoor je voor we beginnen.
+        </p>
+        <p className="mt-4 max-w-2xl text-silver">
+          Twijfel je?{" "}
+          <Link href="/keuzehulp" className="font-semibold text-paper underline decoration-brand-text underline-offset-4">
+            Start de keuzehulp
+          </Link>
+          . Die staat bij Tools en wijst een beurt aan.
         </p>
         <div className="mt-12 space-y-14">
-          {categorieen.map((categorie) => (
+          {categorieen.map((categorie, index) => {
+            const vorige = categorieen[index - 1];
+            const toonLos = categorie.los && !vorige?.los;
+            const Kop = categorie.los ? "h3" : "h2";
+            const KaartKop = categorie.los ? "h4" : "h3";
+            return (
             <div key={categorie.id}>
-              <h2 className="font-display text-3xl sm:text-4xl">{categorie.label}</h2>
+              {toonLos && (
+                <div className="mb-10">
+                  <h2 className="font-display text-3xl sm:text-4xl">Losse behandelingen</h2>
+                  <p className="mt-2 max-w-2xl text-silver">
+                    Eén gerichte behandeling. Los, of bovenop een beurt. Een beurt staat hierboven en komt hier niet nog een keer.
+                  </p>
+                </div>
+              )}
+              <Kop className="font-display text-3xl sm:text-4xl">{categorie.label}</Kop>
               <p className="mt-2 max-w-2xl text-silver">{categorie.tekst}</p>
               <div className="mt-6 grid gap-4 md:grid-cols-2">
                 {pakkettenIn(categorie.id).map((pakket) => (
                   <article
                     key={pakket.id}
                     id={pakket.id}
-                    className={`glas flex scroll-mt-24 flex-col p-5 sm:p-7 ${pakket.id === "motor" ? "md:col-span-2" : ""}`}
+                    className={`glas flex scroll-mt-48 flex-col p-5 sm:p-7 ${pakket.id === "motor" ? "md:col-span-2" : ""}`}
                   >
-                    <p className="kicker">{pakket.voor}</p>
-                    <h3 className="mt-2 font-display text-3xl leading-tight">{pakket.naam}</h3>
+                    <KaartKop className="font-display text-3xl leading-tight">{pakket.naam}</KaartKop>
                     {pakket.id === "motor" && (
                       <div className="mt-5">
                         <VoorNaSchuif
@@ -61,12 +80,12 @@ export function Pakketten() {
                       ))}
                     </ul>
                     {pakket.boekbaar ? (
-                      <Link href={`/boeken?pakket=${pakket.id}`} className="knop mt-6 min-h-12 max-sm:w-[calc(100%-3.5rem)]">
+                      <Link href={`/boeken?pakket=${pakket.id}`} className="knop mt-6 min-h-12">
                         Boek nu
                       </Link>
                     ) : (
                       <a
-                        className="knop-lijn mt-6 min-h-12 max-sm:w-[calc(100%-3.5rem)]"
+                        className="knop-lijn mt-6 min-h-12"
                         href={whatsappUrl(`Hoi Clean&Wait, wat kost ${pakket.naam}?`) ?? mailtoUrl("Prijs aanvragen", `Hoi Clean&Wait, wat kost ${pakket.naam}?`)}
                         target="_blank"
                         rel="noopener noreferrer"
@@ -78,7 +97,8 @@ export function Pakketten() {
                 ))}
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

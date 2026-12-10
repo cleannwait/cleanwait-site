@@ -6,6 +6,9 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
+  async redirects() {
+    return [{ source: "/tools/keuzehulp", destination: "/keuzehulp", permanent: false }];
+  },
   async headers() {
     return [
       {

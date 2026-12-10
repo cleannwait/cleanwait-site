@@ -92,12 +92,12 @@ export function OfferteFormulier() {
       <p className="text-sm text-mute">Velden met een * zijn verplicht.</p>
       <div>
         <label className="lbl" htmlFor="bedrijf">Bedrijfsnaam{verplicht}</label>
-        <input id="bedrijf" className="veld" autoComplete="organization" placeholder="Studio Noord" minLength={2} maxLength={80} value={bedrijfsnaam} onChange={(event) => setBedrijfsnaam(event.target.value)} required />
+        <input id="bedrijf" className="veld" autoComplete="organization" placeholder="Bedrijfsnaam" minLength={2} maxLength={80} value={bedrijfsnaam} onChange={(event) => setBedrijfsnaam(event.target.value)} required />
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label className="lbl" htmlFor="offerte-naam">Naam{verplicht}</label>
-          <input id="offerte-naam" className="veld" autoComplete="name" placeholder="Sam de Vries" minLength={2} maxLength={80} value={naam} onChange={(event) => setNaam(event.target.value)} required />
+          <input id="offerte-naam" className="veld" autoComplete="name" placeholder="Je naam" minLength={2} maxLength={80} value={naam} onChange={(event) => setNaam(event.target.value)} required />
         </div>
         <div>
           <label className="lbl" htmlFor="offerte-tel">Telefoon{verplicht}</label>
@@ -106,7 +106,7 @@ export function OfferteFormulier() {
       </div>
       <div>
         <label className="lbl" htmlFor="offerte-email">E-mail{verplicht}</label>
-        <input id="offerte-email" className="veld" type="email" autoComplete="email" placeholder="sam@example.com" maxLength={120} value={email} onChange={(event) => setEmail(event.target.value)} required />
+        <input id="offerte-email" className="veld" type="email" autoComplete="email" placeholder="naam@bedrijf.nl" maxLength={120} value={email} onChange={(event) => setEmail(event.target.value)} required />
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <div>

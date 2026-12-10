@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useRef, useState, type ReactNode } from "react";
 import { DateTime } from "luxon";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { boekbarePakketten, getPakket } from "@/data/pakketten";
 import { duurLabel } from "@/lib/duur";
@@ -203,6 +204,15 @@ export function BoekingsFormulier() {
       <h1 className="mt-3 font-display text-4xl leading-tight sm:text-6xl">Plan je beurt</h1>
       <p className="mt-4 max-w-xl text-silver">
         Kies een pakket, een moment en laat je gegevens achter. Bij een richtprijs hoor je het precieze bedrag voor we beginnen.
+        Hier plan je Particulier compleet en 1-staps glans. Andere beurten zijn prijs op aanvraag. Die vraag je via{" "}
+        <Link href="/contact" className="text-paper underline decoration-brand underline-offset-4">
+          contact
+        </Link>
+        , of je start de{" "}
+        <Link href="/keuzehulp" className="text-paper underline decoration-brand underline-offset-4">
+          keuzehulp
+        </Link>
+        .
       </p>
 
       <ol className="mt-8 flex gap-4 text-[0.7rem] font-semibold uppercase tracking-[0.18em]">

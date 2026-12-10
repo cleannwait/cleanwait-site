@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Acties } from "@/components/Acties";
 import { paginaMeta } from "@/lib/seo";
 
@@ -26,7 +27,12 @@ export default function ContractenPage() {
           <section>
             <h2 className="font-display text-2xl">Hoe vaak</h2>
             <p className="mt-2 leading-relaxed text-silver">
-              Elke maand, of om de paar maanden. Jij kiest het ritme. Wij zetten het vast in de agenda.
+              Elke maand, of om de paar maanden. Jij kiest het ritme. Wij zetten het vast in de agenda. Een voorstel voor
+              dat ritme krijg je bij{" "}
+              <Link href="/tools/onderhoud" className="text-paper underline decoration-brand underline-offset-4">
+                Hoe vaak onderhoud?
+              </Link>
+              , onder Tools.
             </p>
           </section>
           <section>

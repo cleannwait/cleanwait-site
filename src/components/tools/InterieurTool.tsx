@@ -1,144 +1,97 @@
 "use client";
 
-import { AanbodKaarten, OpnieuwKnop, uniek } from "@/components/tools/AanbodKaarten";
+import { AdviesBlok } from "@/components/tools/AdviesBlok";
 import { Quiz, type QuizVraag } from "@/components/tools/Quiz";
+import { interieurAdvies } from "@/lib/advies";
 
 const vragen: QuizVraag[] = [
   {
+    id: "doel",
+    titel: "Wat moet er gebeuren?",
+    uitleg: "Opfrissen is stofzuigen en afnemen. Grondig schoon haalt vuil uit de stof. Geur is een aparte behandeling.",
+    opties: [
+      { id: "opfris", label: "Opfrissen", tekst: "Stofzuigen en afnemen." },
+      { id: "diep", label: "Grondig schoon", tekst: "Ook het vuil dat in de stof zit." },
+      { id: "geurweg", label: "Vooral de geur", tekst: "De geur moet weg." },
+    ],
+  },
+  {
     id: "bekleding",
     titel: "Wat zit er op de stoelen?",
+    uitleg: "Leer reinigen en voeden we. Extractie is voor stof, niet voor leer.",
     opties: [
       { id: "stof", label: "Stof", tekst: "Textiel of een suède-achtige stof." },
       { id: "leer", label: "Leer", tekst: "Lederen stoelen." },
-      { id: "mix", label: "Allebei", tekst: "Deels leer, deels stof." },
-      { id: "weetniet", label: "Weet ik niet", tekst: "We zien het ter plekke." },
+      { id: "mix", label: "Stof en leer", tekst: "Deels leer, deels stof." },
+      { id: "weetniet", label: "Weet ik niet", tekst: "Dat zien we bij de auto." },
     ],
   },
   {
     id: "vlekken",
     titel: "Hoe zitten de vlekken?",
+    uitleg: "Diep in de stof vraagt sproei-extractie. Een gewone beurt haalt dat niet weg.",
     opties: [
       { id: "geen", label: "Bijna geen", tekst: "Stof en gebruikssporen." },
-      { id: "paar", label: "Een paar", tekst: "Zichtbaar, niet diep ingetrokken." },
+      { id: "paar", label: "Een paar", tekst: "Zichtbaar, niet diep in de stof." },
       { id: "veel", label: "Veel of diep", tekst: "Ingetrokken in de stof." },
-    ],
-  },
-  {
-    id: "geur",
-    titel: "Hoe ruikt het?",
-    opties: [
-      { id: "geen", label: "Gewoon", tekst: "Geen storende geur." },
-      { id: "beetje", label: "Een beetje", tekst: "Muf of niet fris." },
-      { id: "sterk", label: "Sterk", tekst: "Je ruikt het meteen." },
-    ],
-  },
-  {
-    id: "dieren",
-    titel: "Huisdieren?",
-    opties: [
-      { id: "nee", label: "Nee", tekst: "Geen hond of kat in de auto." },
-      { id: "haren", label: "Vooral haren", tekst: "Haren in stoelen en naden." },
-      { id: "geur", label: "Haren en geur", tekst: "Je ruikt het dier nog." },
-    ],
-  },
-  {
-    id: "kinderen",
-    titel: "Kinderen of kruimels?",
-    opties: [
-      { id: "nee", label: "Nee", tekst: "Weinig geknoei." },
-      { id: "soms", label: "Soms", tekst: "Af en toe kruimels of een vlek." },
-      { id: "vaak", label: "Vaak", tekst: "Drank, eten of modder." },
-    ],
-  },
-  {
-    id: "rook",
-    titel: "Gerookt in de auto?",
-    opties: [
-      { id: "nee", label: "Nee", tekst: "Nooit." },
-      { id: "vroeger", label: "Vroeger", tekst: "De lucht zit er nog een beetje." },
-      { id: "nu", label: "Nog steeds", tekst: "Er wordt nog gerookt." },
-    ],
-  },
-  {
-    id: "doel",
-    titel: "Wat moet er gebeuren?",
-    opties: [
-      { id: "opfris", label: "Opfrissen", tekst: "Stofzuigen en afnemen." },
-      { id: "diep", label: "Echt schoon", tekst: "Ook wat in de stof zit." },
-      { id: "geurweg", label: "Vooral de geur", tekst: "De lucht moet weg." },
     ],
   },
   {
     id: "nat",
     titel: "Matten, hemel en kofferbak?",
+    uitleg: "Flink vuil op de matten of in de hemel vraagt meer dan stofzuigen.",
     opties: [
-      { id: "normaal", label: "Normaal", tekst: "Stoffig, niet doorweekt." },
+      { id: "normaal", label: "Normaal", tekst: "Stoffig, niet nat." },
       { id: "flink", label: "Flink vuil", tekst: "Modder, vlekken of een natte plek." },
     ],
   },
+  {
+    id: "geur",
+    titel: "Hoe ruikt de auto?",
+    uitleg: "Een geur behandelen we pas nadat het vuil weg is. Anders komt ze terug.",
+    opties: [
+      { id: "geen", label: "Geen bijzondere geur", tekst: "De auto ruikt zoals altijd." },
+      { id: "beetje", label: "Een beetje", tekst: "Muf of niet fris." },
+      { id: "sterk", label: "Sterk", tekst: "De geur valt meteen op." },
+    ],
+  },
+  {
+    id: "rook",
+    titel: "Is er gerookt in de auto?",
+    uitleg: "Rook blijft in de stof zitten. Wordt er nog gerookt, dan komt de geur na de behandeling terug.",
+    opties: [
+      { id: "nee", label: "Nee", tekst: "Er is niet gerookt." },
+      { id: "vroeger", label: "Vroeger", tekst: "De geur zit er nog een beetje." },
+      { id: "nu", label: "Nog steeds", tekst: "Er wordt nog gerookt." },
+    ],
+  },
+  {
+    id: "dieren",
+    titel: "Gaan er huisdieren mee?",
+    uitleg: "Haren uit de naden is apart werk. De geur van een dier is weer een andere behandeling.",
+    opties: [
+      { id: "nee", label: "Nee", tekst: "Geen hond of kat in de auto." },
+      { id: "haren", label: "Vooral haren", tekst: "Haren in stoelen en naden." },
+      { id: "geur", label: "Haren en geur", tekst: "De geur van het dier zit er nog." },
+    ],
+  },
+  {
+    id: "kinderen",
+    titel: "Kinderen of kruimels?",
+    uitleg: "Kruimels zuigen we op. Drank en modder die in de stof zitten, vragen meer.",
+    opties: [
+      { id: "nee", label: "Nee", tekst: "Weinig kruimels of vlekken." },
+      { id: "soms", label: "Soms", tekst: "Af en toe kruimels of een vlek." },
+      { id: "vaak", label: "Vaak", tekst: "Drank, eten of modder." },
+    ],
+  },
 ];
-
-function advies(antwoorden: Record<string, string>): { ids: string[]; waarom: string } {
-  const diep = antwoorden.vlekken === "veel" || antwoorden.kinderen === "vaak" || antwoorden.doel === "diep" || antwoorden.nat === "flink" || antwoorden.dieren === "haren";
-  const geur = antwoorden.geur !== "geen" || antwoorden.rook !== "nee" || antwoorden.dieren === "geur" || antwoorden.doel === "geurweg";
-  const leer = antwoorden.bekleding === "leer" || antwoorden.bekleding === "mix";
-  const ids: string[] = [];
-  const stukken: string[] = [];
-
-  if (diep) {
-    ids.push("extractor");
-    stukken.push("Vlekken of vuil zitten in de stof. Sproei-extractie trekt dat eruit. De stoelen moeten daarna drogen.");
-  }
-
-  if (!diep || antwoorden.nat === "flink" || antwoorden.doel !== "geurweg") {
-    ids.push("interieur");
-    stukken.push(
-      diep
-        ? "Daarnaast de rest van de binnenkant: dashboard, ruiten, matten en kofferbak."
-        : "Een gewone interieurbeurt is genoeg: stofzuigen, dashboard en ruiten. Geen extractie.",
-    );
-  }
-
-  if (leer) {
-    ids.push("leer");
-    stukken.push("Leer reinigen we en voeden we. Scheuren en kleur herstellen we niet.");
-  } else if (antwoorden.bekleding === "weetniet") {
-    stukken.push("Weet je de bekleding niet, dan kijken we ter plekke of leer voeding nodig heeft.");
-  }
-
-  if (antwoorden.dieren === "haren" || antwoorden.dieren === "geur") {
-    ids.push("haren");
-    stukken.push("Dierenhaar gaat apart uit de naden. Nieuwe haren na de volgende rit komen terug.");
-  }
-
-  if (geur) {
-    ids.push("ozon");
-    stukken.push("Ozon pakt de geur aan nadat het vuil weg is. Anders komt de lucht terug. De auto is leeg tijdens de behandeling, en we luchten hem daarna. Wordt er nog gerookt, dan komt de geur terug.");
-  }
-
-  if (ids.length === 0) ids.push("interieur");
-
-  return { ids: uniek(ids), waarom: stukken.join(" ") };
-}
 
 export function InterieurTool() {
   return (
     <Quiz
       vragen={vragen}
-      uitslag={(antwoorden, opnieuw) => {
-        const uitkomst = advies(antwoorden);
-        return (
-          <div>
-            <p className="kicker">Interieur</p>
-            <h2 className="mt-2 font-display text-3xl sm:text-5xl">Dit heeft de binnenkant nodig</h2>
-            <p className="mt-4 max-w-2xl text-lg leading-relaxed text-silver">{uitkomst.waarom}</p>
-            <AanbodKaarten ids={uitkomst.ids} />
-            <div className="mt-6">
-              <OpnieuwKnop onClick={opnieuw} />
-            </div>
-          </div>
-        );
-      }}
+      uitslag={(antwoorden, opnieuw) => <AdviesBlok advies={interieurAdvies(antwoorden)} opnieuw={opnieuw} />}
     />
   );
 }

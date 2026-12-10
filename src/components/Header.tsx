@@ -26,7 +26,7 @@ export function Header() {
   }
 
   return (
-    <header className="donkere-balk relative z-50 rounded-b-3xl border-b border-line/15 bg-ink lg:sticky lg:top-0">
+    <header className="donkere-balk sticky top-0 z-50 border-b border-line/15 bg-ink pt-[env(safe-area-inset-top,0px)]">
       <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 px-4 sm:px-8 lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:gap-x-5">
         <Link href="/" className="my-2 flex min-h-11 min-w-0 items-center gap-2 sm:gap-3">
           <span className="relative h-9 w-9 shrink-0 overflow-hidden rounded-xl sm:h-10 sm:w-10">
@@ -60,9 +60,12 @@ export function Header() {
         </div>
 
         <nav aria-label="Hoofdmenu" className="col-span-2 border-t border-line/10 py-1 lg:col-span-1 lg:col-start-2 lg:row-start-1 lg:border-0 lg:py-0">
-          <ul className="grid grid-cols-4 rounded-2xl bg-line/5 p-1 sm:grid-cols-8 lg:mx-auto lg:flex lg:w-fit lg:justify-center lg:gap-1 lg:rounded-full">
+          <ul className="grid grid-cols-4 gap-1 rounded-2xl bg-line/5 p-1 lg:mx-auto lg:flex lg:w-fit lg:justify-center lg:rounded-full">
             {menu.map((link) => {
-              const actief = pathname === link.href || (link.href !== "/" && pathname.startsWith(link.href + "/"));
+              const actief =
+                link.href === "/tools"
+                  ? pathname === "/tools" || pathname.startsWith("/tools/") || pathname === "/keuzehulp"
+                  : pathname === link.href || (link.href !== "/" && pathname.startsWith(link.href + "/"));
               return (
                 <li key={link.href} className="min-w-0">
                   <Link
