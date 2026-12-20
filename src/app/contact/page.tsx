@@ -1,21 +1,22 @@
 import Link from "next/link";
 import { Contact } from "@/components/Contact";
+import { logoBron } from "@/data/logo";
 import { openingsregels, site } from "@/data/config";
 import { whatsappUrl } from "@/lib/tekst";
 import { paginaMeta } from "@/lib/seo";
 
 export const metadata = paginaMeta({
   titel: "Contact",
-  beschrijving: `Mail ${site.email} of boek een beurt. Clean&Wait, ${site.stad}.`,
+  beschrijving: `Mail ${site.email} of boek een beurt. ${site.naam}, ${site.stad}.`,
   pad: "/contact",
 });
 
 export default function ContactPage() {
-  const appLink = whatsappUrl("Hoi Clean&Wait, ik heb een vraag.");
+  const appLink = whatsappUrl(`Hoi ${site.naam}, ik heb een vraag.`);
   return (
     <>
       <div className="relative overflow-hidden border-b border-line/10">
-        <img src="/logo.jpg" alt="" className="pointer-events-none absolute -right-10 top-0 w-48 rounded-4xl opacity-[0.14]" />
+        <img src={logoBron} alt="" className="pointer-events-none absolute -right-10 top-0 w-48 rounded-4xl opacity-[0.14]" />
         <div className="relative mx-auto max-w-6xl px-5 py-14 sm:px-8">
           <p className="kicker">Contact</p>
           <h1 className="mt-3 font-display text-4xl sm:text-6xl">Neem contact op</h1>

@@ -12,7 +12,7 @@
  */
 
 export const site = {
-  naam: "Clean&Wait",
+  naam: "Cleanlab",
   stad: "Dordrecht",
   regio: "Zuid-Holland",
   land: "NL",

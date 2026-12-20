@@ -86,7 +86,7 @@ export function Pakketten() {
                     ) : (
                       <a
                         className="knop-lijn mt-6 min-h-12"
-                        href={whatsappUrl(`Hoi Clean&Wait, wat kost ${pakket.naam}?`) ?? mailtoUrl("Prijs aanvragen", `Hoi Clean&Wait, wat kost ${pakket.naam}?`)}
+                        href={whatsappUrl(`Hoi Cleanlab, wat kost ${pakket.naam}?`) ?? mailtoUrl("Prijs aanvragen", `Hoi Cleanlab, wat kost ${pakket.naam}?`)}
                         target="_blank"
                         rel="noopener noreferrer"
                       >

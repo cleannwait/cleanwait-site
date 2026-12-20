@@ -60,7 +60,7 @@ export default function ZakelijkPage() {
         </div>
 
         <div className="mt-10">
-          <Acties bericht="Hoi Clean&Wait, ik wil een voorstel voor mijn auto's of werkbusjes." />
+          <Acties bericht="Hoi Cleanlab, ik wil een voorstel voor mijn auto's of werkbusjes." />
         </div>
 
         <div className="mt-14">

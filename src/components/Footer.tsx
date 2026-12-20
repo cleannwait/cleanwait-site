@@ -1,19 +1,19 @@
-import Image from "next/image";
 import Link from "next/link";
+import { Logo } from "@/components/Logo";
 import { openingsregels, site } from "@/data/config";
 import { menu } from "@/data/menu";
 import { whatsappUrl } from "@/lib/tekst";
 
 export function Footer() {
-  const appLink = whatsappUrl("Hoi Clean&Wait, ik heb een vraag.");
+  const appLink = whatsappUrl(`Hoi ${site.naam}, ik heb een vraag.`);
   const jaar = new Date().getFullYear();
   return (
     <footer className="donkere-balk border-t border-brand/40 bg-ink pb-28 sm:pb-24">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-[1.3fr_1fr_1fr]">
         <div>
-          <Image src="/logo.jpg" alt="Clean&Wait" width={320} height={320} className="h-36 w-36 rounded-4xl object-cover" />
+          <Logo alt={site.naam} width={320} height={320} className="h-36 w-36 rounded-4xl object-cover" />
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-silver">
-            Autodetailing voor auto&apos;s in {site.stad}.
+            Schoonmaken, polijsten en verzorgen in {site.stad}.
           </p>
         </div>
         <div>
@@ -48,7 +48,7 @@ export function Footer() {
         </div>
       </div>
       <div className="mx-auto flex max-w-6xl flex-col gap-2 border-t border-line/10 px-5 py-6 text-xs text-mute sm:flex-row sm:justify-between sm:px-8">
-        <p>© {jaar} Clean&Wait</p>
+        <p>© {jaar} {site.naam}</p>
         <p>{site.domein}</p>
       </div>
     </footer>

@@ -26,7 +26,7 @@ export function AanbodKaarten({
     <div className={`mt-6 grid gap-4 ${items.length > 1 ? "lg:grid-cols-2" : ""}`}>
       {items.map((item, index) => {
         const advies = !alsAanvulling && index === 0;
-        const prijsLink = whatsappUrl(`Hoi Clean&Wait, wat kost ${item.naam}?`) ?? mailtoUrl("Prijs aanvragen", `Hoi Clean&Wait, wat kost ${item.naam}?`);
+        const prijsLink = whatsappUrl(`Hoi Cleanlab, wat kost ${item.naam}?`) ?? mailtoUrl("Prijs aanvragen", `Hoi Cleanlab, wat kost ${item.naam}?`);
         return (
           <article
             key={item.id}

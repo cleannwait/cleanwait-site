@@ -16,7 +16,7 @@ export function paginaMeta(opts: { titel: string; beschrijving: string; pad: str
           url: "/og.jpg",
           width: 1200,
           height: 630,
-          alt: "Clean&Wait — autodetailing in Dordrecht",
+          alt: `${site.naam} — autodetailing in Dordrecht`,
         },
       ],
     },

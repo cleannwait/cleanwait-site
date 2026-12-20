@@ -3,7 +3,7 @@ import { paginaMeta } from "@/lib/seo";
 
 export const metadata = paginaMeta({
   titel: "Privacy",
-  beschrijving: "Welke gegevens Clean&Wait verwerkt als je een afspraak maakt of een bericht stuurt, en welke rechten je hebt.",
+  beschrijving: "Welke gegevens Cleanlab verwerkt als je een afspraak maakt of een bericht stuurt, en welke rechten je hebt.",
   pad: "/privacy",
 });
 
@@ -13,7 +13,7 @@ export default function PrivacyPage() {
       <p className="kicker">Privacy</p>
       <h1 className="mt-3 font-display text-4xl sm:text-5xl">Privacyverklaring</h1>
       <p className="mt-4 text-silver">
-        Clean&amp;Wait is een startend autodetailingbedrijf in {site.stad}. Het KvK-nummer volgt.
+        {site.naam} is een startend autodetailingbedrijf in {site.stad}. Het KvK-nummer volgt.
         Tot die tijd is {site.naam} in {site.stad} de verwerkingsverantwoordelijke. Vragen over je
         gegevens: <a className="text-paper underline decoration-brand" href={`mailto:${site.email}`}>{site.email}</a>.
       </p>
@@ -34,7 +34,7 @@ export default function PrivacyPage() {
 
       <h2 className="mt-10 font-display text-2xl">Agenda en e-mail</h2>
       <p className="mt-3 text-silver">
-        Een bevestigde afspraak komt in de Google Agenda van Clean&amp;Wait. Google verwerkt die
+        Een bevestigde afspraak komt in de Google Agenda van {site.naam}. Google verwerkt die
         gegevens volgens de voorwaarden van Google. Een bevestiging kan per e-mail gaan, via de
         mailprovider die we daarvoor instellen. Zolang die koppeling er nog niet is, vragen we je
         de aanvraag zelf via WhatsApp of e-mail te sturen. Dan verwerken we alleen wat je zelf stuurt.

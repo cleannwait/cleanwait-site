@@ -6,7 +6,7 @@ import { paginaMeta } from "@/lib/seo";
 export const metadata = paginaMeta({
   titel: "Tools",
   beschrijving:
-    "Kies een hulp van Clean&Wait. De keuzehulp wijst een beurt aan. Daarnaast is er advies voor lak, interieur en onderhoud.",
+    "Kies een hulp. De keuzehulp wijst een beurt aan. Daarnaast is er advies voor lak, interieur en onderhoud.",
   pad: "/tools",
 });
 
@@ -21,7 +21,7 @@ export default function ToolsPage() {
         <p className="kicker">Tools</p>
         <h1 className="mt-3 max-w-3xl text-balance font-display text-4xl leading-tight sm:text-6xl">Wat heeft de auto nodig?</h1>
         <p className="mt-4 max-w-2xl text-lg leading-relaxed text-silver">
-          Weet je het niet, start dan bovenaan. Weet je het wel, kies lak, de binnenkant of een vast ritme. Clean&Wait voert
+          Weet je het niet, start dan bovenaan. Weet je het wel, kies lak, de binnenkant of een vast ritme. Cleanlab voert
           de beurt uit in Dordrecht.
         </p>
         {hoofd && (

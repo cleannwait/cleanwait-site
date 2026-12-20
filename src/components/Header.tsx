@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { Logo, logoUitsnede } from "@/components/Logo";
 import { menu } from "@/data/menu";
+import { site } from "@/data/config";
 import { themaSleutel } from "@/lib/thema";
 
 export function Header() {
@@ -30,13 +32,9 @@ export function Header() {
       <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 px-4 sm:px-8 lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:gap-x-5">
         <Link href="/" className="my-2 flex min-h-11 min-w-0 items-center gap-2 sm:gap-3">
           <span className="relative h-9 w-9 shrink-0 overflow-hidden rounded-xl sm:h-10 sm:w-10">
-            <img
-              src="/logo.jpg"
-              alt=""
-              className="pointer-events-none absolute left-1/2 top-0 w-[138%] max-w-none -translate-x-1/2"
-            />
+            <Logo alt="" className={logoUitsnede} width={80} height={80} />
           </span>
-          <span className="truncate font-display text-sm font-bold sm:text-base">Clean&Wait</span>
+          <span className="truncate font-display text-sm font-bold sm:text-base">{site.naam}</span>
         </Link>
 
         <div className="flex items-center gap-2 lg:col-start-3 lg:row-start-1">

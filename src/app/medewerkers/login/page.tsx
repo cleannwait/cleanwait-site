@@ -5,7 +5,7 @@ export const dynamic = "force-dynamic";
 
 const fouten: Record<string, string> = {
   wachtwoord: "Naam of wachtwoord klopt niet.",
-  wachten: "Te vaak geprobeerd. Wacht een kwartier.",
+  wachten: "Te vaak geprobeerd. Probeer het over een kwartier opnieuw.",
   instelling: "Inloggen is nog niet aangezet.",
 };
 

@@ -15,7 +15,7 @@ const stappen = [
   {
     nr: "02",
     titel: "De beurt",
-    tekst: "Jij wacht of werkt in de buurt. Wij maken de auto schoon.",
+    tekst: "Wij maken het voertuig schoon, en polijsten of verzorgen het als dat nodig is.",
   },
   {
     nr: "03",
@@ -25,7 +25,7 @@ const stappen = [
 ];
 
 export default function HomePage() {
-  const appLink = whatsappUrl("Hoi Clean&Wait, ik heb een vraag.");
+  const appLink = whatsappUrl(`Hoi ${site.naam}, ik heb een vraag.`);
   return (
     <>
       <Hero />
@@ -111,7 +111,7 @@ export default function HomePage() {
       <section className="border-t border-brand/30">
         <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <p className="text-sm text-silver">
-            {site.stad}. Binnenkort een eigen wachtruimte. Die is er nog niet.
+            {site.stad}. Auto&apos;s, busjes, motoren en scooters.
           </p>
           <div className="flex flex-col gap-3 sm:flex-row">
             <a className="knop-lijn min-h-12" href={`mailto:${site.email}`}>

@@ -16,7 +16,7 @@ export default async function AfsprakenPage() {
         </Link>
       </div>
       {lijst.length === 0 ? (
-        <p className="mt-6 text-silver">Nog geen afspraken. Voeg er een toe, of wacht tot de site er een binnenkrijgt.</p>
+        <p className="mt-6 text-silver">Nog geen afspraken. Voeg er een toe, of de site krijgt er later een binnen.</p>
       ) : (
         <ul className="mt-6 divide-y divide-line/10 border border-line/10">
           {lijst.map((item) => (
