@@ -16,17 +16,17 @@ export default function ToolsPage() {
 
   return (
     <article className="relative overflow-hidden">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-[radial-gradient(circle_at_center,rgba(225,6,19,0.2),transparent_70%)]" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-[radial-gradient(circle_at_center,rgba(46,230,184,0.2),transparent_70%)]" />
       <div className="relative mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
         <p className="kicker">Tools</p>
         <h1 className="mt-3 max-w-3xl text-balance font-display text-4xl leading-tight sm:text-6xl">Wat heeft de auto nodig?</h1>
         <p className="mt-4 max-w-2xl text-lg leading-relaxed text-silver">
-          Weet je het niet, start dan bovenaan. Weet je het wel, kies lak, de binnenkant of een vast ritme. Cleanlab voert
+          Weet je het niet, start dan bovenaan. Weet je het wel, kies lak, de binnenkant of een vast ritme. Fresh Ride Lab voert
           de beurt uit in Dordrecht.
         </p>
         {hoofd && (
           <Onthul className="mt-10">
-            <Link href={hoofd.href} className="glas block border-brand p-6 shadow-[0_0_28px_rgba(225,6,19,0.28)] sm:p-8">
+            <Link href={hoofd.href} className="glas block border-brand p-6 shadow-[0_0_28px_rgba(46,230,184,0.28)] sm:p-8">
               <span className="kicker">{hoofd.kicker}</span>
               <span className="mt-3 block font-display text-4xl leading-tight sm:text-5xl">Weet je niet wat je nodig hebt?</span>
               <span className="mt-3 block max-w-2xl text-silver">{hoofd.tekst}</span>

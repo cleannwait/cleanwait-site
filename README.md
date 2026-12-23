@@ -1,6 +1,6 @@
-# Clean&Wait — website
+# Fresh Ride Lab — website
 
-Dit is de website van **Clean&Wait** (cleanwait.nl): een donkere pagina waarop klanten een pakket kunnen bekijken en een afspraak kunnen aanvragen.
+Dit is de website van **Fresh Ride Lab** (freshridelab.nl): een donkere pagina waarop klanten een pakket kunnen bekijken en een afspraak kunnen aanvragen.
 
 Je hoeft niet te programmeren. Hieronder staat wat je zelf aanpast, hoe de site online komt, en hoe afspraken in je Google Agenda belanden.
 
@@ -10,7 +10,7 @@ De site werkt ook als je de agenda nog niet hebt gekoppeld. Bezoekers kunnen dan
 
 1. Vul desgewenst je zakelijke WhatsApp-nummer in `src/data/config.ts` in (uitleg verderop). Zolang het voorbeeldnummer is ingesteld of het veld leeg is, opent de WhatsApp-knop een contactvenster met e-mail.
 2. Zet de site online via Vercel (hoofdstuk 1).
-3. Koppel het domein cleanwait.nl (hoofdstuk 2).
+3. Koppel het domein freshridelab.nl (hoofdstuk 2).
 4. Koppel Google Agenda als je wilt dat een boeking meteen een afspraak wordt (hoofdstuk 3).
 5. Zet de bevestigingsmail aan (hoofdstuk 4).
 6. Vervang de voorbeeldfoto’s voordat je de site deelt op Instagram (hoofdstuk 5).
@@ -31,17 +31,17 @@ Je hoeft niets te installeren op je computer voor deze stap.
 
 ---
 
-## 2. Het domein cleanwait.nl
+## 2. Het domein freshridelab.nl
 
-Het domein staat bij TransIP. De website staat bij Vercel. Je koppelt ze met twee DNS-regels. **Laat de e-mailregels (MX) staan**, anders werkt info@cleanwait.nl niet meer.
+Het domein staat bij TransIP. De website staat bij Vercel. Je koppelt ze met twee DNS-regels. **Laat de e-mailregels (MX) staan**, anders werkt info@freshridelab.nl niet meer.
 
 ### In Vercel
 
 1. Open het project.
 2. Ga naar **Settings** → **Domains**.
-3. Vul `cleanwait.nl` in en klik op **Add**.
-4. Voeg ook `www.cleanwait.nl` toe als Vercel dat voorstelt.
-5. Zet `cleanwait.nl` als hoofddomein, zodat www daarnaartoe doorstuurt.
+3. Vul `freshridelab.nl` in en klik op **Add**.
+4. Voeg ook `www.freshridelab.nl` toe als Vercel dat voorstelt.
+5. Zet `freshridelab.nl` als hoofddomein, zodat www daarnaartoe doorstuurt.
 6. Vercel toont nu een lijst met DNS-regels. **Kopieer die waarden.** Verzin ze niet zelf. Ze kunnen per project iets verschillen.
 
 Meestal zie je iets in deze vorm:
@@ -56,8 +56,8 @@ Gebruik de regels van jouw scherm. Oude uitleg op internet noemt soms `cname.ver
 ### Bij TransIP
 
 1. Log in op [https://www.transip.nl](https://www.transip.nl).
-2. Open je domein **cleanwait.nl** en ga naar het DNS-beheer (het heet soms **DNS** of **DNS-instellingen**).
-3. Zoek de A-regel met naam `@` (dat is cleanwait.nl zelf). Zet de waarde op het IP-adres uit Vercel. Staat er nog geen A-regel, maak er dan een.
+2. Open je domein **freshridelab.nl** en ga naar het DNS-beheer (het heet soms **DNS** of **DNS-instellingen**).
+3. Zoek de A-regel met naam `@` (dat is freshridelab.nl zelf). Zet de waarde op het IP-adres uit Vercel. Staat er nog geen A-regel, maak er dan een.
 4. Maak of wijzig een CNAME-regel met naam `www`. De waarde is het adres dat Vercel bij www toont. Zet er geen `https://` voor.
 5. Verwijder andere A- of CNAME-regels voor `@` en `www` die naar een oude website wijzen. **Verwijder geen MX-regels en geen TXT-regels die bij e-mail horen.**
 6. Sla op. Het kan een paar minuten tot een paar uur duren.
@@ -75,7 +75,7 @@ Gebruik **methode 1**. Die is kopiëren en plakken. Methode 2 is alleen nodig al
 
 Een serviceaccount is een robot-account van Google dat alleen jouw agenda mag beschrijven. Jij deelt je agenda met dat adres.
 
-1. Ga naar [https://console.cloud.google.com](https://console.cloud.google.com) en log in met het Google-account waar de agenda van Clean&Wait op staat.
+1. Ga naar [https://console.cloud.google.com](https://console.cloud.google.com) en log in met het Google-account waar de agenda van Fresh Ride Lab op staat.
 2. Klik bovenin op de projectkiezer (naast “Google Cloud”). Klik op **Nieuw project**. Naam: `CleanWait`. Klik op **Maken**. Wacht even en controleer dat dit project geselecteerd is.
 3. Open [de Google Calendar API](https://console.cloud.google.com/apis/library/calendar-json.googleapis.com) en klik op **Inschakelen** (Enable).
 4. Open [Serviceaccounts](https://console.cloud.google.com/iam-admin/serviceaccounts). Klik op **Serviceaccount maken**.
@@ -84,7 +84,7 @@ Een serviceaccount is een robot-account van Google dat alleen jouw agenda mag be
 7. Open het bestand met Kladblok (Windows) of Teksteditor (Mac). Het is een lap tekst.
 8. Zoek `"client_email"`. Het adres erachter eindigt op `.iam.gserviceaccount.com`. Dat wordt de instelling `GOOGLE_SERVICE_ACCOUNT_EMAIL`.
 9. Zoek `"private_key"`. Kopieer de waarde **tussen de aanhalingstekens**, inclusief `BEGIN PRIVATE KEY` en `END PRIVATE KEY`. Laat de tekens `\n` staan. Dat wordt `GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY`.
-10. Open [Google Agenda](https://calendar.google.com). Gebruik je gewone agenda, of maak een agenda met de naam Clean&Wait.
+10. Open [Google Agenda](https://calendar.google.com). Gebruik je gewone agenda, of maak een agenda met de naam Fresh Ride Lab.
 11. Klik op het tandwiel → **Instellingen**. Klik links op de agenda. Zoek **Delen met specifieke mensen** (Share with specific people).
 12. Voeg het adres uit stap 8 toe. Rechten: **Wijzigingen aanbrengen in afspraken** (Make changes to events). Sla op.
 13. Op dezelfde pagina, onder **Agenda integreren** (Integrate calendar), kopieer je de **Agenda-ID**. Die lijkt vaak op je Gmail-adres. Dat wordt `GOOGLE_CALENDAR_ID`. Gebruik niet het woord `primary`.
@@ -137,7 +137,7 @@ GOOGLE_CLIENT_ID="plak-hier" GOOGLE_CLIENT_SECRET="plak-hier" npm run google-tok
 
 Dit is los van de agenda. Zonder deze instellingen komt de afspraak wel in de agenda (als hoofdstuk 3 klaar is), maar krijgt de klant geen automatische mail. De site zegt dat dan eerlijk.
 
-Gebruik de mailserver van het postvak `info@cleanwait.nl`.
+Gebruik de mailserver van het postvak `info@freshridelab.nl`.
 
 ### Als de mailbox bij TransIP staat
 
@@ -146,9 +146,9 @@ Gebruik de mailserver van het postvak `info@cleanwait.nl`.
 | `SMTP_HOST` | `smtp.transip.email` |
 | `SMTP_PORT` | `465` |
 | `SMTP_SECURE` | `true` |
-| `SMTP_USER` | `info@cleanwait.nl` |
+| `SMTP_USER` | `info@freshridelab.nl` |
 | `SMTP_PASS` | het wachtwoord van die mailbox |
-| `SMTP_FROM` | `Clean&Wait <info@cleanwait.nl>` |
+| `SMTP_FROM` | `Fresh Ride Lab <info@freshridelab.nl>` |
 
 ### Als je Gmail gebruikt
 
@@ -162,11 +162,11 @@ Gebruik de mailserver van het postvak `info@cleanwait.nl`.
 | `SMTP_PORT` | `587` |
 | `SMTP_USER` | het volledige Gmail-adres |
 | `SMTP_PASS` | het app-wachtwoord |
-| `SMTP_FROM` | `Clean&Wait <hetzelfde-adres>` |
+| `SMTP_FROM` | `Fresh Ride Lab <hetzelfde-adres>` |
 
 Daarna opnieuw **Redeploy**.
 
-De klant krijgt een bevestiging. Jij krijgt een kopie op info@cleanwait.nl (of op `SMTP_USER` als dat het afzenderadres is en de klant een ander adres heeft).
+De klant krijgt een bevestiging. Jij krijgt een kopie op info@freshridelab.nl (of op `SMTP_USER` als dat het afzenderadres is en de klant een ander adres heeft).
 
 ---
 
@@ -193,7 +193,7 @@ Zoek `whatsapp`. Zet het nummer zonder `+` en zonder spaties.
 
 In hetzelfde bestand:
 
-- `kvk`: vervang `volgt` door het nummer. In de footer staat dan `KvK: 12345678`.
+- `kvk`: het KvK-nummer. In de footer staat nu `KvK: 42258932`.
 - `straat` en `postcode`: leeg laten tot je een vast pand hebt. Daarna bijvoorbeeld `"Voorstraat 1"` en `"3311 AB"`.
 
 ### Openingstijden en lengte van een afspraak
@@ -269,7 +269,7 @@ Zet ze in Vercel, niet in een bestand op GitHub. Lege instellingen mogen weg bli
 | `SMTP_SECURE` | soms | `true` bij poort 465, anders weglaten |
 | `SMTP_USER` | voor e-mail | Het volledige mailadres |
 | `SMTP_PASS` | voor e-mail | Wachtwoord of app-wachtwoord |
-| `SMTP_FROM` | aan te raden | Bijvoorbeeld `Clean&Wait <info@cleanwait.nl>` |
+| `SMTP_FROM` | aan te raden | Bijvoorbeeld `Fresh Ride Lab <info@freshridelab.nl>` |
 
 Het WhatsApp-nummer, de prijzen en de openingstijden zijn **geen** Vercel-instellingen. Die staan in de bestanden uit hoofdstuk 5.
 

@@ -1,9 +1,9 @@
 import { logoBron } from "@/data/logo";
 
-export { logoBron, logoUitsnede } from "@/data/logo";
+export { logoBron, icoonBron, logoBreedBron } from "@/data/logo";
 
 export function Logo({
-  alt = "Cleanlab",
+  alt = "Fresh Ride Lab",
   className,
   width = 320,
   height = 320,

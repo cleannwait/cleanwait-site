@@ -3,7 +3,7 @@ import { paginaMeta } from "@/lib/seo";
 
 export const metadata = paginaMeta({
   titel: "Privacy",
-  beschrijving: "Welke gegevens Cleanlab verwerkt als je een afspraak maakt of een bericht stuurt, en welke rechten je hebt.",
+  beschrijving: "Welke gegevens Fresh Ride Lab verwerkt als je een afspraak maakt of een bericht stuurt, en welke rechten je hebt.",
   pad: "/privacy",
 });
 
@@ -13,8 +13,8 @@ export default function PrivacyPage() {
       <p className="kicker">Privacy</p>
       <h1 className="mt-3 font-display text-4xl sm:text-5xl">Privacyverklaring</h1>
       <p className="mt-4 text-silver">
-        {site.naam} is een startend autodetailingbedrijf in {site.stad}. Het KvK-nummer volgt.
-        Tot die tijd is {site.naam} in {site.stad} de verwerkingsverantwoordelijke. Vragen over je
+        {site.naam} is een autodetailingbedrijf in {site.stad}. KvK: {site.kvk}.
+        {site.naam} in {site.stad} is de verwerkingsverantwoordelijke. Vragen over je
         gegevens: <a className="text-paper underline decoration-brand" href={`mailto:${site.email}`}>{site.email}</a>.
       </p>
 
@@ -65,7 +65,7 @@ export default function PrivacyPage() {
         het gebruik. Mail {site.email}. Je kunt ook een klacht indienen bij de Autoriteit Persoonsgegevens.
       </p>
 
-      <p className="mt-10 text-sm text-mute">Deze tekst hoort bij cleanwait.nl. Laatste versie: december 2026.</p>
+      <p className="mt-10 text-sm text-mute">Deze tekst hoort bij freshridelab.nl. Laatste versie: december 2026.</p>
     </article>
   );
 }

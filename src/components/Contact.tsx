@@ -81,7 +81,7 @@ export function Contact() {
                 <label className="lbl" htmlFor="contact-bericht">Bericht</label>
                 <textarea id="contact-bericht" className="veld min-h-36" placeholder="Hebben jullie zaterdag plek voor een interieurreiniging?" value={bericht} onChange={(event) => setBericht(event.target.value)} required />
               </div>
-              {fout && <p className="text-sm text-brand-text" role="alert">{fout}</p>}
+              {fout && <p className="text-sm text-fout" role="alert">{fout}</p>}
               <button className="knop w-full sm:w-auto" type="submit" disabled={bezig}>
                 {bezig ? "Versturen…" : "Verstuur"}
               </button>

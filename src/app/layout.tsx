@@ -23,8 +23,8 @@ const beschrijving =
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Cleanlab | Autodetailing in Dordrecht",
-    template: "%s | Cleanlab",
+    default: "Fresh Ride Lab | Autodetailing in Dordrecht",
+    template: "%s | Fresh Ride Lab",
   },
   description: beschrijving,
   applicationName: site.naam,
@@ -34,20 +34,20 @@ export const metadata: Metadata = {
     "auto poetsen Dordrecht",
     "interieurreiniging",
     "polijsten",
-    "Cleanlab",
+    "Fresh Ride Lab",
   ],
   openGraph: {
     type: "website",
     locale: "nl_NL",
     siteName: site.naam,
-    title: "Cleanlab | Autodetailing in Dordrecht",
+    title: "Fresh Ride Lab | Autodetailing in Dordrecht",
     description: beschrijving,
     url: site.url,
-    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Cleanlab — autodetailing in Dordrecht" }],
+    images: [{ url: "/og.jpg", width: 1024, height: 1024, alt: "Fresh Ride Lab — autodetailing in Dordrecht" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Cleanlab | Autodetailing in Dordrecht",
+    title: "Fresh Ride Lab | Autodetailing in Dordrecht",
     description: beschrijving,
     images: ["/og.jpg"],
   },
@@ -59,6 +59,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
+  themeColor: "#05070A",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

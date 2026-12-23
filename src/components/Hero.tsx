@@ -7,18 +7,18 @@ export function Hero() {
   const appLink = whatsappUrl(`Hoi ${site.naam}, ik wil graag een afspraak maken.`);
   return (
     <section className="relative overflow-hidden">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_70%_20%,rgba(225,6,19,0.22),transparent_36%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_70%_20%,rgba(46,230,184,0.22),transparent_36%)]" />
       <div className="streep top-8" />
       <div className="relative mx-auto grid max-w-6xl items-center gap-8 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[auto_1fr] lg:gap-14 lg:py-20">
         <div className="order-2 mx-auto hidden w-72 lg:order-none lg:mx-0 lg:block">
-          <Logo alt="Cleanlab" width={288} height={288} className="w-full rounded-4xl" />
+          <Logo alt="Fresh Ride Lab" width={288} height={288} className="w-full rounded-full" />
         </div>
         <div>
           <h1 className="font-display text-5xl leading-[0.92] tracking-tight sm:text-7xl">
             Schoonmaken.
             <span className="neon-tekst mt-1 block text-brand-text">Polijsten. Verzorgen.</span>
           </h1>
-          <div className="lijn-groei mt-5 h-px w-40 bg-brand shadow-[0_0_12px_#e10613]" />
+          <div className="lijn-groei mt-5 h-px w-40 bg-brand shadow-[0_0_12px_#2EE6B8]" />
           <p className="mt-5 max-w-md text-base text-silver sm:text-lg">
             Voor auto&apos;s, busjes, motoren en scooters in {site.stad}.
           </p>

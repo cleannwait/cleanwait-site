@@ -25,7 +25,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
         </p>
       )}
       {fout && (
-        <p className="mt-4 text-sm text-brand-text" role="alert">
+        <p className="mt-4 text-sm text-fout" role="alert">
           {fout}
         </p>
       )}

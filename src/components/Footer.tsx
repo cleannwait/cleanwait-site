@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Logo } from "@/components/Logo";
+import { logoBreedBron } from "@/data/logo";
 import { openingsregels, site } from "@/data/config";
 import { menu } from "@/data/menu";
 import { whatsappUrl } from "@/lib/tekst";
@@ -11,7 +11,13 @@ export function Footer() {
     <footer className="donkere-balk border-t border-brand/40 bg-ink pb-28 sm:pb-24">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-[1.3fr_1fr_1fr]">
         <div>
-          <Logo alt={site.naam} width={320} height={320} className="h-36 w-36 rounded-4xl object-cover" />
+          <img
+            src={logoBreedBron}
+            alt={site.naam}
+            width={320}
+            height={44}
+            className="h-auto w-[min(calc(100%-4.5rem),20rem)] object-contain sm:w-[min(100%,20rem)]"
+          />
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-silver">
             Schoonmaken, polijsten en verzorgen in {site.stad}.
           </p>

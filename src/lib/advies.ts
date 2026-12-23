@@ -83,7 +83,7 @@ function stappenVoor(hoofdId: string, modus: "boek" | "contract" | "zakelijk"): 
 
   const naam = pakket?.naam ?? "deze beurt";
   return [
-    { label: "Vraag de prijs", href: mailtoUrl("Prijs aanvragen", `Hoi Cleanlab, wat kost ${naam}?`), primair: true },
+    { label: "Vraag de prijs", href: mailtoUrl("Prijs aanvragen", `Hoi Fresh Ride Lab, wat kost ${naam}?`), primair: true },
     naarPakket,
   ];
 }

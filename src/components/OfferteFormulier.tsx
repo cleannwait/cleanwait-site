@@ -127,7 +127,7 @@ export function OfferteFormulier() {
         <label className="lbl" htmlFor="offerte-bericht">Wat heb je nodig?{verplicht}</label>
         <textarea id="offerte-bericht" className="veld min-h-32" placeholder="We zoeken maandelijks interieuronderhoud voor onze bedrijfswagens." minLength={10} maxLength={2000} value={bericht} onChange={(event) => setBericht(event.target.value)} required />
       </div>
-      {fout && <p className="text-sm text-brand-text" role="alert">{fout}</p>}
+      {fout && <p className="text-sm text-fout" role="alert">{fout}</p>}
       <button className="knop w-full sm:w-auto" type="submit" disabled={bezig}>
         {bezig ? "Versturen…" : "Vraag een offerte aan"}
       </button>

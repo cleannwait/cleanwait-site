@@ -7,20 +7,20 @@
  *
  * whatsapp: jouw nummer zonder + en zonder spaties.
  *   Het voorbeeldnummer 31600000000 opent het contactvenster met e-mail.
- * kvk: vervang "volgt" door het echte nummer zodra je het hebt.
+ * kvk: het KvK-nummer van Fresh Ride Lab.
  * straat en postcode: leeg laten tot je een vast adres hebt.
  */
 
 export const site = {
-  naam: "Cleanlab",
+  naam: "Fresh Ride Lab",
   stad: "Dordrecht",
   regio: "Zuid-Holland",
   land: "NL",
-  email: "info@cleanwait.nl",
-  domein: "cleanwait.nl",
-  url: "https://cleanwait.nl",
+  email: "info@freshridelab.nl",
+  domein: "freshridelab.nl",
+  url: "https://freshridelab.nl",
   whatsapp: "31600000000",
-  kvk: "volgt",
+  kvk: "42258932",
   straat: "",
   postcode: "",
 };

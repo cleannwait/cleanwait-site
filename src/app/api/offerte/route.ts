@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { site } from "@/data/config";
 import { mailNaarZaak } from "@/lib/mail";
 import { mailtoUrl, whatsappUrl } from "@/lib/tekst";
 import { valideerOfferte } from "@/lib/validatie";
@@ -30,7 +31,7 @@ export async function POST(request: Request) {
   if (data.cw_hp) return NextResponse.json({ ok: true, modus: "stil" });
 
   const regels = [
-    "Offerte-aanvraag via cleanwait.nl",
+    `Offerte-aanvraag via ${site.domein}`,
     `Bedrijf: ${data.bedrijfsnaam}`,
     `Contact: ${data.naam}`,
     `Telefoon: ${data.telefoon}`,

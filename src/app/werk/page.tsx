@@ -8,12 +8,12 @@ import { paginaMeta } from "@/lib/seo";
 
 export const metadata = paginaMeta({
   titel: "Resultaten",
-  beschrijving: "Voor- en nafoto's van Cleanlab in Dordrecht. Nog geen reviews online.",
+  beschrijving: "Voor- en nafoto's van Fresh Ride Lab in Dordrecht. Nog geen reviews online.",
   pad: "/werk",
 });
 
 export default function WerkPage() {
-  const appLink = whatsappUrl("Hoi Cleanlab, ik wil een korte review sturen.");
+  const appLink = whatsappUrl("Hoi Fresh Ride Lab, ik wil een korte review sturen.");
   return (
     <>
       <div className="mx-auto max-w-6xl px-5 pt-14 sm:px-8 sm:pt-20">

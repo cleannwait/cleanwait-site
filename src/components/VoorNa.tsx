@@ -31,7 +31,7 @@ export function VoorNa({ kop = true }: { kop?: boolean }) {
                 type="button"
                 role="tab"
                 aria-selected={index === actief}
-                className={`min-h-12 rounded-full px-5 text-sm ${index === actief ? "bg-brand text-white" : "border border-line/15 text-silver"}`}
+                className={`min-h-12 rounded-full px-5 text-sm ${index === actief ? "bg-brand text-[#041311]" : "border border-line/15 text-silver"}`}
                 onClick={() => setActief(index)}
               >
                 {item.titel}

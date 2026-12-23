@@ -26,12 +26,12 @@ export function AanbodKaarten({
     <div className={`mt-6 grid gap-4 ${items.length > 1 ? "lg:grid-cols-2" : ""}`}>
       {items.map((item, index) => {
         const advies = !alsAanvulling && index === 0;
-        const prijsLink = whatsappUrl(`Hoi Cleanlab, wat kost ${item.naam}?`) ?? mailtoUrl("Prijs aanvragen", `Hoi Cleanlab, wat kost ${item.naam}?`);
+        const prijsLink = whatsappUrl(`Hoi Fresh Ride Lab, wat kost ${item.naam}?`) ?? mailtoUrl("Prijs aanvragen", `Hoi Fresh Ride Lab, wat kost ${item.naam}?`);
         return (
           <article
             key={item.id}
             id={`advies-${item.id}`}
-            className={`glas flex flex-col p-5 ${advies ? "border-brand shadow-[0_0_28px_rgba(225,6,19,0.45)]" : ""}`}
+            className={`glas flex flex-col p-5 ${advies ? "border-brand shadow-[0_0_28px_rgba(46,230,184,0.45)]" : ""}`}
           >
             <p className={advies ? "kicker" : "text-xs font-semibold uppercase tracking-[0.16em] text-mute"}>
               {advies ? "Advies" : "Aanvulling"}
