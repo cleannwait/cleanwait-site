@@ -24,7 +24,7 @@ function berichtVan(input: {
   voertuig: string;
 }) {
   return [
-    "Hoi Clean&Wait, ik wil graag een afspraak.",
+    `Hoi ${site.naam}, ik wil graag een afspraak.`,
     "",
     `Pakket: ${input.pakket} (${input.prijs})`,
     `Voorkeur: ${input.wanneer}`,
@@ -97,7 +97,7 @@ export async function POST(request: Request) {
       if (!koppeling) return "voorkeur";
 
       await maakAfspraak(koppeling, {
-        summary: `Clean&Wait · ${pakket.naam} · ${data.kenteken}`,
+        summary: `${site.naam} · ${pakket.naam} · ${data.kenteken}`,
         description: [
           `Naam: ${data.naam}`,
           `Telefoon: ${data.telefoon}`,
@@ -107,7 +107,7 @@ export async function POST(request: Request) {
           `Pakket: ${pakket.naam} (${pakket.prijs}, ${prijsSoortLabel(pakket)})`,
           `Duur: ${duurLabel(pakket.duurMinuten)}`,
           "",
-          "Aangemaakt via cleanwait.nl",
+          `Aangemaakt via ${site.domein}`,
         ].join("\n"),
         start: slot.start,
         end: slot.end,
@@ -169,7 +169,7 @@ export async function POST(request: Request) {
   try {
     emailVerstuurd = await mailNaarKlantEnZaak({
       naarKlant: data.email,
-      onderwerpKlant: `Je afspraak bij Clean&Wait — ${wanneer}`,
+      onderwerpKlant: `Je afspraak bij ${site.naam} — ${wanneer}`,
       onderwerpZaak: `Nieuwe afspraak · ${pakket.naam} · ${data.kenteken}`,
       regelsKlant: [
         `Hoi ${data.naam},`,

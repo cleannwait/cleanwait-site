@@ -15,12 +15,12 @@ function mailHtml(titel: string, alinea: string[]): string {
     )
     .join("");
   return `<!doctype html><html lang="nl"><body style="margin:0;background:#f4f4f5;padding:24px">
-    <div style="max-width:560px;margin:0 auto;background:#ffffff;border-top:4px solid #e10613;padding:28px">
-      <p style="margin:0 0 8px;font-family:Arial,Helvetica,sans-serif;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:#e10613">Clean&amp;Wait</p>
+    <div style="max-width:560px;margin:0 auto;background:#ffffff;border-top:4px solid #2ee6b8;padding:28px">
+      <p style="margin:0 0 8px;font-family:Arial,Helvetica,sans-serif;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:#148f84">${escapeHtml(site.naam)}</p>
       <h1 style="margin:0 0 18px;font-family:Arial,Helvetica,sans-serif;font-size:22px;line-height:1.3;color:#111111">${escapeHtml(titel)}</h1>
       ${blokken}
-      <p style="margin:28px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.5;color:#555555">Clean&amp;Wait · ${escapeHtml(site.stad)}<br>
-      <a href="mailto:${site.email}" style="color:#e10613">${site.email}</a></p>
+      <p style="margin:28px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.5;color:#555555">${escapeHtml(site.naam)} · ${escapeHtml(site.stad)}<br>
+      <a href="mailto:${site.email}" style="color:#148f84">${site.email}</a></p>
     </div>
   </body></html>`;
 }

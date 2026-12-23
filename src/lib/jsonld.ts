@@ -1,3 +1,4 @@
+import { logoBron } from "@/data/logo";
 import { agenda, site, urenOp } from "@/data/config";
 import { pakketten } from "@/data/pakketten";
 
@@ -31,9 +32,9 @@ export function localBusinessJsonLd() {
     "@type": "AutomotiveBusiness",
     name: site.naam,
     description:
-      "Autodetailing voor auto's in Dordrecht. Professioneel gereinigd terwijl jij wacht of werkt.",
+      "Schoonmaken, polijsten en verzorgen van auto's, busjes, motoren en scooters in Dordrecht.",
     url: site.url,
-    image: `${site.url}/logo.jpg`,
+    image: `${site.url}${logoBron}`,
     email: site.email,
     address,
     areaServed: {
@@ -54,7 +55,7 @@ export function localBusinessJsonLd() {
         url: `${site.url}/boeken?pakket=${pakket.id}`,
         availability: "https://schema.org/InStock",
       })),
-    slogan: "Professioneel schoon. Terwijl jij wacht of werkt.",
+    slogan: "Schoonmaken, polijsten en verzorgen.",
     knowsLanguage: "nl",
     timeZone: agenda.tijdzone,
   };

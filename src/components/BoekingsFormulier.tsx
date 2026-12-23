@@ -284,8 +284,8 @@ export function BoekingsFormulier() {
             </p>
           )}
           <p role="status" className={laden ? "mt-6 text-silver" : "sr-only"}>{laden ? "Momenten laden…" : ""}</p>
-          {fout && <p className="mt-4 text-sm text-brand-text" role="alert">{fout}</p>}
-          {momentConflict && <p className="mt-4 text-sm text-brand-text" role="alert">{momentConflict}</p>}
+          {fout && <p className="mt-4 text-sm text-fout" role="alert">{fout}</p>}
+          {momentConflict && <p className="mt-4 text-sm text-fout" role="alert">{momentConflict}</p>}
           {dagen && maand && (
             <MaandAgenda
               dagen={dagen}
@@ -321,7 +321,7 @@ export function BoekingsFormulier() {
                         setMomentConflict("");
                       }}
                       className={`min-h-11 rounded-full border px-2 py-2 text-sm ${
-                        start === slot.start ? "border-brand bg-brand text-white" : "border-line/15"
+                        start === slot.start ? "border-brand bg-brand text-[#041311]" : "border-line/15"
                       } disabled:opacity-45`}
                     >
                       {slot.label}
@@ -388,7 +388,7 @@ export function BoekingsFormulier() {
               </select>
             </div>
           </div>
-          {fout && <p className="text-sm text-brand-text" role="alert">{fout}</p>}
+          {fout && <p className="text-sm text-fout" role="alert">{fout}</p>}
           <div className="flex flex-col gap-3 pr-20 sm:flex-row sm:pr-0">
             <button type="button" className="knop-lijn" onClick={() => setStap(2)}>
               Terug

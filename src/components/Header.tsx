@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { icoonBron, logoBreedBron } from "@/data/logo";
 import { menu } from "@/data/menu";
+import { site } from "@/data/config";
 import { themaSleutel } from "@/lib/thema";
 
 export function Header() {
@@ -27,19 +29,26 @@ export function Header() {
 
   return (
     <header className="donkere-balk sticky top-0 z-50 border-b border-line/15 bg-ink pt-[env(safe-area-inset-top,0px)]">
-      <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 px-4 sm:px-8 lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:gap-x-5">
-        <Link href="/" className="my-2 flex min-h-11 min-w-0 items-center gap-2 sm:gap-3">
-          <span className="relative h-9 w-9 shrink-0 overflow-hidden rounded-xl sm:h-10 sm:w-10">
-            <img
-              src="/logo.jpg"
-              alt=""
-              className="pointer-events-none absolute left-1/2 top-0 w-[138%] max-w-none -translate-x-1/2"
-            />
-          </span>
-          <span className="truncate font-display text-sm font-bold sm:text-base">Clean&Wait</span>
+      <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 px-4 sm:px-8 xl:grid-cols-[auto_minmax(0,1fr)_auto] xl:gap-x-5">
+        <Link href="/" aria-label={site.naam} className="my-2 flex min-h-11 min-w-0 items-center gap-2 sm:gap-3">
+          <img
+            src={icoonBron}
+            alt=""
+            width={40}
+            height={40}
+            className="h-9 w-9 shrink-0 rounded-full object-cover sm:hidden"
+          />
+          <span className="truncate font-display text-sm font-bold sm:hidden">{site.naam}</span>
+          <img
+            src={logoBreedBron}
+            alt=""
+            width={292}
+            height={40}
+            className="hidden h-9 w-auto max-w-full object-contain sm:block lg:h-10"
+          />
         </Link>
 
-        <div className="flex items-center gap-2 lg:col-start-3 lg:row-start-1">
+        <div className="flex items-center gap-2 xl:col-start-3 xl:row-start-1">
           <button
             type="button"
             onClick={wisselThema}
@@ -59,8 +68,8 @@ export function Header() {
           <Link href="/boeken" className="knop whitespace-nowrap">Boek nu</Link>
         </div>
 
-        <nav aria-label="Hoofdmenu" className="col-span-2 border-t border-line/10 py-1 lg:col-span-1 lg:col-start-2 lg:row-start-1 lg:border-0 lg:py-0">
-          <ul className="grid grid-cols-4 gap-1 rounded-2xl bg-line/5 p-1 lg:mx-auto lg:flex lg:w-fit lg:justify-center lg:rounded-full">
+        <nav aria-label="Hoofdmenu" className="col-span-2 border-t border-line/10 py-1 xl:col-span-1 xl:col-start-2 xl:row-start-1 xl:border-0 xl:py-0">
+          <ul className="grid grid-cols-4 gap-1 rounded-2xl bg-line/5 p-1 xl:mx-auto xl:flex xl:w-fit xl:justify-center xl:rounded-full">
             {menu.map((link) => {
               const actief =
                 link.href === "/tools"

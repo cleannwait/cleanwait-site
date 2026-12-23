@@ -11,7 +11,7 @@ export const metadata = paginaMeta({
 export default function KeuzehulpPage() {
   return (
     <article className="relative overflow-hidden">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-[radial-gradient(circle_at_center,rgba(225,6,19,0.2),transparent_70%)]" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-[radial-gradient(circle_at_center,rgba(46,230,184,0.2),transparent_70%)]" />
       <div className="relative mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
         <p className="kicker">Tools</p>
         <h1 className="mt-3 max-w-3xl text-balance font-display text-4xl leading-tight sm:text-6xl">Welk pakket past bij jou?</h1>

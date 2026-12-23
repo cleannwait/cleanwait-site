@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { site } from "@/data/config";
 import { mailNaarZaak } from "@/lib/mail";
 import { mailtoUrl, whatsappUrl } from "@/lib/tekst";
 import { valideerContact } from "@/lib/validatie";
@@ -29,7 +30,7 @@ export async function POST(request: Request) {
   const data = gecontroleerd.data;
   if (data.cw_hp) return NextResponse.json({ ok: true, modus: "stil" });
 
-  const regels = ["Bericht via cleanwait.nl", `Naam: ${data.naam}`, `E-mail: ${data.email}`, "", data.bericht];
+  const regels = [`Bericht via ${site.domein}`, `Naam: ${data.naam}`, `E-mail: ${data.email}`, "", data.bericht];
   const tekst = regels.join("\n");
   await bewaarAanvraagVanSite({
     soort: "contact",

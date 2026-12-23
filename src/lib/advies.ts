@@ -83,7 +83,7 @@ function stappenVoor(hoofdId: string, modus: "boek" | "contract" | "zakelijk"): 
 
   const naam = pakket?.naam ?? "deze beurt";
   return [
-    { label: "Vraag de prijs", href: mailtoUrl("Prijs aanvragen", `Hoi Clean&Wait, wat kost ${naam}?`), primair: true },
+    { label: "Vraag de prijs", href: mailtoUrl("Prijs aanvragen", `Hoi Fresh Ride Lab, wat kost ${naam}?`), primair: true },
     naarPakket,
   ];
 }
@@ -275,7 +275,7 @@ export function polijstAdvies(antwoorden: Antwoorden): Advies {
     niet.push("Geen meerstaps correctie. Een wasbeurt haalt swirls niet weg.");
   } else if (alleenVuil) {
     hoofd = "exterieur";
-    waarom.push("De lak is vuil, niet beschadigd. Een wasbeurt is genoeg. Polijsten kan wachten.");
+    waarom.push("De lak is vuil, niet beschadigd. Een wasbeurt is genoeg. Polijsten is nu niet nodig.");
     gebeurt.push("Wassen met de hand, drogen, velgen, deurposten en naden.");
     niet.push("De lak wordt niet gepolijst.");
   } else if (alVaak && lak !== "diep" && doel !== "krassen") {

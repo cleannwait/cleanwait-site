@@ -61,7 +61,7 @@ export function Pakketten() {
                           verhouding="2000 / 1124"
                           sizes="(max-width: 768px) calc(100vw - 2.5rem), 1100px"
                           vlakClassName="relative w-full touch-none select-none overflow-hidden bg-black outline-none ring-brand focus-visible:ring-2"
-                          handvatClassName="absolute top-1/2 -ml-6 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-brand bg-black text-white shadow-[0_0_18px_rgba(225,6,19,0.75)]"
+                          handvatClassName="absolute top-1/2 -ml-6 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-brand bg-black text-white shadow-[0_0_18px_rgba(46,230,184,0.75)]"
                         />
                         <p className="mt-2 text-sm text-mute">Sleep of veeg over de foto. Met het toetsenbord: pijltjes links en rechts.</p>
                       </div>
@@ -86,7 +86,7 @@ export function Pakketten() {
                     ) : (
                       <a
                         className="knop-lijn mt-6 min-h-12"
-                        href={whatsappUrl(`Hoi Clean&Wait, wat kost ${pakket.naam}?`) ?? mailtoUrl("Prijs aanvragen", `Hoi Clean&Wait, wat kost ${pakket.naam}?`)}
+                        href={whatsappUrl(`Hoi Fresh Ride Lab, wat kost ${pakket.naam}?`) ?? mailtoUrl("Prijs aanvragen", `Hoi Fresh Ride Lab, wat kost ${pakket.naam}?`)}
                         target="_blank"
                         rel="noopener noreferrer"
                       >

@@ -18,36 +18,36 @@ const syne = Syne({
 });
 
 const beschrijving =
-  "Professionele reiniging van je auto in Dordrecht. Jij wacht of werkt, wij maken hem blinkend schoon. Boek een pakket online.";
+  "Schoonmaken, polijsten en verzorgen van auto's, busjes, motoren en scooters in Dordrecht.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Clean&Wait | Autodetailing in Dordrecht",
-    template: "%s | Clean&Wait",
+    default: "Fresh Ride Lab | Autodetailing in Dordrecht",
+    template: "%s | Fresh Ride Lab",
   },
   description: beschrijving,
-  applicationName: "Clean&Wait",
-  authors: [{ name: "Clean&Wait", url: site.url }],
+  applicationName: site.naam,
+  authors: [{ name: site.naam, url: site.url }],
   keywords: [
     "autodetailing Dordrecht",
     "auto poetsen Dordrecht",
     "interieurreiniging",
     "polijsten",
-    "Clean&Wait",
+    "Fresh Ride Lab",
   ],
   openGraph: {
     type: "website",
     locale: "nl_NL",
     siteName: site.naam,
-    title: "Clean&Wait | Autodetailing in Dordrecht",
+    title: "Fresh Ride Lab | Autodetailing in Dordrecht",
     description: beschrijving,
     url: site.url,
-    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Clean&Wait — autodetailing in Dordrecht" }],
+    images: [{ url: "/og.jpg", width: 1024, height: 1024, alt: "Fresh Ride Lab — autodetailing in Dordrecht" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Clean&Wait | Autodetailing in Dordrecht",
+    title: "Fresh Ride Lab | Autodetailing in Dordrecht",
     description: beschrijving,
     images: ["/og.jpg"],
   },
@@ -59,6 +59,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
+  themeColor: "#05070A",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

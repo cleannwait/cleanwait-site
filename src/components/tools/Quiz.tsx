@@ -130,7 +130,7 @@ export function Quiz({
           aria-label="Voortgang"
         >
           <div
-            className="h-full rounded-full bg-brand shadow-[0_0_12px_#e10613] transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            className="h-full rounded-full bg-brand shadow-[0_0_12px_#2EE6B8] transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
             style={{ width: `${voortgang}%` }}
           />
         </div>
@@ -156,7 +156,7 @@ export function Quiz({
                     }
                     gaVerder({ ...antwoorden, [vraag.id]: optie.id }, stap + 1);
                   }}
-                  className={`glas min-h-28 px-5 py-5 text-left ${aan ? "border-brand shadow-[0_0_24px_rgba(225,6,19,0.45)]" : ""}`}
+                  className={`glas min-h-28 px-5 py-5 text-left ${aan ? "border-brand shadow-[0_0_24px_rgba(46,230,184,0.45)]" : ""}`}
                   aria-pressed={aan}
                 >
                   <span className="block font-display text-2xl">{optie.label}</span>

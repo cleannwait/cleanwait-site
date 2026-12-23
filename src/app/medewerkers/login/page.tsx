@@ -5,7 +5,7 @@ export const dynamic = "force-dynamic";
 
 const fouten: Record<string, string> = {
   wachtwoord: "Naam of wachtwoord klopt niet.",
-  wachten: "Te vaak geprobeerd. Wacht een kwartier.",
+  wachten: "Te vaak geprobeerd. Probeer het over een kwartier opnieuw.",
   instelling: "Inloggen is nog niet aangezet.",
 };
 
@@ -25,7 +25,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
         </p>
       )}
       {fout && (
-        <p className="mt-4 text-sm text-brand-text" role="alert">
+        <p className="mt-4 text-sm text-fout" role="alert">
           {fout}
         </p>
       )}

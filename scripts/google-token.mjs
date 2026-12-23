@@ -29,7 +29,7 @@ auth.searchParams.set("scope", "https://www.googleapis.com/auth/calendar");
 auth.searchParams.set("access_type", "offline");
 auth.searchParams.set("prompt", "consent");
 
-console.log("Open deze link in je browser en log in met de agenda van Clean&Wait:\n");
+console.log("Open deze link in je browser en log in met de agenda van Fresh Ride Lab:\n");
 console.log(auth.toString());
 console.log("\nWachten op de terugkoppeling…");
 

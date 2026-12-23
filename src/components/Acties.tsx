@@ -2,7 +2,7 @@ import Link from "next/link";
 import { site } from "@/data/config";
 import { whatsappUrl } from "@/lib/tekst";
 
-export function Acties({ bericht = "Hoi Clean&Wait, ik wil graag een afspraak maken." }: { bericht?: string }) {
+export function Acties({ bericht = "Hoi Fresh Ride Lab, ik wil graag een afspraak maken." }: { bericht?: string }) {
   const appLink = whatsappUrl(bericht);
   return (
     <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
