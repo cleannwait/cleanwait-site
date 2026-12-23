@@ -252,4 +252,147 @@ assert.equal(rustig.titel, "Een paar keer per jaar");
 assert.equal(rustig.hoofdId, "exterieur");
 assert.deepEqual(rustig.extraIds, ["sealant", "kleien"]);
 
+const licht = keuzeAdvies({
+  wie: "particulier",
+  wat: "binnen",
+  vies: "licht",
+  bekleding: "stof",
+  vaak: "eenmalig",
+  extra: "geen",
+});
+const normaal = keuzeAdvies({
+  wie: "particulier",
+  wat: "binnen",
+  vies: "normaal",
+  bekleding: "stof",
+  vaak: "eenmalig",
+  extra: "geen",
+});
+assert.equal(licht.hoofdId, "interieur");
+assert.equal(normaal.hoofdId, "interieur");
+assert.notEqual(licht.waarom, normaal.waarom);
+assert.match(licht.waarom, /stof/);
+assert.match(normaal.waarom, /gebruikssporen/);
+
+const leerKeuze = keuzeAdvies({
+  wie: "particulier",
+  wat: "binnen",
+  vies: "licht",
+  bekleding: "leer",
+  vaak: "eenmalig",
+  extra: "geen",
+});
+const mixKeuze = keuzeAdvies({
+  wie: "particulier",
+  wat: "binnen",
+  vies: "licht",
+  bekleding: "mix",
+  vaak: "eenmalig",
+  extra: "geen",
+});
+assert.match(leerKeuze.waarom, /stoelen zijn leer/);
+assert.match(mixKeuze.waarom, /deels stof en deels leer/);
+assert.notEqual(leerKeuze.waarom, mixKeuze.waarom);
+
+const kinderenVaak = interieurAdvies({
+  doel: "opfris",
+  bekleding: "stof",
+  vlekken: "geen",
+  nat: "normaal",
+  geur: "geen",
+  rook: "nee",
+  dieren: "nee",
+  kinderen: "vaak",
+});
+assert.equal(kinderenVaak.hoofdId, "extractor");
+assert.match(kinderenVaak.waarom, /drank, eten of modder/);
+
+const geurLicht = interieurAdvies({
+  doel: "opfris",
+  bekleding: "stof",
+  vlekken: "geen",
+  nat: "normaal",
+  geur: "beetje",
+  rook: "nee",
+  dieren: "nee",
+  kinderen: "nee",
+});
+const geurSterk = interieurAdvies({
+  doel: "opfris",
+  bekleding: "stof",
+  vlekken: "geen",
+  nat: "normaal",
+  geur: "sterk",
+  rook: "nee",
+  dieren: "nee",
+  kinderen: "nee",
+});
+assert.deepEqual(geurLicht.extraIds, ["ozon"]);
+assert.deepEqual(geurSterk.extraIds, ["ozon"]);
+assert.notEqual(geurLicht.waarom, geurSterk.waarom);
+assert.match(geurSterk.waarom, /meteen op/);
+
+const buitenStaan = onderhoudAdvies({
+  deel: "buiten",
+  staan: "buiten",
+  rijden: "normaal",
+  gezin: "nee",
+  straat: "nooit",
+  vuil: "normaal",
+  laag: "wax",
+});
+const garageStaan = onderhoudAdvies({
+  deel: "buiten",
+  staan: "garage",
+  rijden: "normaal",
+  gezin: "nee",
+  straat: "nooit",
+  vuil: "normaal",
+  laag: "wax",
+});
+assert.equal(garageStaan.titel, "Ongeveer elk kwartaal");
+assert.equal(buitenStaan.titel, "Elke maand tot elk kwartaal");
+assert.match(buitenStaan.waarom, /buiten staat/);
+
+const gezinBuiten = onderhoudAdvies({
+  deel: "buiten",
+  staan: "garage",
+  rijden: "normaal",
+  gezin: "ja",
+  straat: "nooit",
+  vuil: "normaal",
+  laag: "wax",
+});
+assert.equal(gezinBuiten.titel, garageStaan.titel);
+assert.match(gezinBuiten.waarom, /binnenkant/);
+
+const vuilKrassen = polijstAdvies({
+  lak: "vuil",
+  doel: "krassen",
+  ruw: "nee",
+  eerder: "nee",
+  bescherming: "wax",
+});
+assert.equal(vuilKrassen.hoofdId, "exterieur");
+assert.match(vuilKrassen.waarom, /Eerst wassen/);
+
+const dofBescherm = polijstAdvies({
+  lak: "dof",
+  doel: "bescherm",
+  ruw: "nee",
+  eerder: "nee",
+  bescherming: "wax",
+});
+const dofGlans = polijstAdvies({
+  lak: "dof",
+  doel: "glans",
+  ruw: "nee",
+  eerder: "nee",
+  bescherming: "wax",
+});
+assert.equal(dofBescherm.hoofdId, "glans");
+assert.equal(dofGlans.hoofdId, "glans");
+assert.notEqual(dofBescherm.waarom, dofGlans.waarom);
+assert.match(dofBescherm.waarom, /beschermd/);
+
 console.log("advies-check ok");
