@@ -140,9 +140,15 @@ export function keuzeAdvies(antwoorden: Antwoorden): Advies {
 
   if (hoofd === "particulier") {
     waarom.push("Je wilt de binnenkant en de buitenkant in één beurt. Daar past Particulier compleet.");
+    if (antwoorden.vies === "normaal") waarom.push("Binnen zie je gebruikssporen van alledag. Die horen bij deze beurt.");
+    else if (antwoorden.vies === "licht") waarom.push("Binnen zie je vooral stof. Dat hoort bij deze beurt.");
     gebeurt.push("We maken de auto van binnen en van buiten schoon: matten, dashboard, ruiten, naden, velgen en de lak wassen.");
   } else if (hoofd === "interieur") {
-    waarom.push("De binnenkant kan toe met een gewone beurt. Het vuil zit niet diep in de stof.");
+    waarom.push(
+      antwoorden.vies === "normaal"
+        ? "Je ziet gebruikssporen van alledag. Een gewone interieurbeurt haalt die weg. Diepe vlekken zitten er niet in."
+        : "Je ziet vooral stof, bijna geen vlekken. Een gewone interieurbeurt is genoeg.",
+    );
     gebeurt.push("Stofzuigen van stoelen, matten en kofferbak. Dashboard, middenconsole, deurpanelen en de ruiten van binnen.");
     niet.push("Geen sproei-extractie. Vlekken die in de stof zitten, blijven dan zitten.");
   } else if (hoofd === "extractor") {
@@ -150,11 +156,19 @@ export function keuzeAdvies(antwoorden: Antwoorden): Advies {
     gebeurt.push("Sproei-extractie wast de stof en zuigt het vuile water weer op.");
     niet.push("De stof moet daarna drogen. Een scheur of gat repareren we niet.");
   } else if (hoofd === "exterieur") {
-    waarom.push("De buitenkant moet schoon. De lak hoeft nu niet gepolijst te worden.");
+    waarom.push(
+      antwoorden.wat === "lak"
+        ? "Je wilt vooral de lak. Die is in orde, dus wassen is nu genoeg."
+        : "De buitenkant moet schoon. De lak hoeft nu niet gepolijst te worden.",
+    );
     gebeurt.push("Wassen met de hand, drogen, velgen, banden, deurposten en naden.");
     niet.push("De lak wordt niet gepolijst. Swirls en krassen blijven zitten.");
   } else if (hoofd === "glans") {
-    waarom.push("De lak is dof of heeft lichte swirls. Eén polijststap geeft glans terug.");
+    waarom.push(
+      antwoorden.lak === "swirls"
+        ? "De lak heeft lichte swirls. Eén polijststap maakt die zachter en geeft glans terug."
+        : "De lak is dof. Eén polijststap geeft glans terug.",
+    );
     gebeurt.push("We wassen eerst. Daarna polijsten we in één stap.");
     niet.push("Geen meerstaps correctie. Diepe krassen blijven deels zitten.");
   } else if (hoofd === "correctie") {
@@ -168,7 +182,11 @@ export function keuzeAdvies(antwoorden: Antwoorden): Advies {
   }
 
   if (extras.includes("glans")) {
-    waarom.push("De lak is daarnaast dof of heeft lichte swirls. Eén polijststap komt erbij.");
+    waarom.push(
+      antwoorden.lak === "swirls"
+        ? "De lak heeft daarnaast lichte swirls. Eén polijststap komt erbij."
+        : "De lak is daarnaast dof. Eén polijststap komt erbij.",
+    );
     niet.push("Die stap is geen meerstaps correctie. Diepe krassen blijven deels zitten.");
   }
   if (extras.includes("correctie")) {
@@ -183,7 +201,11 @@ export function keuzeAdvies(antwoorden: Antwoorden): Advies {
     gebeurt.push("Daarnaast de rest van de binnenkant: dashboard, ruiten, matten en kofferbak.");
   }
   if (extras.includes("leer")) {
-    waarom.push("Er zit leer op de stoelen. Dat reinigen en voeden we apart.");
+    waarom.push(
+      antwoorden.bekleding === "mix"
+        ? "De stoelen zijn deels stof en deels leer. Het leer reinigen en voeden we apart."
+        : "De stoelen zijn leer. Dat reinigen en voeden we apart.",
+    );
     niet.push("Scheuren en een nieuwe kleur doen we niet.");
   }
   if (extras.includes("ozon")) {
@@ -260,6 +282,7 @@ export function polijstAdvies(antwoorden: Antwoorden): Advies {
     lak === "diep" || doel === "krassen" || (lak === "swirls" && (antwoorden.leeftijd === "oud" || antwoorden.straat === "vaak"));
   const alVaak = antwoorden.eerder === "vaak";
   const alleenVuil = lak === "vuil" && doel !== "krassen";
+  const vuilMaarKrassen = lak === "vuil" && doel === "krassen";
 
   let hoofd = "glans";
   const extras: string[] = [];
@@ -278,6 +301,11 @@ export function polijstAdvies(antwoorden: Antwoorden): Advies {
     waarom.push("De lak is vuil, niet beschadigd. Een wasbeurt is genoeg. Polijsten is nu niet nodig.");
     gebeurt.push("Wassen met de hand, drogen, velgen, deurposten en naden.");
     niet.push("De lak wordt niet gepolijst.");
+  } else if (vuilMaarKrassen) {
+    hoofd = "exterieur";
+    waarom.push("Je ziet nu alleen vuil, en je wilt krassen aanpakken. Eerst wassen. Daarna kijken we of er krassen onder het vuil zitten.");
+    gebeurt.push("Wassen met de hand, drogen, velgen, deurposten en naden. Pas daarna zeggen we of polijsten nodig is.");
+    niet.push("We polijsten niet op een vuile lak. Een correctie beloven we niet voordat de lak schoon is.");
   } else if (alVaak && lak !== "diep" && doel !== "krassen") {
     hoofd = "glans";
     waarom.push("De lak is al vaker gepolijst. Nog een zware correctie haalt onnodig lak weg. Eén lichte stap is het maximum.");
@@ -295,7 +323,16 @@ export function polijstAdvies(antwoorden: Antwoorden): Advies {
     niet.push("Niet elke kras verdwijnt. Lak is eindig. We noemen geen percentage.");
   } else {
     hoofd = "glans";
-    waarom.push("De lak is dof of heeft lichte swirls. Eén polijststap geeft glans terug.");
+    waarom.push(
+      doel === "bescherm"
+        ? lak === "swirls"
+          ? "Je wilt de lak schoon en beschermd. Er zitten lichte swirls, dus eerst één polijststap. Daarna de laag."
+          : "Je wilt de lak schoon en beschermd. De lak is dof, dus eerst één polijststap. Daarna de laag."
+        : lak === "swirls"
+          ? "De lak heeft lichte swirls. Eén polijststap maakt die zachter."
+          : "De lak is dof. Eén polijststap geeft glans terug.",
+    );
+    if (antwoorden.eerder === "eenkeer") waarom.push("De lak is één keer eerder gepolijst. Eén lichte stap is genoeg.");
     gebeurt.push("We wassen eerst. Daarna polijsten we in één stap.");
     niet.push("Geen meerstaps correctie. Diepe krassen blijven deels zitten.");
   }
@@ -353,7 +390,7 @@ export function interieurAdvies(antwoorden: Antwoorden): Advies {
   const leer = antwoorden.bekleding === "leer" || antwoorden.bekleding === "mix";
   const diepStof =
     !alleenLeer &&
-    (antwoorden.vlekken === "veel" || antwoorden.doel === "diep" || (antwoorden.kinderen === "vaak" && antwoorden.vlekken !== "geen"));
+    (antwoorden.vlekken === "veel" || antwoorden.doel === "diep" || antwoorden.kinderen === "vaak");
   const diepMat = antwoorden.nat === "flink";
   const diep = diepStof || diepMat;
   const geur =
@@ -398,9 +435,23 @@ export function interieurAdvies(antwoorden: Antwoorden): Advies {
     gebeurt.push("We reinigen het leer en voeden het, zodat het soepel blijft. De rest van de binnenkant doen we ook: dashboard, ruiten en matten.");
     niet.push("Scheuren en een nieuwe kleur doen we niet.");
   } else {
-    waarom.push("Een gewone interieurbeurt is genoeg. Het vuil zit niet diep in de stof.");
+    waarom.push(
+      antwoorden.vlekken === "paar"
+        ? "Er zijn een paar zichtbare vlekken. Die zitten niet diep in de stof. Een gewone interieurbeurt is genoeg."
+        : "Een gewone interieurbeurt is genoeg. Het vuil zit niet diep in de stof.",
+    );
     gebeurt.push("Stofzuigen, dashboard, middenconsole, deurpanelen en de ruiten van binnen.");
     niet.push("Geen sproei-extractie. Vlekken die in de stof zitten, blijven dan zitten.");
+  }
+
+  if (hoofd === "extractor" && antwoorden.kinderen === "vaak" && antwoorden.vlekken !== "veel" && antwoorden.doel !== "diep") {
+    waarom.push("Er gaan vaak kinderen mee, met drank, eten of modder. Dat zit in de stof, ook als je weinig vlekken ziet.");
+  }
+  if (antwoorden.kinderen === "soms" && hoofd !== "extractor") {
+    gebeurt.push("Kruimels die er soms liggen, zuigen we op.");
+  }
+  if (alleenLeer && antwoorden.kinderen === "vaak" && hoofd !== "extractor") {
+    waarom.push("Er gaan vaak kinderen mee. Kruimels en modder op de matten zuigen we op. De stoelen zelf blijven een leerbehandeling.");
   }
 
   if (antwoorden.bekleding === "weetniet") {
@@ -415,7 +466,13 @@ export function interieurAdvies(antwoorden: Antwoorden): Advies {
     niet.push(extras.includes("ozon") ? "Haren van de volgende rit komen terug." : "Haren van de volgende rit komen terug. Geur is een aparte behandeling.");
   }
   if (extras.includes("ozon")) {
-    waarom.push("De geur pakken we aan nadat het vuil weg is. Anders komt ze terug.");
+    waarom.push(
+      antwoorden.geur === "sterk"
+        ? "De geur valt meteen op. Die pakken we aan nadat het vuil weg is. Anders komt ze terug."
+        : antwoorden.geur === "beetje"
+          ? "Er is een lichte geur. Die pakken we aan nadat het vuil weg is. Anders komt ze terug."
+          : "De geur pakken we aan nadat het vuil weg is. Anders komt ze terug.",
+    );
     gebeurt.push("Tijdens de ozonbehandeling is de auto leeg. Daarna luchten we hem.");
     niet.push(antwoorden.rook === "nu" ? "Er wordt nog gerookt. Dan komt de geur terug." : "Ozon is geen vervanging van schoonmaken.");
   }
@@ -439,10 +496,30 @@ export function interieurAdvies(antwoorden: Antwoorden): Advies {
 
 export function onderhoudAdvies(antwoorden: Antwoorden): Advies {
   const binnen = antwoorden.deel === "binnen";
+  const binnenKant = antwoorden.deel !== "buiten";
   const hoofd = antwoorden.deel === "binnen" ? "interieur" : antwoorden.deel === "buiten" ? "exterieur" : "particulier";
+  const gezinTelt = binnenKant && antwoorden.gezin === "ja";
   const zoutOfStraat = !binnen && (antwoorden.straat === "week" || antwoorden.vuil === "zout");
-  const rustig = antwoorden.staan === "garage" && antwoorden.rijden === "weinig" && antwoorden.gezin === "nee" && (binnen || antwoorden.straat === "nooit");
-  const druk = antwoorden.gezin === "ja" || antwoorden.staan === "straat" || antwoorden.rijden === "veel";
+  const rustig =
+    antwoorden.staan === "garage" &&
+    antwoorden.rijden === "weinig" &&
+    (!binnenKant || antwoorden.gezin === "nee") &&
+    (binnen || antwoorden.straat === "nooit");
+  const druk =
+    gezinTelt ||
+    antwoorden.staan === "straat" ||
+    antwoorden.staan === "buiten" ||
+    antwoorden.rijden === "veel" ||
+    (!binnen && antwoorden.straat === "maand");
+  const redenen = [
+    !binnen && antwoorden.vuil === "zout" ? "er zit winterzout op de lak" : "",
+    !binnen && antwoorden.straat === "week" ? "je gaat wekelijks door de borstelstraat" : "",
+    !binnen && antwoorden.straat === "maand" ? "je gaat ongeveer maandelijks door de wasstraat" : "",
+    antwoorden.staan === "straat" ? "de auto op straat staat" : "",
+    antwoorden.staan === "buiten" ? "de auto buiten staat" : "",
+    antwoorden.rijden === "veel" ? "je rijdt veel" : "",
+    gezinTelt ? "er gaan kinderen of dieren mee" : "",
+  ].filter(Boolean);
 
   let titel = "Ongeveer elk kwartaal";
   let ritme = "ongeveer elk kwartaal";
@@ -471,8 +548,13 @@ export function onderhoudAdvies(antwoorden: Antwoorden): Advies {
       titel,
       ondertitel: `De beurt: ${naam}`,
       waarom: zin([
-        `Een vast ritme van ${ritme} past bij waar de auto staat, hoeveel je rijdt en hoe vuil hij wordt.`,
+        redenen.length > 0
+          ? `Dit ritme past omdat ${redenen.length === 1 ? redenen[0] : `${redenen.slice(0, -1).join(", ")} en ${redenen[redenen.length - 1]}`}.`
+          : `Een vast ritme van ${ritme} past bij een auto die rustig wordt gebruikt.`,
         `We houden ${kant} bij.`,
+        !binnenKant && antwoorden.gezin === "ja"
+          ? "Kinderen of dieren maken de binnenkant vuil. Die houd je nu niet bij, dus het ritme van de buitenkant verandert daardoor niet."
+          : "",
         zoutOfStraat && antwoorden.vuil === "zout" ? "Winterzout vraagt in de koude maanden extra aandacht voor de lak." : "",
         zoutOfStraat && antwoorden.straat === "week" ? "Een wasstraat maakt swirls. Die halen we niet elke maand weg." : "",
         rustig ? "De auto staat droog en rijdt weinig. Vaker wassen kan. Vaker polijsten niet, want dat slijt de lak." : "",
